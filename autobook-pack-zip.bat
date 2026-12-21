@@ -33,8 +33,8 @@ mkdir "%DIST_DIR%"
 echo copy exe...
 copy "%EXE_PATH%" "%DIST_DIR%" >nul
 echo copy license (GPLv3)...
-copy "%~dp0COPYING" "%DIST_DIR%\COPYING.txt" >nul
-copy "%~dp0LICENSE.txt" "%DIST_DIR%\LICENSE.txt" >nul
+copy "%~dp0LICENSE" "%DIST_DIR%\LICENSE.txt" >nul
+copy "%~dp0NOTICE.txt" "%DIST_DIR%\NOTICE.txt" >nul
 
 rem ===== run windeployqt =====
 echo run windeployqt...

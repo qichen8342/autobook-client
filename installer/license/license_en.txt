@@ -1,6 +1,7 @@
 ﻿AutoBook - Software License (GNU GPL v3)
 AutoBook is free and open-source software. You may use, copy, distribute, and modify it free of charge under the terms of the GNU General Public License, version 3 (GPL v3), published by the Free Software Foundation.
-The full license text is included with this software (COPYING.txt) and is also available at gnu.org/licenses/gpl-3.0.html.
+The full license text is included with this software (LICENSE.txt) and is also available at gnu.org/licenses/gpl-3.0.html.
+The complete source code is available at https://github.com/qichen8342/autobook-client
 What this means for you:
 - You may run this software for any purpose.
 - You may study and modify its source code.

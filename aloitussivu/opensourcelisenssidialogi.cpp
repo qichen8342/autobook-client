@@ -61,6 +61,7 @@ QString lisenssiHtml(const QString& /*k*/)
         "<p>The copyright of the original software and code belongs to its original authors. AutoBook Oy holds the copyright to the new features, modifications, system integration and other code it has developed itself.</p>"
         "<h3>3. GNU GPLv3</h3>"
         "<p>This software is released under the GNU General Public License Version 3 (GPLv3). You may run, copy, modify and redistribute it under the terms of the GPLv3. Nothing in this notice adds restrictions to, or overrides, the GPLv3; in case of conflict, the GPLv3 prevails.</p>"
+        "<p>The complete corresponding source code of this version is available at <a href=\"https://github.com/qichen8342/autobook-client\">https://github.com/qichen8342/autobook-client</a>.</p>"
         "<h3>4. Trademarks</h3>"
         "<p>The GPLv3 does not grant rights to the names or trademarks of AutoBook Oy or Kitsas Oy. This version is not released, endorsed or supported by Kitsas Oy.</p>"
         "<h3>5. Full licence</h3>"

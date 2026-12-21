@@ -12,8 +12,8 @@ supported by Kitsas Oy.
 
 ## License
 
-GNU General Public License v3 — see [COPYING](COPYING) and
-[LICENSE.txt](LICENSE.txt). Third-party components keep their own licenses
+GNU General Public License v3 — see [LICENSE](LICENSE) and
+[NOTICE.txt](NOTICE.txt). Third-party components keep their own licenses
 (e.g. SMTP client, QR code generator, WinSparkle), as noted in their source
 files.
 

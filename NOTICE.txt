@@ -25,6 +25,9 @@ This software is released under the GNU General Public License Version 3
 (GPLv3). You may run, copy, modify and redistribute this software under the
 terms of the GPLv3.
 
+The complete corresponding source code of this version is available at:
+https://github.com/qichen8342/autobook-client
+
 4. Modification and redistribution
 -----------------------------------
 When copying, modifying or redistributing this software or its modified
@@ -44,7 +47,8 @@ GPLv3; in case of conflict, the GPLv3 prevails.
 ----------------
 For the complete rights and obligations regarding the use, copying,
 modification and redistribution of this software, see the full GNU General
-Public License Version 3 text, included with this software.
+Public License Version 3 text in the LICENSE file included with this
+software.
 
 7. Disclaimer
 -------------

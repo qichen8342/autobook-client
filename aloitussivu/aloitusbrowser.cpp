@@ -46,6 +46,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>Systemet stöder ekonomiskt material på flera språk och i olika dataformat, men de exakta funktionerna, datakompatibiliteten och importresultaten beror på de gränssnitt, dataformat och versioner som respektive ekonomiprogram tillhandahåller.</p>
 <p>Denna programvara ges ut under <a href="ohje:/lisenssi">GNU General Public License Version 3</a> (GPLv3). Du får köra, kopiera, modifiera och vidaredistribuera denna programvara enligt villkoren i GPLv3.</p>
 <p>När du kopierar, modifierar eller vidaredistribuerar denna programvara eller dess modifierade versioner ska du behålla relevanta upphovsrätts- och licensmeddelanden, tillhandahålla motsvarande källkod eller ett effektivt sätt för mottagarna att få tillgång till den enligt GPLv3, samt tydligt ange de ändringar du gjort i programvaran.</p>
+<p>Den fullständiga källkoden för denna version finns på <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 <p>En modifierad version ska också tydligt ange att den inte är officiellt utgiven av Kitsas Oy och att Kitsas Oy inte tillhandahåller support eller tar något ansvar för den modifierade versionen. Kitsas Oy:s namn eller kännetecken får inte utan tillstånd användas på ett sätt som kan vilseleda användarna att tro att den modifierade versionen är utgiven, godkänd eller stödd av Kitsas Oy.</p>
 <p>För fullständiga rättigheter och skyldigheter gällande användning, kopiering, modifiering och vidaredistribution av denna programvara, se den GNU General Public License Version 3-text som medföljer programvaran.</p>)HTML"));
 
@@ -57,6 +58,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>Система підтримує фінансові матеріали кількома мовами та в різних форматах даних, але точна функціональність, сумісність даних і результати імпорту залежать від інтерфейсів, форматів даних і версій, наданих відповідним фінансовим програмним забезпеченням.</p>
 <p>Це програмне забезпечення випущено згідно загальнодоступної ліцензії <a href="ohje:/lisenssi">GNU версії 3</a> (GPLv3). Ви можете запускати, копіювати, змінювати та поширювати це програмне забезпечення згідно з умовами GPLv3.</p>
 <p>Копіюючи, модифікуючи чи розповсюджуючи це програмне забезпечення або його модифіковані версії, ви повинні зберегти відповідні повідомлення про авторські права та ліцензії, надати відповідний вихідний код або ефективний спосіб для одержувачів отримати його, як того вимагає GPLv3, і чітко вказати зміни, які ви внесли до програмного забезпечення.</p>
+<p>Повний вихідний код цієї версії доступний за адресою <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 Модифікована версія <p>A також має чітко вказувати, що вона не була офіційно випущена компанією Kitsas Oy і що Kitsas Oy не надає підтримки та не несе відповідальності за таку модифіковану версію. Ім’я або знаки Kitsas Oy не можна використовувати без дозволу в будь-який спосіб, який може ввести користувачів в оману, змусивши повірити, що модифікована версія випущена, схвалена або підтримується Kitsas Oy.</p>
 <p>Щоб отримати всі права та обов’язки щодо використання, копіювання, модифікації та розповсюдження цього програмного забезпечення, будь ласка, зверніться до тексту GNU General Public License Version 3, який надається разом із цим програмним забезпеченням.</p>)HTML"));
 
@@ -68,6 +70,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>The system supports financial material in multiple languages and various data formats, but the exact functionality, data compatibility and import results depend on the interfaces, data formats and versions provided by the financial software in question.</p>
 <p>This software is released under the <a href="ohje:/lisenssi">GNU General Public License Version 3</a> (GPLv3). You may run, copy, modify and redistribute this software under the terms of the GPLv3.</p>
 <p>When copying, modifying or redistributing this software or its modified versions, you must retain the relevant copyright and license notices, provide the corresponding source code or an effective way for recipients to obtain it as required by the GPLv3, and clearly indicate the modifications you have made to the software.</p>
+<p>The complete source code of this version is available at <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 <p>A modified version must also clearly state that it is not officially released by Kitsas Oy, and that Kitsas Oy provides no support and assumes no liability for that modified version. The name or marks of Kitsas Oy may not be used without authorisation in any way that could mislead users into believing that the modified version is released, endorsed or supported by Kitsas Oy.</p>
 <p>For the complete rights and obligations regarding the use, copying, modification and redistribution of this software, please refer to the GNU General Public License Version 3 text provided together with this software.</p>)HTML"));
 
@@ -79,6 +82,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>系统支持多语言财务资料及多种数据格式，但具体功能、数据兼容性和导入效果取决于相关财务软件所提供的接口、数据格式及版本。</p>
 <p>本软件依据 <a href="ohje:/lisenssi">GNU General Public License Version 3</a>（GPLv3）发布。您可以按照 GPLv3 的条款运行、复制、修改和再分发本软件。</p>
 <p>在复制、修改或再分发本软件及其修改版本时，您应当保留相关著作权声明和许可证声明，提供相应的源代码，或者按照 GPLv3 的要求向接收者提供取得相应源代码的有效方式，并明确标示您对软件所作的修改。</p>
+<p>本版本的完整源代码可在此获取：<a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a></p>
 <p>修改版本还应明确说明其并非由 Kitsas Oy 官方发布，且 Kitsas Oy 不对该修改版本提供支持或承担责任。未经授权，不得以可能使用户误认为修改版本由 Kitsas Oy 发布、认可或支持的方式使用 Kitsas Oy 的名称或标识。</p>
 <p>有关本软件使用、复制、修改和再分发的完整权利与义务，请参阅随本软件一同提供的 GNU General Public License Version 3 许可证文本。</p>)HTML"));
 
@@ -90,6 +94,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>Система поддерживает финансовые материалы на нескольких языках и в различных форматах данных, однако конкретные функции, совместимость данных и результаты импорта зависят от интерфейсов, форматов данных и версий, предоставляемых соответствующим финансовым программным обеспечением.</p>
 <p>Данное программное обеспечение распространяется на условиях <a href="ohje:/lisenssi">GNU General Public License Version 3</a> (GPLv3). Вы можете запускать, копировать, изменять и распространять это программное обеспечение в соответствии с условиями GPLv3.</p>
 <p>При копировании, изменении или распространении данного программного обеспечения или его изменённых версий вы обязаны сохранять соответствующие уведомления об авторских правах и лицензии, предоставлять соответствующий исходный код или, как того требует GPLv3, действенный способ его получения для получателей, а также чётко указывать внесённые вами изменения.</p>
+<p>Полный исходный код этой версии доступен по адресу <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 <p>Изменённая версия должна также чётко указывать, что она не является официально выпущенной компанией Kitsas Oy и что Kitsas Oy не предоставляет поддержку и не несёт ответственности за такую изменённую версию. Название или знаки Kitsas Oy не могут без разрешения использоваться таким образом, который может ввести пользователей в заблуждение относительно того, что изменённая версия выпущена, одобрена или поддерживается Kitsas Oy.</p>
 <p>Полные права и обязанности, касающиеся использования, копирования, изменения и распространения данного программного обеспечения, изложены в тексте лицензии GNU General Public License Version 3, поставляемом вместе с программным обеспечением.</p>)HTML"));
 
@@ -101,6 +106,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>Süsteem toetab mitmekeelset finantsmaterjali ja mitmesuguseid andmevorminguid, kuid täpsed funktsioonid, andmete ühilduvus ja importimise tulemused sõltuvad vastava finantstarkvara pakutavatest liidestest, andmevormingutest ja versioonidest.</p>
 <p>See tarkvara avaldatakse <a href="ohje:/lisenssi">GNU General Public License Version 3</a> (GPLv3) litsentsi alusel. Sa võid seda tarkvara käitada, kopeerida, muuta ja edasi levitada GPLv3 tingimuste kohaselt.</p>
 <p>Selle tarkvara või selle muudetud versioonide kopeerimisel, muutmisel või edasilevitamisel pead säilitama asjakohased autoriõiguse- ja litsentsiteated, esitama vastava lähtekoodi või GPLv3 nõutud tõhusa viisi selle saamiseks vastuvõtjatele ning selgelt märkima tarkvarasse tehtud muudatused.</p>
+<p>Selle versiooni täielik lähtekood on saadaval aadressil <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 <p>Muudetud versioon peab ka selgelt märkima, et see ei ole Kitsas Oy ametlikult avaldatud ning et Kitsas Oy ei paku sellele muudetud versioonile tuge ega võta selle eest vastutust. Kitsas Oy nime või tunnuseid ei tohi ilma loata kasutada viisil, mis võib panna kasutajaid uskuma, et muudetud versiooni on avaldanud, heaks kiitnud või seda toetab Kitsas Oy.</p>
 <p>Selle tarkvara kasutamise, kopeerimise, muutmise ja edasilevitamise täielikud õigused ja kohustused on esitatud tarkvaraga kaasas olevas GNU General Public License Version 3 litsentsitekstis.</p>)HTML"));
 
@@ -112,6 +118,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>Sistem, çok dilli mali belgeleri ve çeşitli veri biçimlerini destekler; ancak kesin işlevler, veri uyumluluğu ve içe aktarma sonuçları, ilgili finans yazılımının sağladığı arayüzlere, veri biçimlerine ve sürümlere bağlıdır.</p>
 <p>Bu yazılım, <a href="ohje:/lisenssi">GNU General Public License Version 3</a> (GPLv3) kapsamında yayımlanmıştır. Bu yazılımı GPLv3 koşulları uyarınca çalıştırabilir, kopyalayabilir, değiştirebilir ve yeniden dağıtabilirsiniz.</p>
 <p>Bu yazılımı veya değiştirilmiş sürümlerini kopyalarken, değiştirirken veya yeniden dağıtırken ilgili telif hakkı ve lisans bildirimlerini korumalı, ilgili kaynak kodunu veya GPLv3'ün gerektirdiği şekilde alıcıların bu koda erişmesi için etkili bir yol sağlamalı ve yazılımda yaptığınız değişiklikleri açıkça belirtmelisiniz.</p>
+<p>Bu sürümün eksiksiz kaynak kodu şu adreste mevcuttur: <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a></p>
 <p>Değiştirilmiş bir sürüm ayrıca Kitsas Oy tarafından resmî olarak yayımlanmadığını ve Kitsas Oy'un bu değiştirilmiş sürüm için destek sağlamadığını ve sorumluluk üstlenmediğini açıkça belirtmelidir. Kitsas Oy'un adı veya işaretleri, kullanıcıların değiştirilmiş sürümün Kitsas Oy tarafından yayımlandığı, onaylandığı veya desteklendiği yönünde yanılmasına yol açabilecek şekilde izinsiz kullanılamaz.</p>
 <p>Bu yazılımın kullanımı, kopyalanması, değiştirilmesi ve yeniden dağıtımına ilişkin tüm hak ve yükümlülükler için lütfen yazılımla birlikte sağlanan GNU General Public License Version 3 metnine bakın.</p>)HTML"));
 
@@ -123,6 +130,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>این سامانه از مدارک مالی چندزبانه و قالب‌های داده مختلف پشتیبانی می‌کند، اما عملکرد دقیق، سازگاری داده و نتایج درون‌ریزی به رابط‌ها، قالب‌های داده و نسخه‌های ارائه‌شده توسط نرم‌افزار مالی مربوطه بستگی دارد.</p>
 <p>این نرم‌افزار تحت <a href="ohje:/lisenssi">مجوز عمومی همگانی گنو نسخه ۳</a> (GPLv3) منتشر می‌شود. شما می‌توانید این نرم‌افزار را طبق شرایط GPLv3 اجرا، کپی، اصلاح و بازتوزیع کنید.</p>
 <p>هنگام کپی، اصلاح یا بازتوزیع این نرم‌افزار یا نسخه‌های اصلاح‌شده آن، باید اعلامیه‌های حق نشر و مجوز مربوطه را حفظ کنید، کد منبع مربوطه یا روشی مؤثر برای دریافت‌کنندگان جهت دسترسی به آن مطابق با GPLv3 فراهم کنید و تغییراتی را که در نرم‌افزار ایجاد کرده‌اید به‌روشنی مشخص کنید.</p>
+<p>کد منبع کامل این نسخه در این نشانی در دسترس است: <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a></p>
 <p>نسخه اصلاح‌شده همچنین باید به‌روشنی بیان کند که به‌طور رسمی توسط Kitsas Oy منتشر نشده و Kitsas Oy پشتیبانی یا مسئولیتی در قبال آن نسخه اصلاح‌شده ندارد. نام یا نشان‌های Kitsas Oy نباید بدون اجازه به شیوه‌ای استفاده شود که کاربران را گمراه کند و تصور کنند نسخه اصلاح‌شده توسط Kitsas Oy منتشر، تأیید یا پشتیبانی می‌شود.</p>
 <p>برای حقوق و تعهدات کامل مربوط به استفاده، کپی، اصلاح و بازتوزیع این نرم‌افزار، لطفاً به متن مجوز عمومی همگانی گنو نسخه ۳ که همراه این نرم‌افزار ارائه شده مراجعه کنید.</p>)HTML"));
 
@@ -134,6 +142,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>El sistema admite material financiero en varios idiomas y en distintos formatos de datos, pero la funcionalidad exacta, la compatibilidad de los datos y los resultados de la importación dependen de las interfaces, los formatos de datos y las versiones que proporcione el software financiero en cuestión.</p>
 <p>Este software se publica bajo la <a href="ohje:/lisenssi">GNU General Public License Version 3</a> (GPLv3). Puedes ejecutar, copiar, modificar y redistribuir este software según los términos de la GPLv3.</p>
 <p>Al copiar, modificar o redistribuir este software o sus versiones modificadas, debes conservar los avisos de copyright y de licencia correspondientes, proporcionar el código fuente correspondiente o un medio eficaz para que los destinatarios lo obtengan conforme exige la GPLv3, e indicar claramente las modificaciones que hayas realizado en el software.</p>
+<p>El código fuente completo de esta versión está disponible en <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 <p>Una versión modificada también debe indicar claramente que no ha sido publicada oficialmente por Kitsas Oy y que Kitsas Oy no ofrece soporte ni asume responsabilidad alguna por dicha versión modificada. El nombre o las marcas de Kitsas Oy no pueden usarse sin autorización de ninguna forma que pueda inducir a los usuarios a creer que la versión modificada está publicada, respaldada o soportada por Kitsas Oy.</p>
 <p>Para conocer los derechos y obligaciones completos sobre el uso, la copia, la modificación y la redistribución de este software, consulta el texto de la GNU General Public License Version 3 que se proporciona junto con el software.</p>)HTML"));
 
@@ -145,6 +154,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>Hệ thống hỗ trợ chứng từ tài chính đa ngôn ngữ và nhiều định dạng dữ liệu, nhưng chức năng cụ thể, khả năng tương thích dữ liệu và kết quả nhập phụ thuộc vào giao diện, định dạng dữ liệu và phiên bản mà từng phần mềm tài chính cung cấp.</p>
 <p>Phần mềm này được phát hành theo <a href="ohje:/lisenssi">Giấy phép Công cộng GNU phiên bản 3</a> (GPLv3). Bạn có thể sử dụng, sao chép, sửa đổi và phân phối lại phần mềm theo các điều kiện của GPLv3.</p>
 <p>Khi sao chép, sửa đổi hoặc phân phối lại phần mềm này hay phiên bản đã sửa đổi, bạn phải giữ nguyên các thông báo bản quyền và giấy phép liên quan, cung cấp mã nguồn tương ứng hoặc cách thức hiệu quả để người nhận có được mã nguồn theo yêu cầu của GPLv3, và ghi rõ những thay đổi bạn đã thực hiện.</p>
+<p>Mã nguồn đầy đủ của phiên bản này có tại <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 <p>Phiên bản đã sửa đổi cũng phải ghi rõ rằng phiên bản đó không do Kitsas Oy chính thức phát hành, và Kitsas Oy không hỗ trợ hay chịu trách nhiệm đối với phiên bản đó. Không được sử dụng tên hoặc nhãn hiệu của Kitsas Oy khi chưa được phép theo cách có thể khiến người dùng hiểu nhầm rằng phiên bản đã sửa đổi được Kitsas Oy phát hành, chứng nhận hoặc hỗ trợ.</p>
 <p>Về toàn bộ quyền và nghĩa vụ liên quan đến việc sử dụng, sao chép, sửa đổi và phân phối lại phần mềm này, vui lòng xem toàn văn Giấy phép Công cộng GNU phiên bản 3 đi kèm phần mềm.</p>)HTML"));    if( kieli.startsWith("th") ) return tervetuloaKehys(QString::fromUtf8(R"HTML(
 <h1>ยินดีต้อนรับสู่ซอฟต์แวร์ไคลเอนต์ AutoBook!</h1>
@@ -154,6 +164,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>ระบบรองรับเอกสารทางการเงินหลายภาษาและรูปแบบข้อมูลที่หลากหลาย แต่ฟังก์ชันที่แน่นอน ความเข้ากันได้ของข้อมูล และผลลัพธ์การนำเข้าขึ้นอยู่กับอินเทอร์เฟซ รูปแบบข้อมูล และเวอร์ชันที่ซอฟต์แวร์การเงินนั้น ๆ มีให้</p>
 <p>ซอฟต์แวร์นี้เผยแพร่ภายใต้ <a href="ohje:/lisenssi">GNU General Public License Version 3</a> (GPLv3) คุณสามารถใช้งาน คัดลอก แก้ไข และเผยแพร่ซอฟต์แวร์นี้ต่อได้ตามเงื่อนไขของ GPLv3</p>
 <p>เมื่อคัดลอก แก้ไข หรือเผยแพร่ซอฟต์แวร์นี้หรือฉบับที่แก้ไขแล้วต่อ คุณต้องคงประกาศลิขสิทธิ์และสัญญาอนุญาตที่เกี่ยวข้องไว้ จัดหาโค้ดต้นฉบับที่สอดคล้องกันหรือวิธีที่มีประสิทธิผลให้ผู้รับได้รับโค้ดดังกล่าวตามที่ GPLv3 กำหนด และระบุการเปลี่ยนแปลงที่คุณทำในซอฟต์แวร์อย่างชัดเจน</p>
+<p>ซอร์สโค้ดฉบับสมบูรณ์ของเวอร์ชันนี้ดาวน์โหลดได้ที่ <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a></p>
 <p>ฉบับที่แก้ไขแล้วต้องระบุอย่างชัดเจนด้วยว่าไม่ได้เผยแพร่อย่างเป็นทางการโดย Kitsas Oy และ Kitsas Oy ไม่ได้ให้การสนับสนุนหรือรับผิดชอบต่อฉบับที่แก้ไขนั้น ห้ามใช้ชื่อหรือเครื่องหมายของ Kitsas Oy โดยไม่ได้รับอนุญาตในลักษณะที่อาจทำให้ผู้ใช้เข้าใจผิดว่าฉบับที่แก้ไขนั้นเผยแพร่ รับรอง หรือได้รับการสนับสนุนจาก Kitsas Oy</p>
 <p>สำหรับสิทธิและหน้าที่ทั้งหมดเกี่ยวกับการใช้ คัดลอก แก้ไข และเผยแพร่ซอฟต์แวร์นี้ต่อ โปรดดูข้อความ GNU General Public License Version 3 ฉบับเต็มที่มาพร้อมกับซอฟต์แวร์นี้</p>)HTML"));
 
@@ -165,6 +176,7 @@ QString tervetuloaBody(const QString& kieli)
 <p>Järjestelmä tukee monikielistä taloudellista aineistoa ja useita tietomuotoja, mutta tarkat toiminnot, tietojen yhteensopivuus ja tuonnin tulokset riippuvat kyseisen taloushallinto-ohjelmiston tarjoamista rajapinnoista, tietomuodoista ja versioista.</p>
 <p>Tämä ohjelmisto julkaistaan <a href="ohje:/lisenssi">GNU General Public License Version 3</a> -lisenssin (GPLv3) ehdoin. Voit käyttää, kopioida, muokata ja levittää tätä ohjelmistoa GPLv3:n ehtojen mukaisesti.</p>
 <p>Kopioidessasi, muokatessasi tai levittäessäsi tätä ohjelmistoa tai sen muokattuja versioita sinun tulee säilyttää asiaankuuluvat tekijänoikeus- ja lisenssimerkinnät, toimittaa vastaava lähdekoodi tai GPLv3:n edellyttämä tehokas tapa sen hankkimiseksi vastaanottajille sekä merkitä selkeästi ohjelmistoon tekemäsi muutokset.</p>
+<p>Tämän version täydellinen lähdekoodi on saatavilla osoitteessa <a href="https://github.com/qichen8342/autobook-client">https://github.com/qichen8342/autobook-client</a>.</p>
 <p>Muokatun version on myös selkeästi ilmoitettava, ettei sitä ole virallisesti julkaissut Kitsas Oy ja ettei Kitsas Oy tarjoa tukea eikä ota vastuuta kyseisestä muokatusta versiosta. Kitsas Oy:n nimeä tai tunnuksia ei saa ilman lupaa käyttää tavalla, joka voisi johtaa käyttäjät uskomaan, että muokatun version on julkaissut, hyväksynyt tai sitä tukee Kitsas Oy.</p>
 <p>Tämän ohjelmiston käyttöä, kopiointia, muokkaamista ja levittämistä koskevat täydelliset oikeudet ja velvollisuudet on esitetty ohjelmiston mukana toimitetussa GNU General Public License Version 3 -lisenssitekstissä.</p>)HTML"));
 }

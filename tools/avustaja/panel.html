@@ -1789,6 +1789,12 @@
           showLoginError();
           return;
         }
+        if (response.error === 'local_book' || (response.status === 403 && /local_book/.test(response.body || ''))) {
+          const L = { zh: '本地账套不能使用 AI 问答，帮助文档仍可查看（"帮助主题"页签或直接提问搜索帮助）。', en: 'AI questions are not available for local books. Help pages are still available (Help topics tab, or ask to search the help).', fi: 'Tekoälykysymykset eivät ole käytössä paikallisessa kirjanpidossa. Ohjesivut ovat edelleen käytettävissä (Ohjeaiheet-välilehti tai kysy hakeaksesi ohjeista).', sv: 'AI-frågor är inte tillgängliga för lokal bokföring. Hjälpsidorna finns kvar (fliken Hjälpämnen eller fråga för att söka i hjälpen).', es: 'Las preguntas a la IA no están disponibles en contabilidades locales. Las páginas de ayuda siguen disponibles (pestaña Temas de ayuda o pregunte para buscar en la ayuda).', et: 'Kohaliku raamatupidamise puhul tehisintellekti küsimused ei ole saadaval. Abilehed on endiselt kasutatavad (Abiteemad või küsi abist otsimiseks).', ru: 'Вопросы к ИИ недоступны для локальной бухгалтерии. Справка по-прежнему доступна (вкладка «Темы справки» или задайте вопрос для поиска по справке).', uk: 'Запитання до ШІ недоступні для локального обліку. Довідка залишається доступною (вкладка «Теми довідки» або поставте запитання для пошуку в довідці).', tr: 'Yerel defterlerde AI soruları kullanılamaz. Yardım sayfaları kullanılabilir (Yardım konuları sekmesi veya yardımda aramak için sorun).', fa: 'پرسش از هوش مصنوعی برای دفترهای محلی در دسترس نیست. صفحات راهنما همچنان در دسترس است (زبانه موضوعات راهنما یا برای جستجو در راهنما بپرسید).', th: 'สมุดบัญชีในเครื่องใช้การถาม AI ไม่ได้ ยังดูหน้าช่วยเหลือได้ (แท็บหัวข้อช่วยเหลือ หรือถามเพื่อค้นหาในความช่วยเหลือ)', vi: 'Sổ kế toán cục bộ không dùng được hỏi đáp AI. Vẫn xem được trang trợ giúp (thẻ Chủ đề trợ giúp hoặc đặt câu hỏi để tìm trong trợ giúp).' };
+          endTransientStatus('', 2000);
+          addHistory('System', L[lang()] || L.en);
+          return;
+        }
         if (response.status === 401) {
           showInvalidTokenError();
           return;

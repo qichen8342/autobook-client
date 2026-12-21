@@ -1,0 +1,49 @@
+AutoBook - third-party components
+=================================
+
+AutoBook itself is licensed under the GNU General Public License version 3
+(see LICENSE.txt) and is based on Kitsas by Arto Hyvättinen and Kitsas Oy
+(see NOTICE.txt). The following third-party components are distributed with
+AutoBook. Each remains under its own licence; the licence texts are in this
+folder.
+
+Qt 6.8.3 (The Qt Company Ltd. and other contributors)
+  Files: Qt6*.dll, plugins and resources in this folder
+  Licence: GNU Lesser General Public License v3 (LGPL-3.0.txt); some modules
+  are also available under GPLv3 (LICENSE.txt).
+  Source: https://download.qt.io/archive/qt/6.8/6.8.3/single/
+  Qt is linked dynamically. You may replace the Qt DLLs with your own
+  compatible build of Qt 6.8.
+  Qt WebEngine contains Chromium and its third-party components; their
+  notices are published with the Qt WebEngine source code
+  (qtwebengine/src/3rdparty).
+
+OpenSSL 3 (The OpenSSL Project Authors)
+  Files: libcrypto-3-x64.dll, libssl-3-x64.dll
+  Licence: Apache License 2.0 (Apache-2.0.txt)
+  Source: https://www.openssl.org/source/
+
+OpenJPEG (Université catholique de Louvain and contributors)
+  Files: openjp2.dll
+  Licence: BSD 2-Clause (OpenJPEG-BSD-2-Clause.txt)
+  Source: https://github.com/uclouvain/openjpeg
+
+WinSparkle (Vaclav Slavik)
+  Files: WinSparkle.dll
+  Licence: MIT (WinSparkle-MIT.txt)
+  Source: https://github.com/vslavik/winsparkle
+
+Lucide icons (Lucide Contributors; portions Cole Bemis / Feather)
+  Built into AutoBook.exe
+  Licence: ISC (Lucide-ISC.txt)
+  Source: https://github.com/lucide-icons/lucide
+
+GNU FreeFont: FreeSans, FreeMono
+  Built into AutoBook.exe
+  Licence: GNU GPL v3 or later with font exception (GNU-FreeFont.txt)
+  Source: https://www.gnu.org/software/freefont/
+
+Microsoft Visual C++ runtime (vcruntime140*.dll, msvcp140.dll) and DirectX
+shader compiler (dxcompiler.dll, dxil.dll)
+  Redistributed under the Microsoft Visual Studio and Windows SDK
+  redistribution terms. These are system libraries in the GPL sense.

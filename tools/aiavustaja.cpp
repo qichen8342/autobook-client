@@ -304,7 +304,11 @@ void AiAvustaja::kutsu(int tunnus, const QString &nimi, const QVariant &arg)
     } else if( nimi == QLatin1String("getCredits") ) {
         haeKrediitit(tunnus);
     } else if( nimi == QLatin1String("ask") ) {
-        kysy(tunnus, map);
+        // Paikallinen kirjanpito: ei tekoälykysymyksiä (ohjeet ovat käytössä)
+        if( paikallinenKirjanpito() )
+            vastaa(tunnus, QVariantMap{{"ok", false}, {"error", "local_book"}});
+        else
+            kysy(tunnus, map);
     } else if( nimi == QLatin1String("listConversations") || nimi == QLatin1String("openConversation")
                || nimi == QLatin1String("deleteConversation") || nimi == QLatin1String("newConversation") ) {
         keskustelut(tunnus, nimi, arg);
@@ -366,6 +370,12 @@ QVariantMap AiAvustaja::kayttajaTiedot() const
                        {"email", email}, {"name", nimi}, {"company", yritys},
                        {"address", osoite.join(QStringLiteral(", "))},
                        {"cloud_id", pilvi ? pilvi->pilviId() : 0}};
+}
+
+bool AiAvustaja::paikallinenKirjanpito() const
+{
+    // Avoinna on kirjanpito, joka ei ole pilvessä (SQLite-tiedosto)
+    return kp()->yhteysModel() && !qobject_cast<PilviModel*>(kp()->yhteysModel());
 }
 
 bool AiAvustaja::pilviKirjanpito() const
@@ -644,7 +654,8 @@ void AiAvustaja::ohjeVastaus(int tunnus, const QString &kysymys)
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     req.setTransferTimeout(120000);
     QNetworkReply* reply = verkko_->post(req, QJsonDocument::fromVariant(runko).toJson(QJsonDocument::Compact));
-    connect(reply, &QNetworkReply::finished, this, [this, reply, tunnus] {
+    const bool paikallinen = paikallinenKirjanpito();
+    connect(reply, &QNetworkReply::finished, this, [this, reply, tunnus, paikallinen] {
         reply->deleteLater();
         const int status = tila(reply);
         const QByteArray teksti = reply->readAll();
@@ -653,6 +664,11 @@ void AiAvustaja::ohjeVastaus(int tunnus, const QString &kysymys)
         if( status < 200 || status >= 300 || !ok ) {
             vastaa(tunnus, QVariantMap{{"ok", false}, {"status", status}, {"body", QString::fromUtf8(teksti.left(500))}});
             return;
+        }
+        if( paikallinen ) {
+            // Paikallinen kirjanpito: vain ohjesivut, ei tekoälyn vastausta
+            data.remove("answer");
+            data.insert("aiDisabled", true);
         }
         data.insert("ok", true);
         vastaa(tunnus, data);

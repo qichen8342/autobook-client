@@ -4374,8 +4374,8 @@ Oota hetk ja ava see aken uuesti.</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Juba palkades kirjendatud – vajuta &quot;Panga sidumine / Ei kande&quot;, ära kirjenda kuluna</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>Juba palkades kirjendatud – uuesti ei kirjendata</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

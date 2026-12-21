@@ -4069,8 +4069,8 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp"/>

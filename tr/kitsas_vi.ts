@@ -4414,8 +4414,8 @@ Hãy đợi một lát rồi mở lại cửa sổ này.</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Đã ghi sổ trong bảng lương – bấm &quot;Khớp ngân hàng / Không ghi sổ&quot;, không ghi là chi phí</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>Đã ghi sổ trong bảng lương – không ghi lại</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

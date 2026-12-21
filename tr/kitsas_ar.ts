@@ -4388,8 +4388,8 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
         </message>
         <message>
             <location filename="../tools/finvoicehaku.cpp" line="333" />
-            <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-            <translation>مسجّل مسبقاً في الرواتب – اضغط «مطابقة البنك / بدون ترحيل»، ولا تسجّله كمصروف</translation>
+            <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+            <translation>قبلاً في حقوق مقيدة – مرة أخرى قيد لا يُقيَّد</translation>
         </message>
         <message>
             <location filename="../tools/finvoicehaku.cpp" line="387" />

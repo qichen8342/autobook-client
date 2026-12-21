@@ -4402,8 +4402,8 @@ Espera un momento y vuelve a abrir esta ventana.</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Ya contabilizado en nóminas – pulse «Conciliación bancaria / Sin contabilización», no lo contabilice como gasto</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>Ya contabilizado en nóminas – no se contabiliza de nuevo</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

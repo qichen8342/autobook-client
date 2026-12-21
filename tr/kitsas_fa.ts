@@ -4390,8 +4390,8 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>قبلاً در حقوق ثبت شده – دکمه «تطبیق بانکی / بدون ثبت» را بزنید، به‌عنوان هزینه ثبت نکنید</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>قبلاً در حقوق ثبت شده – دوباره ثبت نمی‌شود</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

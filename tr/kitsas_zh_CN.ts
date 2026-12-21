@@ -4414,8 +4414,8 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>工资已入账，请点击“银行匹配/不入账”，不要记为费用</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>工资已入账，不需重复入账。</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp"/>

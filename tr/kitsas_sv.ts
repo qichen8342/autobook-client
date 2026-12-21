@@ -4409,8 +4409,8 @@ Vänta en stund och öppna det här fönstret igen.</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Redan bokfört i lönerna – klicka på &quot;Bankmatchning / Ingen bokföring&quot;, bokför inte som kostnad</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>Redan bokfört i lönerna – bokförs inte igen</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

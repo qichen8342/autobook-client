@@ -54,6 +54,7 @@ private:
     QVariantMap tokenTiedot() const;
     QVariantMap kayttajaTiedot() const;
     bool pilviKirjanpito() const;
+    bool paikallinenKirjanpito() const;
     QString pohjaOsoite() const;
 
     void tarkastaToken(int tunnus);

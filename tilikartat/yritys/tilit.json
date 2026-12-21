@@ -8943,19 +8943,19 @@
         "numero":  2871,
         "tyyppi":  "BO",
         "nimi":  {
-                     "fi":  "Ostovelat",
-                     "es":  "Proveedores",
-                     "sv":  "Leverantörsskulder",
-                     "zh":  "应付账款",
-                     "en":  "Trade payables",
-                     "th":  "เจ้าหนี้การค้า",
-                     "ru":  "Кредиторская задолженность",
-                     "et":  "Ostuvõlad",
-                     "tr":  "Ticari borçlar",
-                     "fa":  "حساب‌های پرداختنی",
-                     "vi":  "Phải trả người bán",
-                     "uk":  "Кредиторська заборгованість",
-                     "ar":  "التجارة payables"
+                     "fi":  "Ostovelat (tilisiirto/pankkikortti)",
+                     "es":  "Acreedores comerciales (transferencia/tarjeta de débito)",
+                     "sv":  "Leverantörsskulder (överföring/bankkort)",
+                     "zh":  "应付账款（银行账户/借记卡）",
+                     "en":  "Trade payables (bank transfer/debit card)",
+                     "th":  "เจ้าหนี้การค้า (โอนเงิน/บัตรเดบิต)",
+                     "ru":  "Кредиторская задолженность (перевод/дебетовая карта)",
+                     "et":  "Ostuvõlad (ülekanne/deebetkaart)",
+                     "tr":  "Satın alma borçları (havale/banka kartı)",
+                     "fa":  "حساب‌های پرداختنی (انتقال بانکی/کارت بانکی)",
+                     "vi":  "Phải trả người bán (chuyển khoản/thẻ ghi nợ)",
+                     "uk":  "Кредиторська заборгованість (переказ/дебетова картка)",
+                     "ar":  "الذمم الدائنة التجارية (تحويل بنكي/بطاقة خصم)"
                  },
         "erittely":  2,
         "laajuus":  1
@@ -9103,7 +9103,7 @@
                      "uk":  "Покупки дебетовою карткою",
                      "ar":  "المدين card purchases"
                  },
-        "laajuus":  1
+        "laajuus":  9
     },
     {
         "numero":  2888,

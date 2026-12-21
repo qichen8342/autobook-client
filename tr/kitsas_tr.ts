@@ -4401,8 +4401,8 @@ Biraz bekleyip bu pencereyi yeniden açın.</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Bordroda zaten kaydedildi – &quot;Banka eşleştirme / Kayıt yok&quot; düğmesine basın, gider olarak kaydetmeyin</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>Bordroda zaten kaydedildi – tekrar kaydedilmez</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

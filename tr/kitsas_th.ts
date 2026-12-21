@@ -4387,8 +4387,8 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>บันทึกในเงินเดือนแล้ว – กด &quot;จับคู่ธนาคาร / ไม่บันทึกบัญชี&quot; ห้ามบันทึกเป็นค่าใช้จ่าย</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>บันทึกในเงินเดือนแล้ว – ไม่ต้องบันทึกซ้ำ</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

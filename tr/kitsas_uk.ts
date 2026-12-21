@@ -4294,8 +4294,8 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="333"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Уже проведено в зарплаті – натисніть «Звірка з банком / Без проведення», не проводьте як витрату</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>Уже проведено в зарплаті – повторно не проводиться</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp" line="387"/>

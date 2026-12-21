@@ -4407,8 +4407,8 @@ Wait a moment and open this window again.</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp"/>
-        <source>Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi</source>
-        <translation>Already booked in payroll – click &quot;Bank match / No posting&quot;, do not book as an expense</translation>
+        <source>Palkoissa jo kirjattu – ei kirjata uudelleen</source>
+        <translation>Already booked in payroll – do not book again</translation>
     </message>
     <message>
         <location filename="../tools/finvoicehaku.cpp"/>

@@ -347,16 +347,7 @@ void FinvoiceHaku::kumppaniSaapuu(QVariant *data, const QVariantMap json)
     // Palkoissa jo kirjattu lakisääteinen vakuutuslasku: ei vientejä, jottei
     // kulu kirjaudu kahteen kertaan. Pankkimaksu kirjataan palkkavelkaa vastaan.
     eiKirjata_ = eiKirjata(ehdotus_);
-    QString lakisaateinen = lakisaateinenTeksti(ehdotus_);
-    // 12-19 alkaen palkoissa jo kirjattu lasku tulee tavallisena ehdotuksena
-    // (9999 / 9999, eiLaskettava): sama syyteksti ja otsikko näkyviin
-    const bool eiLaskettava = ehdotus_.value("eiLaskettava").toBool();
-    if( lakisaateinen.isEmpty() && eiLaskettava ) {
-        QVariantMap syyEhdotus = ehdotus_;
-        syyEhdotus.insert("lahde", QStringLiteral("statutory"));
-        syyEhdotus.insert("eiKirjata", true);
-        lakisaateinen = lakisaateinenTeksti(syyEhdotus);
-    }
+    const QString lakisaateinen = lakisaateinenTeksti(ehdotus_);
     const int menotili = kmap.value("menotili", kp()->asetukset()->asetus(AsetusModel::OletusMenotili)).toInt();
     QString ennakkoveroHuom;
     if( onkoEnnakkovero(json) ) {
@@ -373,17 +364,6 @@ void FinvoiceHaku::kumppaniSaapuu(QVariant *data, const QVariantMap json)
         for( const TositeVienti& vienti : muodostaViennit(json, ehdotus_, menotili,
                                                            kp()->onkoMaksuperusteinenAlv(pvm), &aiEhdotus))
             nykyTosite_->viennit()->lisaa(vienti);
-    } else {
-        // Palkoissa jo kirjattu: näkyviin 9999 / 9999 laskun summalla,
-        // jotta kulu ei kirjaudu kahdesti mutta lasku näkyy ja voidaan maksaa.
-        const QList<TositeVienti> viennit = eiKirjattavanViennit(json, menotili);
-        for( const TositeVienti& vienti : viennit)
-            nykyTosite_->viennit()->lisaa(vienti);
-        if( viennit.isEmpty() ) {
-            // Ei hiljaista ohitusta: tili 9999 puuttuu tai summaa ei saatu
-            ennakkoveroHuom = tr("Palkoissa jo kirjattu lasku: tiliä 9999 ei löydy tai laskun summaa ei voitu lukea – kirjaa lasku käsin 9999 / 9999.");
-            nykyTosite_->asetaHuomio(true);
-        }
     }
 
     QStringList huomautukset;
@@ -391,8 +371,8 @@ void FinvoiceHaku::kumppaniSaapuu(QVariant *data, const QVariantMap json)
         huomautukset << ennakkoveroHuom;
     if( !lakisaateinen.isEmpty() ) {
         huomautukset << lakisaateinen;
-        if( eiKirjata_ || eiLaskettava )
-            nykyTosite_->asetaOtsikko( tr("Palkoissa jo kirjattu – paina Pankkitäsmäytys / Ei kirjausta, älä kirjaa kuluksi") + QStringLiteral(": ") + nykyTosite_->otsikko());
+        if( eiKirjata_ )
+            nykyTosite_->asetaOtsikko( tr("Palkoissa jo kirjattu – ei kirjata uudelleen") + QStringLiteral(": ") + nykyTosite_->otsikko());
         else
             nykyTosite_->asetaHuomio(true);     // käyttäjä päättää: kuluksi tai poisto
         aiEhdotus = false;
@@ -483,42 +463,6 @@ QList<TositeVienti> FinvoiceHaku::ennakkoveroViennit(const QVariantMap &json, bo
     tulos << kulu;
 
     if( ok ) *ok = true;
-    return tulos;
-}
-
-QList<TositeVienti> FinvoiceHaku::eiKirjattavanViennit(const QVariantMap &json, int menotili)
-{
-    QList<TositeVienti> tulos;
-    if( !kp()->tilit()->tiliNumerolla(9999).onkoValidi() )
-        return tulos;
-    // Laskun summa = tavallisen kirjauksen vastakirjaus (ostovelka), joka
-    // muodostetaan ensimmäiseksi: oikein myös hyvityslaskulla ja käännetyllä
-    // verovelvollisuudella (veroviennit kumoavat toisensa).
-    const QList<TositeVienti> tavalliset = muodostaViennit(json, QVariantMap(), menotili, false, nullptr);
-    if( tavalliset.isEmpty() )
-        return tulos;
-    const Euro summa = tavalliset.first().kreditEuro() - tavalliset.first().debetEuro();
-    if( summa == Euro::Zero )
-        return tulos;
-    const QDate pvm = json.value("lasku").toMap().value("pvm").toDate();
-    TositeVienti vasta;
-    vasta.setPvm(pvm);
-    vasta.setTyyppi(TositeVienti::OSTO + TositeVienti::VASTAKIRJAUS);
-    vasta.setTili(9999);
-    vasta.setEra(0);
-    TositeVienti kulu;
-    kulu.setPvm(pvm);
-    kulu.setTyyppi(TositeVienti::OSTO + TositeVienti::KIRJAUS);
-    kulu.setTili(9999);
-    kulu.setEra(0);
-    if( summa > Euro::Zero ) {
-        vasta.setKredit(summa);
-        kulu.setDebet(summa);
-    } else {
-        vasta.setDebet(Euro::Zero - summa);
-        kulu.setKredit(Euro::Zero - summa);
-    }
-    tulos << vasta << kulu;
     return tulos;
 }
 
@@ -1086,8 +1030,7 @@ void FinvoiceHaku::xmlSaapuu(QVariant *data)
 
     nykyTosite_->liitteet()->lisaa(data->toByteArray(), laskunTiedosto(".xml"));
     // Ei kirjattava lasku jää näkyviin Saapuneisiin hylättynä (ei avoimena työnä)
-    // Myös palkoissa jo kirjattu lasku jää näkyviin Saapuneisiin (ei hylätä)
-    nykyTosite_->tallenna(Tosite::SAAPUNUT);
+    nykyTosite_->tallenna(eiKirjata_ ? Tosite::HYLATTY : Tosite::SAAPUNUT);
 }
 
 void FinvoiceHaku::tallennettu(int tositeId)

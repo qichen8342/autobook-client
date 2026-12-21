@@ -48,7 +48,6 @@ public:
     // käyttäjälle näytettävän selityksen (tyhjä, jos lasku on tavallinen).
     static QString lakisaateinenTeksti(const QVariantMap& ehdotus);
     static bool eiKirjata(const QVariantMap& ehdotus);
-    static QList<TositeVienti> eiKirjattavanViennit(const QVariantMap& json, int menotili);
     /** Pilven muodostama ennakkoverolasku ("ennakkovero"-kenttä) */
     static bool onkoEnnakkovero(const QVariantMap& json);
     /** Ennakkoverolaskun viennit "kirjaus"-kentän asetusavaimista; ok=false jos tili puuttuu */
@@ -109,7 +108,7 @@ protected:
     bool varattu_ = false;
     QVariantList liitteet_;
     QVariantMap ehdotus_;
-    bool eiKirjata_ = false;    // 9999/9999, ei kulua
+    bool eiKirjata_ = false;    // tallennetaan hylättynä ilman vientejä
     int ehdotusKierros_ = 0;
 
     QVariantList statusLista_;

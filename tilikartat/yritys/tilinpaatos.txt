@@ -1,0 +1,2994 @@
+[fi]
+## Raportit
+#MIKRO
+@tase/PMA!TASE (TILINPÄÄTÖS)@
+#PIEN
+@tase/PMA!TASE (TILINPÄÄTÖS)@
+#ISO
+@tase/yleinen!TASE (TILINPÄÄTÖS)@
+##Tuloslaskelma
+#mikrobrutto -I -P Mikroyrityksen lyhyt bruttotuloslaskelma
+@tulos/mikrobrutto!TULOSLASKELMA (TILINPÄÄTÖS)@
+#pienbrutto -I -M Pienyrityksen bruttotuloslaskelma
+@tulos/pienbrutto!TULOSLASKELMA (TILINPÄÄTÖS)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!TULOSLASKELMA (TILINPÄÄTÖS)@
+<h2>Tilinpäätöksen liitetiedot</h2>
+#MIKRO
+<p>Tilinpäätöksen laatimisessa on noudatettu pien- ja mikroyrityksen tilinpäätöksessä esitettävistä tiedoista annetun asetuksen (PMA) mikroyrityssäännöstöä.</p>
+#PIEN
+<p>Tilinpäätöksen laatimisessa on noudatettu pien- ja mikroyrityksen tilinpäätöksessä esitettävistä tiedoista annetun asetuksen (PMA) pienyrityssäännöstöä.</p>
+#ISO
+<b>Yrityksestä on annettava täydet liitetiedot ja laadittava toimintakertomus</b>
+<p>Liitetiedot sisältävät ainakin
+<ol><li>tilinpäätöksen esittämistapaa koskevat tiedot</li>
+<li>tilinpäätöksen laatimisperusteet</li>
+<li>tuloslaskelmaa koskevat liitetiedot</li>
+<li>tasetta koskevat liitetiedot</li>
+<li>liitetiedot käypään arvoon merkitsemisestä</li>
+<li>tuloveroja koskevat tiedot</li>
+<li>vakuudet, vastuusitoumukset ja taseen ulkopuoliset järjestelyt</li>
+<li>tiedot tilintarkaastajien palkkioista</li>
+<li>lähipiiriliiketoimet</li>
+<li>tiedot henkilöstöstä ja toimielinten jäsenistä</li>
+<li>omistukset muissa yrityksissä</li>
+<li>konserniin kuuluvaa kirjanpitovelvollista koskevat tiedot</li></ol>
+<p>Lisäksi liitetietona on annettava tiedot sidotuista rahastoista</p>
+## Liitetiedot
+#laatimisperuste Tilinpäätöksessä käytetään valinnaisia laatimisperusteita
+<p>Vaihto-omaisuus (käyttöjärjestys poikkeaa hankkimisjärjestyksestä)</p>
+<p>Taseeseen aktivoidut aineettomat oikeudet (hankintamenoa ei poisteta 10 vuodessa)</p>
+<p>Kehitysmeno, liikearvo tai muu pitkävaikutteinen meno (ei kirjattu kuluksi tai poisteta 10 vuodessa)</p>
+<p>Pitkän valmistusajan vaativa suorite (jos tulo kirjataan valmistusasteen mukaisesti)</p>
+<p>Rahoitusväline ja sijoituskiinteistö (jos arvostetaan käypään arvoon)</p>
+<p>Valuuttakurssi (jos ei käytetty tilinpäätöspäivän kurssia)</p>
+<p>Pysyviin vastaaviin kuuluvat hyödykkeet (hankitamenoon luettu muutakin kuin hankinnasta ja valmistuksesta johtuvat muuttuvat menot)</p>
+<p>Koneiden ja kaluston sekä rakennusten suunnitelmapoistot (poikkeavat verotuksessa hyväksytyistä enimmäispoistoista)</p>
+<p>Taseeseen merkitys rahoitusleasing-hankinnat</p>
+#kvstand Laadinnassa käytetty kansainvälisiä tilinpäätösstandadeja
+<p>Laadinnassa on noudatettu .... (kansainväliset tilinpäätösstandardit)</p>
+#poik -ISO Poikkeukselliset erät
+<h2>Poikkeukselliset erät</h2>
+<p>Tähän tieto poikkeuksellisista tuottojen ja kulujen määrästä, jos erät ovat olennaisia.</p>
+#jalkeen Olennaiset tapahtumat tilikauden jälkeen
+<h2>Olennaiset tapahtumat tilikauden jälkeen </h2>
+<p> Tähän tieto olennaisista tapahtumista ja niiden taloudellisesta merkityksestä </p>
+#arvonkorotus Arvonkorotusrahasto
+<h2>Arvonkorotusrahasto</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Arvonkorotusrahasto {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Arvonkorotusrahaston lisäys</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Arvonkorotusrahasto {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Käypään arvoon merkitseminen
+<h2>Käypään arvoon merkitseminen</h2>
+<ol>
+<li>Arvonmääritysmallien ja -menettelyjen keskeiset olettamukset</li>
+<li>Kustakin rahoitusväline- ja muusta omaisuuslajista yhteenlaskettu käypä arvo</li>
+<li>Arvonmuutoksesta tuloslaskelmaan ja käyvän arvon rahastoon merkitty määrä</li>
+<li>Kustakin johdannainnaissopimuslajista tieto niiden käytön laajuudesta</li>
+<li>Jokaisen lajin luonne sekä olennaiset ehdot, jotka voivat vaikuttaa rahavirtojen määrään, ajoitukseen ja varmuuteen</li>
+<li>Käyvän rahan muutokset tilikauden aikana</li>
+</ol>
+#johdannaiset Rahoitusjohdannaiset
+<h2>Rahoitusjohdannaiset</h2>
+<p>Jokaisen johdannaislajin osalta johdannaisten käypä arvo, sekä tiedot käytön laajuudesta  ja luonteesta</p>
+#pitkalaina Yli viiden vuoden kuluttua erääntyvät lainat
+<h2>Pitkäaikaiset lainat</h2>
+<p>Yli viiden vuoden kuluttua erääntyvät pitkäaikaiset velat yhteensä XXX euroa.</p>
+#vastuut Esineoikeudelliset vakuudet
+<h2>Annetut esineoikeudelliset vakuudet</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Käteispantit</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Ajoneuvokiinnitykset</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Yrityskiinnitykset</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Kiinteistökiinnitykset</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Muu esinevakuus</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Yhteensä</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Taseen ulkopuoliset sitoumukset
+<h2>Taseen ulkopuoliset sitoumukset</h2>
+<p>Taseen ulkopuolisten sitoumusten yhteismäärä on XXX euroa.</p>
+<p>Edellä esitettyyn yhteismäärään sisältyy ...... Lisäksi .... </p>
+#elake Eläkevastuu, jota ei siirretty vakuutuslaitoksen kannettavaksi
+<h2>Eläkevastuut</h2>
+<p>Eläkevastuu, jota ei ole siirretty eläkelaitoksen hoidettavaksi</p>
+#emoyritys Tiedot emoyrityksestä
+<h2>Tiedot emoyrityksestä</h2>
+<p>Emoyrityksen nimi ja kotipaikka sekä tiedot siitä konsernitilinpäätöksen laativasta kosernista, johon yritys välittömimmin kuuluu</p>
+#lahilainat Lainat ja sitoumukset hallintoelimiin kuuluvien puolesta
+<h2>Lainat hallintoelimiin kuuluville sekä heidän puolestaan annetut sitoumukset</h2>
+<p>Toiminnanjohtajasta, hallituksen jäsenistä ja varajäsenistä, sekä vastaaviin toimielimiin kuuluvista, toimielinkohtaisena liitetietona</p>
+<ol>
+<li>rahalainojen yhteenlaskettu määrä, määrän vähennys ja lisäys, pääasialliset korko- ja muut ehdot</li>
+<li>vakuuksien ja vastuusitoumusten yhteenlaskettu määrä ja pääasiallinen sisältö</li>
+<li>eläkesitoumukset näistä tehtävistä</li>
+</ol>
+#intressi -MIKRO Liiketoimet intressitahojen kanssa
+<h2>Liiketoimet intressitahojen kanssa</h2>
+<p>Oikeushenkilöt, jotka yrityksen kanssa määräysvalta- tai osakkuussuhteessa; sekä toimitusjohtaja, hallituksen jäsen ja varajäsen sekä vastaavien toimielinten jäsenet</p>
+<ol>
+<li>kuvaus liiketoimesta</li>
+<li>liiketoimen arvo</li>
+<li>intressisuhteen luonne</li>
+<li>muut taloudellisen aseman arvioimisen kannalta välttämättömät tiedot liiketoimesta</li>
+</ol>
+#HENKILOSTO
+<h2>Henkilöstön määrä</h2>
+@henkilosto@Henkilöstöä keskimäärin
+#muut -MIKRO Olennaiset ja riitävän kuvan kannalta tarpeellinen toimintakertomustieto
+<h2>Muut tiedot</h2>
+<p>Tiedot, jotka ovat tarpeen oikean ja riittävän kuvan antamiseksi. </p>
+?muoto=oy
+##Osakeyhtiön pääoma ja vapaan oman pääoman käyttö
+#oypaaoma Oman pääoman muutokset
+<h2>Oman pääoman muutokset</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Osakepääoma {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Osakepääoman korotus</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Osakepääoma {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Ylikurssirahasto {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Ylikurssirahaston lisäys</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Ylikurssirahasto {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Arvonkorotusrahasto {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Arvonkorotusrahaston lisäys</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Arvonkorotusrahasto {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Sidottu oma pääoma yhteensä</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Sijoitetun vapaan oman pääoman rahasto {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Sijoitetun vapaan oman pääoman lisäys</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Sijoitetun vapaan oman pääoman rahasto {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Yhtiöjärjestyksen mukaiset rahastot {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Yhtiöjärjestyksen mukaisten rahastojen lisäys</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Yhtiöjärjestyksen mukaiset rahastot {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Muut rahastot {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Muiden rahastojen lisäys</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Muut rahastot {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Edellisten tilikausien voitto (tappio) {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Osingonjako</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Omien osakkeiden osto</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Siirto osakepääomaan tai sijoitetun oman pääoman rahastoon</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Voittovarojen siirto yhtiöjärjestyksen mukaiseen rahastoon</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Edellisen tilikauden virheen oikaisu</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Edellisten tilikausien voitto (tappio) {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Tilikauden voitto (tappio)</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Oman pääoman ehtoinen pääomalaina {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Oman pääoman ehtoisen pääomalainan lisäys</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Oman pääoman ehtoinen pääomalaina {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Vapaa oma pääoma yhteensä</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>OMA PÄÄOMA YHTEENSÄ</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Laskelma jakokelpoisesta omasta pääomasta
+<h2>Laskelma jakokelpoisesta omasta pääomasta</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Voitto edellisiltä tilikausilta</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Tilikauden voitto</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Sijoitetun vapaan oman pääoman rahasto</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Muut jakokelpoiset rahastot</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Määrä, joka yhtiöjärjestyksen mukaan on jätettävä jakamatta tai siirrettävä rahastoon</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Muut jakokelvottomat erät</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Aktivoidut kehittämismenot</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Yhteensä</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Pääomalainan haltijat ovat oikeutettuja X,XX euroon jakokelpoisesta vapaasta omasta pääomasta.</p>
+@?
+
+#oyeiosinko -oykaytto Ei osinkoa
+<h2>Hallituksen ehdotus jakokelpoisen vapaan oman pääoman käytöstä</h2>
+<p>Hallitus ehdottaa, että osinkoa ei jaeta.</p>
+#oykaytto -oyeiosinko Hallituksen ehdotus vapaan oman pääoman käytöstä
+<h2>Hallituksen ehdotus jakokelpoisen vapaan oman pääoman käytöstä</h2>
+<p>Jakokelpoinen vapaa oma pääoma on {{e2251 e2371 e206..208}}</p>
+<p>Hallitus ehdottaa, että osinkoa jaetaan XX euroa per osake, eli yhteensä XXX euroa. Osinko on nostettavissa yhtiökokousta seuraavana päivänä.</p>
+
+?muoto=tmi
+##Elinkeinonharjoittajan oma pääoma
+#tmipaaoma Oman pääoman muutokset
+<h2>Oman pääoman muutokset</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Oma pääoma {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Yksityissijoitukset</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Yksityisotot</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Tilikauden voitto (tappio) </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Oman pääoman lisäys (vähennys) yhteensä</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Oma pääoma {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Kirjanpito
+#sahko Sähköinen kirjanpito ja arkistointi
+<h2>Kirjanpitoaineisto</h2>
+<p>Kirjanpito on järjestetty AutoBook-ohjelmistolla. Tilinpäätös, tase-erittelyt, tilikartta, pää- ja päiväkirjat sekä tositteet on arkistoitu sähköiseksi arkistoksi.
+</p>
+#-sahko
+<h2>Kirjanpitoaineisto</h2>
+<p>Selvitys kirjanpitoaineistosta ja sen säilyttämisestä</p>
+#
+<h2>Allekirjoitukset</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Tilinpäätöksen laatija
+<p>Tilinpäätöksen laati {{pvm}} {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Tilintarkastus
+#tilintarkastus Tilintarkastusmerkintä
+<h2>Tilintarkastusmerkintä</h2>
+<p>Suoritetusta tilintarkastuksesta on tänään annettu kertomus</p>
+<p>____________________  ___. päivänä _________kuuta  _________ </p>
+<p>
+<p>
+[sv]
+## Rapporter
+#MIKRO
+@tase/PMA!BALANSRÄKNING (BOKSLUT)@
+#PIEN
+@tase/PMA!BALANSRÄKNING (BOKSLUT)@
+#ISO
+@tase/yleinen!BALANSRÄKNING (BOKSLUT)@
+##Resultaträkning
+#mikrobrutto -I -P Mikroföretagets korta resultaträkning utgående från bruttoresultatet
+@tulos/mikrobrutto!RESULTATRÄKNING (BOKSLUT)@
+#pienbrutto -I -M Småföretagets resultaträkning utgående från bruttoresultatet
+@tulos/pienbrutto!RESULTATRÄKNING (BOKSLUT)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!RESULTATRÄKNING (BOKSLUT)@
+<h2>Noter till bokslutet</h2>
+#MIKRO
+<p>Vid upprättandet av bokslutet har bestämmelserna för mikroföretag i förordningen om uppgifter som ska lämnas i små- och mikroföretags bokslut (PMF) iakttagits.</p>
+#PIEN
+<p>Vid upprättandet av bokslutet har bestämmelserna för småföretag i förordningen om uppgifter som ska lämnas i små- och mikroföretags bokslut (PMF) iakttagits.</p>
+#ISO
+<b>Företaget ska lämna fullständiga noter och upprätta en verksamhetsberättelse</b>
+<p>Noterna omfattar åtminstone
+<ol><li>uppgifter om bokslutets presentationssätt</li>
+<li>bokslutets upprättandegrunder</li>
+<li>noter som gäller resultaträkningen</li>
+<li>noter som gäller balansräkningen</li>
+<li>noter om värdering till verkligt värde</li>
+<li>uppgifter om inkomstskatter</li>
+<li>säkerheter, ansvarsförbindelser och arrangemang utanför balansräkningen</li>
+<li>uppgifter om revisorernas arvoden</li>
+<li>transaktioner med närstående</li>
+<li>uppgifter om personalen och organens medlemmar</li>
+<li>innehav i andra företag</li>
+<li>uppgifter om en bokföringsskyldig som hör till en koncern</li></ol>
+<p>Dessutom ska uppgifter om bundna fonder lämnas som noter</p>
+##Noter
+#laatimisperuste I bokslutet används alternativa grunder för upprättandet
+<p>Omsättningstillgångar (förbrukningsordningen avviker från anskaffningsordningen)</p>
+<p>Aktiverade immateriella rättigheter (anskaffningsutgiften avskrivs inte inom 10 år)</p>
+<p>Utvecklingsutgift, goodwill eller annan utgift med lång verkningstid (inte kostnadsförd eller avskriven inom 10 år)</p>
+<p>Prestation med lång tillverkningstid (om intäkten redovisas enligt färdigställandegrad)</p>
+<p>Finansiellt instrument och förvaltningsfastighet (om de värderas till verkligt värde)</p>
+<p>Valutakurs (om bokslutsdagens kurs inte har använts)</p>
+<p>Nyttigheter som hör till bestående aktiva (i anskaffningsutgiften ingår annat än rörliga utgifter för anskaffning och tillverkning)</p>
+<p>Planenliga avskrivningar på maskiner och inventarier samt byggnader (avviker från de maximiavskrivningar som godkänns i beskattningen)</p>
+<p>Finansieringsleasinganskaffningar som tagits upp i balansräkningen</p>
+#kvstand Vid upprättandet har internationella bokslutsstandarder använts
+<p>Vid upprättandet har .... (internationella bokslutsstandarder) iakttagits</p>
+#poik -ISO Exceptionella poster
+<h2>Exceptionella poster</h2>
+<p>Här uppgifter om beloppet av exceptionella intäkter och kostnader, om posterna är väsentliga.</p>
+#jalkeen Väsentliga händelser efter räkenskapsperioden
+<h2>Väsentliga händelser efter räkenskapsperioden</h2>
+<p>Här uppgifter om väsentliga händelser och deras ekonomiska betydelse</p>
+#arvonkorotus Uppskrivningsfond
+<h2>Uppskrivningsfond</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Uppskrivningsfond {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Ökning av uppskrivningsfonden</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Uppskrivningsfond {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Värdering till verkligt värde
+<h2>Värdering till verkligt värde</h2>
+<ol>
+<li>De centrala antagandena i värderingsmodellerna och -metoderna</li>
+<li>Det sammanlagda verkliga värdet för varje slag av finansiella instrument och övriga tillgångar</li>
+<li>Det belopp av värdeförändringen som tagits upp i resultaträkningen och i fonden för verkligt värde</li>
+<li>För varje slag av derivatavtal uppgifter om omfattningen av användningen</li>
+<li>Varje slags karaktär samt väsentliga villkor som kan påverka kassaflödenas belopp, tidpunkt och säkerhet</li>
+<li>Förändringar i verkligt värde under räkenskapsperioden</li>
+</ol>
+#johdannaiset Derivatinstrument
+<h2>Derivatinstrument</h2>
+<p>För varje slag av derivat derivatens verkliga värde samt uppgifter om användningens omfattning och karaktär</p>
+#pitkalaina Lån som förfaller senare än om fem år
+<h2>Långfristiga lån</h2>
+<p>Långfristiga skulder som förfaller senare än om fem år uppgår sammanlagt till XXX euro.</p>
+#vastuut Sakrättsliga säkerheter
+<h2>Givna sakrättsliga säkerheter</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Kontantpanter</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Fordonsinteckningar</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Företagsinteckningar</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Fastighetsinteckningar</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Annan sakrättslig säkerhet</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Sammanlagt</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Ekonomiska åtaganden utanför balansräkningen
+<h2>Ekonomiska åtaganden utanför balansräkningen</h2>
+<p>Det sammanlagda beloppet av åtaganden utanför balansräkningen är XXX euro.</p>
+<p>I det ovan nämnda sammanlagda beloppet ingår ...... Dessutom .... </p>
+#elake Pensionsansvar som inte överförts till ett försäkringsbolag
+<h2>Pensionsansvar</h2>
+<p>Pensionsansvar som inte överförts till en pensionsanstalt</p>
+#emoyritys Uppgifter om moderbolaget
+<h2>Uppgifter om moderbolaget</h2>
+<p>Moderbolagets namn och hemort samt uppgifter om den koncern som upprättar koncernbokslut och som företaget närmast hör till</p>
+#lahilainat Lån och åtaganden för medlemmar i förvaltningsorganen
+<h2>Lån till medlemmar i förvaltningsorganen samt åtaganden till förmån för dem</h2>
+<p>Om verkställande direktören, styrelsens medlemmar och suppleanter samt medlemmar i motsvarande organ, som noter per organ</p>
+<ol>
+<li>penninglånens sammanlagda belopp, minskning och ökning av beloppet, de huvudsakliga ränte- och övriga villkoren</li>
+<li>säkerheternas och ansvarsförbindelsernas sammanlagda belopp och huvudsakliga innehåll</li>
+<li>pensionsåtaganden för dessa uppdrag</li>
+</ol>
+#intressi -MIKRO Transaktioner med intressenter
+<h2>Transaktioner med intressenter</h2>
+<p>Juridiska personer som har ett bestämmande inflytande eller intresseföretagsförhållande till företaget samt verkställande direktören, styrelsens medlemmar och suppleanter och medlemmar i motsvarande organ</p>
+<ol>
+<li>beskrivning av transaktionen</li>
+<li>transaktionens värde</li>
+<li>intresseförhållandets karaktär</li>
+<li>övriga uppgifter om transaktionen som är nödvändiga för bedömningen av den ekonomiska ställningen</li>
+</ol>
+#HENKILOSTO
+<h2>Personalens antal</h2>
+@henkilosto@Personal i genomsnitt
+#muut -MIKRO Information som behövs för att ge en riktig och tillräcklig bild
+<h2>Övrig information</h2>
+<p>Information som behövs för att ge en riktig och tillräcklig bild. </p>
+?muoto=oy
+##Aktiebolagets kapital och användningen av fritt eget kapital
+#oypaaoma Förändringar i eget kapital
+<h2>Förändringar i eget kapital</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Aktiekapital {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Ökning av aktiekapitalet</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Aktiekapital {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Överkursfond {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Ökning av överkursfonden</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Överkursfond {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Uppskrivningsfond {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Ökning av uppskrivningsfonden</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Uppskrivningsfond {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Bundet eget kapital sammanlagt</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Fonden för inbetalt fritt eget kapital {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Ökning av inbetalt fritt eget kapital</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Fonden för inbetalt fritt eget kapital {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Fonder enligt bolagsordningen {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Ökning av fonder enligt bolagsordningen</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Fonder enligt bolagsordningen {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Övriga fonder {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Ökning av övriga fonder</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Övriga fonder {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Vinst (förlust) från tidigare räkenskapsperioder {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Dividendutdelning</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Förvärv av egna aktier</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Överföring till aktiekapitalet eller fonden för inbetalt fritt eget kapital</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Överföring av vinstmedel till fond enligt bolagsordningen</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Rättelse av fel från föregående räkenskapsperiod</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Vinst (förlust) från tidigare räkenskapsperioder {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Räkenskapsperiodens vinst (förlust)</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Kapitallån av eget kapital-typ {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Ökning av kapitallån av eget kapital-typ</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Kapitallån av eget kapital-typ {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Fritt eget kapital sammanlagt</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>EGET KAPITAL SAMMANLAGT</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Kalkyl över utdelningsbart eget kapital
+<h2>Kalkyl över utdelningsbart eget kapital</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Vinst från tidigare räkenskapsperioder</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Räkenskapsperiodens vinst</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Fonden för inbetalt fritt eget kapital</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Övriga utdelningsbara fonder</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Belopp som enligt bolagsordningen ska lämnas outdelat eller överföras till fond</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Övriga icke utdelningsbara poster</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Aktiverade utvecklingsutgifter</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Sammanlagt</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Innehavarna av kapitallån har rätt till X,XX euro av det utdelningsbara fria egna kapitalet.</p>
+@?
+
+#oyeiosinko -oykaytto Ingen dividend
+<h2>Styrelsens förslag till användning av utdelningsbart fritt eget kapital</h2>
+<p>Styrelsen föreslår att ingen dividend utdelas.</p>
+#oykaytto -oyeiosinko Styrelsens förslag till användning av fritt eget kapital
+<h2>Styrelsens förslag till användning av utdelningsbart fritt eget kapital</h2>
+<p>Det utdelningsbara fria egna kapitalet är {{e2251 e2371 e206..208}}</p>
+<p>Styrelsen föreslår att som dividend utdelas XX euro per aktie, eller sammanlagt XXX euro. Dividenden kan lyftas dagen efter bolagsstämman.</p>
+
+?muoto=tmi
+##Näringsidkarens eget kapital
+#tmipaaoma Förändringar i eget kapital
+<h2>Förändringar i eget kapital</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Eget kapital {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Privata insättningar</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Privata uttag</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Räkenskapsperiodens vinst (förlust) </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Ökning (minskning) av eget kapital sammanlagt</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Eget kapital {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Bokföring
+#sahko Elektronisk bokföring och arkivering
+<h2>Bokföringsmaterial</h2>
+<p>Bokföringen har ordnats med programvaran AutoBook. Bokslutet, balansspecifikationerna, kontoplanen, huvud- och dagböckerna samt verifikaten har arkiverats i ett elektroniskt arkiv.
+</p>
+#-sahko
+<h2>Bokföringsmaterial</h2>
+<p>Redogörelse för bokföringsmaterialet och hur det förvaras</p>
+#
+<h2>Underskrifter</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Bokslutets upprättare
+<p>Bokslutet har upprättats {{pvm}} av {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Revision
+#tilintarkastus Revisionsanteckning
+<h2>Revisionsanteckning</h2>
+<p>Över den utförda revisionen har i dag avgetts en berättelse</p>
+<p>____________________  den ___ _________  _________ </p>
+<p>
+<p>
+[zh]
+## 报表
+#MIKRO
+@tase/PMA!资产负债表（财务报表）@
+#PIEN
+@tase/PMA!资产负债表（财务报表）@
+#ISO
+@tase/yleinen!资产负债表（财务报表）@
+## 利润表
+#mikrobrutto -I -P 微型企业简式利润表（总额法）
+@tulos/mikrobrutto!利润表（财务报表）@
+#pienbrutto -I -M 小型企业利润表（总额法）
+@tulos/pienbrutto!利润表（财务报表）@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!利润表（财务报表）@
+<h2>财务报表附注</h2>
+#MIKRO
+<p>本财务报表按照《小型和微型企业财务报表信息规定》（PMA）中的微型企业规则编制。</p>
+#PIEN
+<p>本财务报表按照《小型和微型企业财务报表信息规定》（PMA）中的小型企业规则编制。</p>
+#ISO
+<b>企业须提供完整附注并编制经营报告</b>
+<p>附注至少包括：
+<ol><li>财务报表列报方式的说明</li>
+<li>财务报表编制基础</li>
+<li>利润表相关附注</li>
+<li>资产负债表相关附注</li>
+<li>以公允价值计量的附注</li>
+<li>所得税相关信息</li>
+<li>担保、或有负债及表外安排</li>
+<li>审计师报酬</li>
+<li>关联方交易</li>
+<li>员工及管理机构成员信息</li>
+<li>对其他企业的持股</li>
+<li>所属集团的相关信息</li></ol>
+<p>此外，附注中还须披露受限储备的信息</p>
+## 附注
+#laatimisperuste 财务报表采用可选的编制基础
+<p>存货（领用顺序与购入顺序不同）</p>
+<p>资本化的无形权利（购入成本不在 10 年内摊销）</p>
+<p>开发费用、商誉或其他长期待摊费用（未计入费用或不在 10 年内摊销）</p>
+<p>长期在建项目（按完工进度确认收入）</p>
+<p>金融工具和投资性房地产（按公允价值计量）</p>
+<p>汇率（未使用资产负债表日汇率）</p>
+<p>固定资产（购入成本中包含采购和生产变动费用以外的费用）</p>
+<p>机器设备和建筑物的计划折旧（与税法允许的最高折旧不同）</p>
+<p>记入资产负债表的融资租赁资产</p>
+#kvstand 编制时采用国际财务报告准则
+<p>编制时遵循了 ....（国际财务报告准则）</p>
+#poik -ISO 异常项目
+<h2>异常项目</h2>
+<p>如金额重大，在此说明异常收入和费用的金额。</p>
+#jalkeen 资产负债表日后重大事项
+<h2>资产负债表日后重大事项</h2>
+<p>在此说明重大事项及其财务影响</p>
+#arvonkorotus 重估储备
+<h2>重估储备</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>重估储备 {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>重估储备增加</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>重估储备 {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO 以公允价值计量
+<h2>以公允价值计量</h2>
+<ol>
+<li>估值模型和方法的主要假设</li>
+<li>各类金融工具和其他资产的公允价值合计</li>
+<li>计入利润表和公允价值储备的价值变动金额</li>
+<li>各类衍生合约的使用规模</li>
+<li>各类合约的性质以及可能影响现金流金额、时间和确定性的重要条款</li>
+<li>本期公允价值的变动</li>
+</ol>
+#johdannaiset 金融衍生工具
+<h2>金融衍生工具</h2>
+<p>按各类衍生工具披露其公允价值以及使用规模和性质</p>
+#pitkalaina 五年以上到期的借款
+<h2>长期借款</h2>
+<p>五年以上到期的长期负债合计 XXX 欧元。</p>
+#vastuut 物权担保
+<h2>提供的物权担保</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>现金质押</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>车辆抵押</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>企业抵押</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>不动产抵押</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>其他物权担保</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>合计</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset 表外承诺
+<h2>表外承诺</h2>
+<p>表外承诺合计 XXX 欧元。</p>
+<p>上述合计金额中包括 ......，此外 ....</p>
+#elake 未转移至养老保险机构的养老金责任
+<h2>养老金责任</h2>
+<p>未转移至养老保险机构管理的养老金责任</p>
+#emoyritys 母公司信息
+<h2>母公司信息</h2>
+<p>母公司的名称和所在地，以及本公司直接所属、编制合并财务报表的集团的信息</p>
+#lahilainat 对管理机构成员的贷款及为其提供的承诺
+<h2>对管理机构成员的贷款及为其提供的承诺</h2>
+<p>按机构分别披露执行董事、董事会成员和候补成员以及类似机构成员的以下信息</p>
+<ol>
+<li>借款总额、本期减少和增加额、主要利率及其他条件</li>
+<li>担保和或有负债的总额及主要内容</li>
+<li>与这些职务相关的养老金承诺</li>
+</ol>
+#intressi -MIKRO 与利益相关方的交易
+<h2>与利益相关方的交易</h2>
+<p>与本公司有控制或联营关系的法人，以及总经理、董事会成员和候补成员和类似机构的成员</p>
+<ol>
+<li>交易说明</li>
+<li>交易金额</li>
+<li>利益关系的性质</li>
+<li>评估财务状况所必需的其他交易信息</li>
+</ol>
+#HENKILOSTO
+<h2>员工人数</h2>
+@henkilosto@平均员工人数
+#muut -MIKRO 为真实公允反映所必需的其他信息
+<h2>其他信息</h2>
+<p>为真实、充分反映所必需的信息。</p>
+?muoto=oy
+## 股份公司资本及自由权益的使用
+#oypaaoma 所有者权益变动
+<h2>所有者权益变动</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>股本 {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>股本增加</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>股本 {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>股本溢价 {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>股本溢价增加</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>股本溢价 {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>重估储备 {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>重估储备增加</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>重估储备 {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>受限权益合计</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>投入的自由权益储备 {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>投入的自由权益增加</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>投入的自由权益储备 {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>公司章程规定的储备 {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>公司章程规定的储备增加</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>公司章程规定的储备 {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>其他储备 {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>其他储备增加</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>其他储备 {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>以前年度利润（亏损） {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>分红</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>回购本公司股份</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>转入股本或投入的自由权益储备</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>利润转入公司章程规定的储备</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>以前年度差错更正</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>以前年度利润（亏损） {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>本年度利润（亏损）</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>权益性资本贷款 {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>权益性资本贷款增加</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>权益性资本贷款 {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>自由权益合计</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>所有者权益合计</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen 可分配权益计算
+<h2>可分配权益计算</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>以前年度利润</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>本年度利润</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>投入的自由权益储备</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>其他可分配储备</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>按公司章程须保留不分配或转入储备的金额</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>其他不可分配项目</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>资本化的开发费用</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>合计</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>资本贷款持有人有权获得可分配自由权益中的 X,XX 欧元。</p>
+@?
+
+#oyeiosinko -oykaytto 不分红
+<h2>董事会关于可分配自由权益使用的建议</h2>
+<p>董事会建议不分红。</p>
+#oykaytto -oyeiosinko 董事会关于自由权益使用的建议
+<h2>董事会关于可分配自由权益使用的建议</h2>
+<p>可分配自由权益为 {{e2251 e2371 e206..208}}</p>
+<p>董事会建议每股分红 XX 欧元，合计 XXX 欧元。股息可于股东大会次日起领取。</p>
+
+?muoto=tmi
+## 个体经营者的所有者权益
+#tmipaaoma 所有者权益变动
+<h2>所有者权益变动</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>所有者权益 {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>业主投入</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>业主提款</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>本年度利润（亏损） </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>所有者权益增加（减少）合计</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>所有者权益 {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+## 会计资料
+#sahko 电子记账与归档
+<h2>会计资料</h2>
+<p>本公司使用 AutoBook 软件记账。财务报表、资产负债表明细、科目表、总账、日记账及凭证均已电子归档。
+</p>
+#-sahko
+<h2>会计资料</h2>
+<p>会计资料及其保存方式的说明</p>
+#
+<h2>签字</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija 财务报表编制人
+<p>财务报表由 {{kayttaja.nimi}} 于 {{pvm}} 编制</p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+## 审计
+#tilintarkastus 审计记录
+<h2>审计记录</h2>
+<p>已于今日就所执行的审计出具审计报告</p>
+<p>____________________  ______年___月___日 </p>
+<p>
+<p>
+[en]
+## Reports
+#MIKRO
+@tase/PMA!BALANCE SHEET (FINANCIAL STATEMENTS)@
+#PIEN
+@tase/PMA!BALANCE SHEET (FINANCIAL STATEMENTS)@
+#ISO
+@tase/yleinen!BALANCE SHEET (FINANCIAL STATEMENTS)@
+##Income statement
+#mikrobrutto -I -P Micro-entity short gross-profit income statement
+@tulos/mikrobrutto!INCOME STATEMENT (FINANCIAL STATEMENTS)@
+#pienbrutto -I -M Small entity gross-profit income statement
+@tulos/pienbrutto!INCOME STATEMENT (FINANCIAL STATEMENTS)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!INCOME STATEMENT (FINANCIAL STATEMENTS)@
+<h2>Notes to the financial statements</h2>
+#MIKRO
+<p>The financial statements have been prepared in accordance with the micro-entity provisions of the Decree on the information to be presented in the financial statements of small and micro entities (PMA).</p>
+#PIEN
+<p>The financial statements have been prepared in accordance with the small-entity provisions of the Decree on the information to be presented in the financial statements of small and micro entities (PMA).</p>
+#ISO
+<b>Full notes must be given and a report of the Board of Directors must be prepared for the company</b>
+<p>The notes shall include at least
+<ol><li>information on the presentation of the financial statements</li>
+<li>the accounting policies applied</li>
+<li>notes to the income statement</li>
+<li>notes to the balance sheet</li>
+<li>notes on measurement at fair value</li>
+<li>information on income taxes</li>
+<li>collateral, contingent liabilities and off-balance-sheet arrangements</li>
+<li>information on auditors' fees</li>
+<li>related-party transactions</li>
+<li>information on personnel and members of the governing bodies</li>
+<li>holdings in other undertakings</li>
+<li>information concerning an accounting entity belonging to a group</li></ol>
+<p>In addition, information on restricted reserves shall be given as a note</p>
+## Notes
+#laatimisperuste Optional accounting policies applied in the financial statements
+<p>Inventories (the order of use differs from the order of acquisition)</p>
+<p>Intangible rights capitalised in the balance sheet (acquisition cost not amortised within 10 years)</p>
+<p>Development expenditure, goodwill or other long-term expenditure (not expensed or amortised within 10 years)</p>
+<p>A performance obligation requiring a long production period (if income is recognised according to the stage of completion)</p>
+<p>Financial instruments and investment property (if measured at fair value)</p>
+<p>Exchange rate (if the exchange rate on the balance sheet date was not used)</p>
+<p>Assets included in non-current assets (acquisition cost includes items other than variable expenses arising from acquisition and manufacture)</p>
+<p>Depreciation according to plan on machinery, equipment and buildings (differs from the maximum depreciation permitted for tax purposes)</p>
+<p>Finance lease acquisitions recognised in the balance sheet</p>
+#kvstand International accounting standards applied in preparation
+<p>The financial statements have been prepared in accordance with .... (international financial reporting standards)</p>
+#poik -ISO Exceptional items
+<h2>Exceptional items</h2>
+<p>Information on the amount of exceptional income and expenses, if the items are material.</p>
+#jalkeen Material events after the financial year
+<h2>Material events after the financial year </h2>
+<p> Information on material events and their financial significance </p>
+#arvonkorotus Revaluation reserve
+<h2>Revaluation reserve</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Revaluation reserve {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Increase in revaluation reserve</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Revaluation reserve {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Measurement at fair value
+<h2>Measurement at fair value</h2>
+<ol>
+<li>The key assumptions underlying the valuation models and methods</li>
+<li>The aggregate fair value for each category of financial instrument and other asset class</li>
+<li>The amount of change in value recognised in the income statement and in the fair value reserve</li>
+<li>Information on the extent of use of each category of derivative contract</li>
+<li>The nature of each category and the material terms that may affect the amount, timing and certainty of future cash flows</li>
+<li>Changes in fair value during the financial year</li>
+</ol>
+#johdannaiset Financial derivatives
+<h2>Financial derivatives</h2>
+<p>For each category of derivative, the fair value of the derivatives, as well as information on the extent and nature of their use</p>
+#pitkalaina Loans falling due after more than five years
+<h2>Long-term loans</h2>
+<p>Long-term liabilities falling due after more than five years total XXX euros.</p>
+#vastuut Security given in rem
+<h2>Security in rem given</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Cash pledges</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Vehicle mortgages</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Business mortgages</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Real estate mortgages</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Other security in rem</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Total</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Off-balance-sheet commitments
+<h2>Off-balance-sheet commitments</h2>
+<p>The total amount of off-balance-sheet commitments is XXX euros.</p>
+<p>The total amount presented above includes ...... In addition .... </p>
+#elake Pension liability not transferred to the insurance institution
+<h2>Pension liabilities</h2>
+<p>Pension liability that has not been transferred to a pension institution</p>
+#emoyritys Information on the parent undertaking
+<h2>Information on the parent undertaking</h2>
+<p>The name and domicile of the parent undertaking, and information on the group whose consolidated financial statements the undertaking is most immediately included in</p>
+#lahilainat Loans and commitments to members of the governing bodies
+<h2>Loans given to members of the governing bodies and commitments given on their behalf</h2>
+<p>In respect of the managing director, members and deputy members of the board of directors and members of corresponding bodies, disclosed by governing body</p>
+<ol>
+<li>the aggregate amount of monetary loans granted, the decrease and increase in the amount, and the principal interest and other terms</li>
+<li>the aggregate amount and principal content of collateral and contingent liabilities</li>
+<li>pension commitments arising from these duties</li>
+</ol>
+#intressi -MIKRO Transactions with related parties
+<h2>Transactions with related parties</h2>
+<p>Legal persons that are in a controlling or participating-interest relationship with the undertaking; and the managing director, members and deputy members of the board of directors and members of corresponding bodies</p>
+<ol>
+<li>a description of the transaction</li>
+<li>the value of the transaction</li>
+<li>the nature of the relationship</li>
+<li>other information on the transaction necessary for assessing the financial position</li>
+</ol>
+#HENKILOSTO
+<h2>Number of personnel</h2>
+@henkilosto@Average number of personnel
+#muut -MIKRO Other information necessary for a true and fair view
+<h2>Other information</h2>
+<p>Information necessary to give a true and fair view. </p>
+?muoto=oy
+##Limited company's capital and use of unrestricted equity
+#oypaaoma Changes in equity
+<h2>Changes in equity</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Share capital {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Increase in share capital</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Share capital {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Share premium account {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Increase in share premium account</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Share premium account {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Revaluation reserve {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Increase in revaluation reserve</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Revaluation reserve {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Total restricted equity</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Reserve for invested unrestricted equity {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Increase in reserve for invested unrestricted equity</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Reserve for invested unrestricted equity {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Reserves provided for by the articles of association {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Increase in reserves provided for by the articles of association</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Reserves provided for by the articles of association {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Other reserves {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Increase in other reserves</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Other reserves {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Retained earnings (loss) from previous financial years {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Distribution of dividends</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Purchase of own shares</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Transfer to share capital or reserve for invested unrestricted equity</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Transfer of retained earnings to a reserve provided for by the articles of association</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Correction of a prior-period error</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Retained earnings (loss) from previous financial years {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Profit (loss) for the financial year</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Equity-type subordinated loan {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Increase in equity-type subordinated loan</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Equity-type subordinated loan {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Total unrestricted equity</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>TOTAL EQUITY</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Calculation of distributable equity
+<h2>Calculation of distributable equity</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Retained earnings from previous financial years</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Profit for the financial year</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Reserve for invested unrestricted equity</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Other distributable reserves</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Amount that must be left undistributed or transferred to a reserve under the articles of association</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Other non-distributable items</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Capitalised development expenditure</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Total</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>The holders of the subordinated loan are entitled to X.XX euros of the distributable unrestricted equity.</p>
+@?
+
+#oyeiosinko -oykaytto No dividend
+<h2>Board of Directors' proposal on the use of distributable unrestricted equity</h2>
+<p>The Board of Directors proposes that no dividend be distributed.</p>
+#oykaytto -oyeiosinko Board of Directors' proposal on the use of unrestricted equity
+<h2>Board of Directors' proposal on the use of distributable unrestricted equity</h2>
+<p>Distributable unrestricted equity is {{e2251 e2371 e206..208}}</p>
+<p>The Board of Directors proposes that a dividend of XX euros per share be distributed, totalling XXX euros. The dividend can be withdrawn on the day following the general meeting.</p>
+
+?muoto=tmi
+##Sole trader's equity
+#tmipaaoma Changes in equity
+<h2>Changes in equity</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Equity {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Private investments</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Private withdrawals</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Profit (loss) for the financial year </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Total increase (decrease) in equity</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Equity {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Accounting
+#sahko Electronic bookkeeping and archiving
+<h2>Accounting material</h2>
+<p>The bookkeeping has been organised with the AutoBook software. The financial statements, balance sheet specifications, chart of accounts, general and journal ledgers, and vouchers have been archived in an electronic archive.
+</p>
+#-sahko
+<h2>Accounting material</h2>
+<p>Description of the accounting material and how it is retained</p>
+#
+<h2>Signatures</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Preparer of the financial statements
+<p>The financial statements were prepared on {{pvm}} by {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Audit
+#tilintarkastus Auditor's note
+<h2>Auditor's note</h2>
+<p>A report on the audit performed has been issued today</p>
+<p>____________________  on this ___ day of _________, _________ </p>
+<p>
+<p>
+
+[ru]
+## Отчёты
+#MIKRO
+@tase/PMA!БУХГАЛТЕРСКИЙ БАЛАНС (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#PIEN
+@tase/PMA!БУХГАЛТЕРСКИЙ БАЛАНС (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#ISO
+@tase/yleinen!БУХГАЛТЕРСКИЙ БАЛАНС (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+##Отчёт о прибылях и убытках
+#mikrobrutto -I -P Краткий отчёт о прибылях и убытках микропредприятия (валовая прибыль)
+@tulos/mikrobrutto!ОТЧЁТ О ПРИБЫЛЯХ И УБЫТКАХ (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#pienbrutto -I -M Отчёт о прибылях и убытках малого предприятия (валовая прибыль)
+@tulos/pienbrutto!ОТЧЁТ О ПРИБЫЛЯХ И УБЫТКАХ (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!ОТЧЁТ О ПРИБЫЛЯХ И УБЫТКАХ (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+<h2>Примечания к финансовой отчётности</h2>
+#MIKRO
+<p>Финансовая отчётность подготовлена в соответствии с положениями для микропредприятий Постановления об информации, подлежащей раскрытию в финансовой отчётности малых и микропредприятий (PMA).</p>
+#PIEN
+<p>Финансовая отчётность подготовлена в соответствии с положениями для малых предприятий Постановления об информации, подлежащей раскрытию в финансовой отчётности малых и микропредприятий (PMA).</p>
+#ISO
+<b>Для компании должны быть представлены полные примечания и составлен отчёт правления</b>
+<p>Примечания должны включать как минимум
+<ol><li>информацию о представлении финансовой отчётности</li>
+<li>принципы составления финансовой отчётности</li>
+<li>примечания к отчёту о прибылях и убытках</li>
+<li>примечания к бухгалтерскому балансу</li>
+<li>примечания об оценке по справедливой стоимости</li>
+<li>информацию о налогах на прибыль</li>
+<li>обеспечение, условные обязательства и внебалансовые договорённости</li>
+<li>информацию о вознаграждении аудиторов</li>
+<li>сделки со связанными сторонами</li>
+<li>информацию о персонале и членах органов управления</li>
+<li>доли участия в других предприятиях</li>
+<li>информацию, касающуюся организации, входящей в состав группы</li></ol>
+<p>Кроме того, в качестве примечания должна быть представлена информация о связанных резервах</p>
+## Примечания
+#laatimisperuste В финансовой отчётности применены альтернативные принципы составления
+<p>Товарно-материальные запасы (порядок использования отличается от порядка приобретения)</p>
+<p>Нематериальные права, капитализированные в балансе (стоимость приобретения не амортизируется в течение 10 лет)</p>
+<p>Расходы на разработку, деловая репутация или иные долгосрочные расходы (не отнесены на затраты или не амортизируются в течение 10 лет)</p>
+<p>Обязательство по исполнению, требующее длительного периода производства (если доход признаётся по степени готовности)</p>
+<p>Финансовые инструменты и инвестиционная недвижимость (если оцениваются по справедливой стоимости)</p>
+<p>Валютный курс (если не использован курс на дату баланса)</p>
+<p>Активы, относящиеся к внеоборотным активам (в стоимость приобретения включены статьи, отличные от переменных расходов на приобретение и изготовление)</p>
+<p>Плановая амортизация машин, оборудования и зданий (отличается от максимально допустимой для целей налогообложения)</p>
+<p>Приобретения по финансовому лизингу, отражённые в балансе</p>
+#kvstand В составлении применены международные стандарты финансовой отчётности
+<p>Отчётность составлена в соответствии с .... (международные стандарты финансовой отчётности)</p>
+#poik -ISO Чрезвычайные статьи
+<h2>Чрезвычайные статьи</h2>
+<p>Здесь указывается информация о суммах чрезвычайных доходов и расходов, если статьи являются существенными.</p>
+#jalkeen Существенные события после отчётного периода
+<h2>Существенные события после отчётного периода </h2>
+<p> Здесь указывается информация о существенных событиях и их финансовом значении </p>
+#arvonkorotus Фонд переоценки
+<h2>Фонд переоценки</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Фонд переоценки {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Увеличение фонда переоценки</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Фонд переоценки {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Оценка по справедливой стоимости
+<h2>Оценка по справедливой стоимости</h2>
+<ol>
+<li>Ключевые допущения, лежащие в основе моделей и методов оценки</li>
+<li>Совокупная справедливая стоимость по каждой категории финансовых инструментов и прочих классов активов</li>
+<li>Сумма изменения стоимости, отражённая в отчёте о прибылях и убытках и в фонде справедливой стоимости</li>
+<li>Информация об объёме использования по каждой категории производных договоров</li>
+<li>Характер каждой категории, а также существенные условия, которые могут повлиять на сумму, сроки и определённость будущих денежных потоков</li>
+<li>Изменения справедливой стоимости в течение отчётного периода</li>
+</ol>
+#johdannaiset Финансовые производные инструменты
+<h2>Финансовые производные инструменты</h2>
+<p>По каждой категории производных инструментов — справедливая стоимость производных инструментов, а также информация об объёме и характере их использования</p>
+#pitkalaina Займы со сроком погашения более пяти лет
+<h2>Долгосрочные займы</h2>
+<p>Долгосрочные обязательства со сроком погашения более пяти лет составляют в сумме XXX евро.</p>
+#vastuut Вещные обеспечения
+<h2>Предоставленные вещные обеспечения</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Денежные залоги</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Залог транспортных средств</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Залог предприятия</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Залог недвижимости</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Прочее вещное обеспечение</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Итого</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Внебалансовые обязательства
+<h2>Внебалансовые обязательства</h2>
+<p>Общая сумма внебалансовых обязательств составляет XXX евро.</p>
+<p>В указанную общую сумму включено ...... Кроме того .... </p>
+#elake Пенсионные обязательства, не переданные страховому учреждению
+<h2>Пенсионные обязательства</h2>
+<p>Пенсионные обязательства, не переданные в ведение пенсионного учреждения</p>
+#emoyritys Информация о материнской компании
+<h2>Информация о материнской компании</h2>
+<p>Название и место нахождения материнской компании, а также информация о группе, в консолидированную финансовую отчётность которой непосредственно включается предприятие</p>
+#lahilainat Займы и обязательства в пользу членов органов управления
+<h2>Займы, предоставленные членам органов управления, и обязательства, данные в их пользу</h2>
+<p>В отношении управляющего директора, членов и заместителей членов правления, а также членов соответствующих органов, в качестве примечания по каждому органу управления</p>
+<ol>
+<li>совокупная сумма предоставленных денежных займов, её уменьшение и увеличение, основные процентные и прочие условия</li>
+<li>совокупная сумма и основное содержание обеспечения и условных обязательств</li>
+<li>пенсионные обязательства, возникающие из этих функций</li>
+</ol>
+#intressi -MIKRO Сделки со связанными сторонами
+<h2>Сделки со связанными сторонами</h2>
+<p>Юридические лица, находящиеся в отношениях контроля или участия с предприятием; а также управляющий директор, члены и заместители членов правления и члены соответствующих органов</p>
+<ol>
+<li>описание сделки</li>
+<li>стоимость сделки</li>
+<li>характер отношений связанности</li>
+<li>прочая информация о сделке, необходимая для оценки финансового положения</li>
+</ol>
+#HENKILOSTO
+<h2>Численность персонала</h2>
+@henkilosto@Среднесписочная численность персонала
+#muut -MIKRO Прочая информация, необходимая для достоверного и полного представления
+<h2>Прочая информация</h2>
+<p>Информация, необходимая для достоверного и полного представления. </p>
+?muoto=oy
+##Капитал акционерного общества и использование незарезервированного капитала
+#oypaaoma Изменения в капитале
+<h2>Изменения в капитале</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Акционерный капитал {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Увеличение акционерного капитала</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Акционерный капитал {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Фонд эмиссионного дохода {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Увеличение фонда эмиссионного дохода</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Фонд эмиссионного дохода {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Фонд переоценки {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Увеличение фонда переоценки</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Фонд переоценки {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Итого связанный капитал</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Фонд инвестированного незарезервированного капитала {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Увеличение фонда инвестированного незарезервированного капитала</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Фонд инвестированного незарезервированного капитала {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Резервы согласно уставу {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Увеличение резервов согласно уставу</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Резервы согласно уставу {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Прочие фонды {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Увеличение прочих фондов</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Прочие фонды {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Нераспределённая прибыль (убыток) прошлых периодов {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Распределение дивидендов</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Приобретение собственных акций</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Перенос в акционерный капитал или фонд инвестированного незарезервированного капитала</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Перенос нераспределённой прибыли в резерв согласно уставу</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Исправление ошибки предыдущего периода</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Нераспределённая прибыль (убыток) прошлых периодов {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Прибыль (убыток) за отчётный период</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Капитальный займ на условиях, приравненных к капиталу {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Увеличение капитального займа на условиях, приравненных к капиталу</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Капитальный займ на условиях, приравненных к капиталу {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Итого незарезервированный капитал</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>ИТОГО КАПИТАЛ</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Расчёт распределяемого капитала
+<h2>Расчёт распределяемого капитала</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Прибыль прошлых отчётных периодов</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Прибыль отчётного периода</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Фонд инвестированного незарезервированного капитала</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Прочие распределяемые фонды</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Сумма, которая согласно уставу должна остаться нераспределённой или перенесена в фонд</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Прочие нераспределяемые статьи</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Капитализированные расходы на разработку</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Итого</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Держатели капитального займа имеют право на X,XX евро из распределяемого незарезервированного капитала.</p>
+@?
+
+#oyeiosinko -oykaytto Без дивидендов
+<h2>Предложение правления по использованию распределяемого незарезервированного капитала</h2>
+<p>Правление предлагает не распределять дивиденды.</p>
+#oykaytto -oyeiosinko Предложение правления по использованию незарезервированного капитала
+<h2>Предложение правления по использованию распределяемого незарезервированного капитала</h2>
+<p>Распределяемый незарезервированный капитал составляет {{e2251 e2371 e206..208}}</p>
+<p>Правление предлагает распределить дивиденды в размере XX евро на акцию, то есть в общей сумме XXX евро. Дивиденды можно получить на следующий день после общего собрания.</p>
+
+?muoto=tmi
+##Капитал индивидуального предпринимателя
+#tmipaaoma Изменения в капитале
+<h2>Изменения в капитале</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Капитал {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Частные вложения</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Частные изъятия</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Прибыль (убыток) за отчётный период </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Итого увеличение (уменьшение) капитала</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Капитал {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Бухгалтерский учёт
+#sahko Электронный бухгалтерский учёт и архивирование
+<h2>Учётные материалы</h2>
+<p>Бухгалтерский учёт организован с использованием программного обеспечения AutoBook. Финансовая отчётность, расшифровки баланса, план счетов, главная книга и журналы, а также первичные документы заархивированы в электронном архиве.
+</p>
+#-sahko
+<h2>Учётные материалы</h2>
+<p>Описание учётных материалов и порядка их хранения</p>
+#
+<h2>Подписи</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Составитель финансовой отчётности
+<p>Финансовая отчётность составлена {{pvm}} {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Аудит
+#tilintarkastus Аудиторская отметка
+<h2>Аудиторская отметка</h2>
+<p>По результатам проведённого аудита сегодня выдано заключение</p>
+<p>____________________  ___ числа _________ _________ года </p>
+<p>
+<p>
+
+[et]
+## Aruanded
+#MIKRO
+@tase/PMA!BILANSS (RAAMATUPIDAMISE AASTAARUANNE)@
+#PIEN
+@tase/PMA!BILANSS (RAAMATUPIDAMISE AASTAARUANNE)@
+#ISO
+@tase/yleinen!BILANSS (RAAMATUPIDAMISE AASTAARUANNE)@
+##Kasumiaruanne
+#mikrobrutto -I -P Mikroettevõtte lühike brutokasumiaruanne
+@tulos/mikrobrutto!KASUMIARUANNE (RAAMATUPIDAMISE AASTAARUANNE)@
+#pienbrutto -I -M Väikeettevõtte brutokasumiaruanne
+@tulos/pienbrutto!KASUMIARUANNE (RAAMATUPIDAMISE AASTAARUANNE)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!KASUMIARUANNE (RAAMATUPIDAMISE AASTAARUANNE)@
+<h2>Raamatupidamise aastaaruande lisad</h2>
+#MIKRO
+<p>Aastaaruande koostamisel on järgitud väikeste ja mikroettevõtete aastaaruandes esitatavat teavet käsitleva määruse (PMA) mikroettevõtte sätteid.</p>
+#PIEN
+<p>Aastaaruande koostamisel on järgitud väikeste ja mikroettevõtete aastaaruandes esitatavat teavet käsitleva määruse (PMA) väikeettevõtte sätteid.</p>
+#ISO
+<b>Ettevõte peab esitama täielikud lisad ja koostama tegevusaruande</b>
+<p>Lisad peavad sisaldama vähemalt
+<ol><li>teavet aastaaruande esitusviisi kohta</li>
+<li>aastaaruande koostamise põhimõtteid</li>
+<li>kasumiaruande lisasid</li>
+<li>bilansi lisasid</li>
+<li>lisasid õiglase väärtuse alusel kajastamise kohta</li>
+<li>teavet tulumaksude kohta</li>
+<li>tagatised, tingimuslikud kohustised ja bilansivälised korraldused</li>
+<li>teavet audiitorite tasude kohta</li>
+<li>tehinguid seotud osapooltega</li>
+<li>teavet personali ja juhtorganite liikmete kohta</li>
+<li>osalusi teistes ettevõtetes</li>
+<li>teavet kontserni kuuluva raamatupidamiskohustuslase kohta</li></ol>
+<p>Lisaks tuleb lisana esitada teave seotud reservide kohta</p>
+## Lisad
+#laatimisperuste Aastaaruandes on kasutatud valikulisi koostamise põhimõtteid
+<p>Käibevara (kasutusjärjekord erineb soetusjärjekorrast)</p>
+<p>Bilansis kapitaliseeritud immateriaalsed õigused (soetusmaksumust ei amortiseerita 10 aasta jooksul)</p>
+<p>Arenduskulu, firmaväärtus või muu pikaajaline kulu (ei ole kajastatud kuluna ega amortiseeritud 10 aasta jooksul)</p>
+<p>Pikka valmistamisaega nõudev tarne (kui tulu kajastatakse valmidusastme järgi)</p>
+<p>Finantsinstrument ja investeerimiskinnisvara (kui hinnatakse õiglases väärtuses)</p>
+<p>Vahetuskurss (kui ei kasutatud bilansipäeva kurssi)</p>
+<p>Põhivarasse kuuluvad varad (soetusmaksumusse on arvatud muid kulusid peale soetamisest ja tootmisest tulenevate muutuvkulude)</p>
+<p>Masinate, seadmete ja hoonete plaanikohane amortisatsioon (erineb maksustamisel lubatud maksimaalsest amortisatsioonist)</p>
+<p>Bilansis kajastatud kapitalirendiga soetused</p>
+#kvstand Koostamisel on kasutatud rahvusvahelisi raamatupidamisstandardeid
+<p>Koostamisel on järgitud .... (rahvusvahelised finantsaruandluse standardid)</p>
+#poik -ISO Erakorralised kirjed
+<h2>Erakorralised kirjed</h2>
+<p>Siin teave erakorraliste tulude ja kulude summa kohta, kui kirjed on olulised.</p>
+#jalkeen Olulised sündmused pärast majandusaasta lõppu
+<h2>Olulised sündmused pärast majandusaasta lõppu </h2>
+<p> Siin teave oluliste sündmuste ja nende majandusliku tähenduse kohta </p>
+#arvonkorotus Ümberhindlusreserv
+<h2>Ümberhindlusreserv</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Ümberhindlusreserv {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Ümberhindlusreservi suurenemine</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Ümberhindlusreserv {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Õiglases väärtuses kajastamine
+<h2>Õiglases väärtuses kajastamine</h2>
+<ol>
+<li>Väärtuse hindamise mudelite ja meetodite peamised eeldused</li>
+<li>Iga finantsinstrumendi ja muu vara liigi kokku liidetud õiglane väärtus</li>
+<li>Kasumiaruandesse ja õiglase väärtuse reservi kantud väärtuse muutuse summa</li>
+<li>Teave iga tuletisinstrumendi liigi kasutamise ulatuse kohta</li>
+<li>Iga liigi olemus ning olulised tingimused, mis võivad mõjutada tulevaste rahavoogude summat, ajastust ja kindlust</li>
+<li>Õiglase väärtuse muutused majandusaasta jooksul</li>
+</ol>
+#johdannaiset Finantstuletisinstrumendid
+<h2>Finantstuletisinstrumendid</h2>
+<p>Iga tuletisinstrumendi liigi kohta tuletisinstrumentide õiglane väärtus ning teave nende kasutamise ulatuse ja olemuse kohta</p>
+#pitkalaina Rohkem kui viie aasta pärast tähtaeguvad laenud
+<h2>Pikaajalised laenud</h2>
+<p>Pikaajalised kohustised, mis muutuvad sissenõutavaks rohkem kui viie aasta pärast, on kokku XXX eurot.</p>
+#vastuut Asjaõiguslikud tagatised
+<h2>Antud asjaõiguslikud tagatised</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Sularahatagatised</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Sõidukihüpoteegid</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Ettevõttehüpoteegid</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Kinnisvarahüpoteegid</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Muu asjaõiguslik tagatis</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Kokku</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Bilansivälised kohustused
+<h2>Bilansivälised kohustused</h2>
+<p>Bilansiväliste kohustuste kogusumma on XXX eurot.</p>
+<p>Eespool esitatud kogusumma hõlmab ...... Lisaks .... </p>
+#elake Pensionikohustus, mida ei ole üle antud kindlustusasutusele
+<h2>Pensionikohustused</h2>
+<p>Pensionikohustus, mida ei ole üle antud pensioniasutuse hallata</p>
+#emoyritys Teave emaettevõtte kohta
+<h2>Teave emaettevõtte kohta</h2>
+<p>Emaettevõtte nimi ja asukoht ning teave kontserni kohta, mille konsolideeritud aastaaruandesse ettevõte vahetult kuulub</p>
+#lahilainat Laenud ja kohustused juhtorganite liikmete kasuks
+<h2>Juhtorganite liikmetele antud laenud ning nende kasuks antud kohustused</h2>
+<p>Tegevjuhi, juhatuse liikmete ja asendusliikmete ning vastavate organite liikmete kohta juhtorgani kaupa esitatava lisana</p>
+<ol>
+<li>antud rahaliste laenude kogusumma, summa vähenemine ja suurenemine, peamised intressi- ja muud tingimused</li>
+<li>tagatiste ja tingimuslike kohustuste kogusumma ning peamine sisu</li>
+<li>nendest ülesannetest tulenevad pensionikohustused</li>
+</ol>
+#intressi -MIKRO Tehingud seotud osapooltega
+<h2>Tehingud seotud osapooltega</h2>
+<p>Juriidilised isikud, kes on ettevõttega valitseva mõju või osaluse suhtes; samuti tegevjuht, juhatuse liikmed ja asendusliikmed ning vastavate organite liikmed</p>
+<ol>
+<li>tehingu kirjeldus</li>
+<li>tehingu väärtus</li>
+<li>seose olemus</li>
+<li>muu teave tehingu kohta, mis on vajalik finantsseisundi hindamiseks</li>
+</ol>
+#HENKILOSTO
+<h2>Personali arv</h2>
+@henkilosto@Keskmine personali arv
+#muut -MIKRO Muu teave, mis on vajalik õige ja õiglase ülevaate andmiseks
+<h2>Muu teave</h2>
+<p>Teave, mis on vajalik õige ja õiglase ülevaate andmiseks. </p>
+?muoto=oy
+##Aktsiaseltsi kapital ja vaba omakapitali kasutamine
+#oypaaoma Omakapitali muutused
+<h2>Omakapitali muutused</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Aktsiakapital {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Aktsiakapitali suurendamine</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Aktsiakapital {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Ülekursi reserv {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Ülekursi reservi suurenemine</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Ülekursi reserv {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Ümberhindlusreserv {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Ümberhindlusreservi suurenemine</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Ümberhindlusreserv {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Seotud omakapital kokku</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Sissemakstud vaba omakapitali reserv {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Sissemakstud vaba omakapitali reservi suurenemine</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Sissemakstud vaba omakapitali reserv {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Põhikirjajärgsed reservid {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Põhikirjajärgsete reservide suurenemine</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Põhikirjajärgsed reservid {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Muud reservid {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Muude reservide suurenemine</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Muud reservid {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Eelmiste perioodide jaotamata kasum (kahjum) {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Dividendide jaotamine</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Omaaktsiate ostmine</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Ülekanne aktsiakapitali või sissemakstud vaba omakapitali reservi</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Jaotamata kasumi ülekanne põhikirjajärgsesse reservi</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Eelmise perioodi vea korrigeerimine</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Eelmiste perioodide jaotamata kasum (kahjum) {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Majandusaasta kasum (kahjum)</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Omakapitalilaadne allutatud laen {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Omakapitalilaadse allutatud laenu suurenemine</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Omakapitalilaadne allutatud laen {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Vaba omakapital kokku</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>OMAKAPITAL KOKKU</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Jaotatava omakapitali arvutus
+<h2>Jaotatava omakapitali arvutus</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Eelmiste perioodide kasum</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Majandusaasta kasum</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Sissemakstud vaba omakapitali reserv</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Muud jaotatavad reservid</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Summa, mis põhikirja kohaselt tuleb jätta jaotamata või kanda reservi</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Muud jaotamisele mittekuuluvad kirjed</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Kapitaliseeritud arenduskulud</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Kokku</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Allutatud laenu omanikel on õigus X,XX eurole jaotatavast vabast omakapitalist.</p>
+@?
+
+#oyeiosinko -oykaytto Dividende ei jaotata
+<h2>Juhatuse ettepanek jaotatava vaba omakapitali kasutamise kohta</h2>
+<p>Juhatus teeb ettepaneku dividende mitte jaotada.</p>
+#oykaytto -oyeiosinko Juhatuse ettepanek vaba omakapitali kasutamise kohta
+<h2>Juhatuse ettepanek jaotatava vaba omakapitali kasutamise kohta</h2>
+<p>Jaotatav vaba omakapital on {{e2251 e2371 e206..208}}</p>
+<p>Juhatus teeb ettepaneku jaotada dividende XX eurot aktsia kohta, kokku XXX eurot. Dividendi saab kätte üldkoosolekule järgneval päeval.</p>
+
+?muoto=tmi
+##Füüsilisest isikust ettevõtja omakapital
+#tmipaaoma Omakapitali muutused
+<h2>Omakapitali muutused</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Omakapital {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Erainvesteeringud</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Erakapitali väljavõtud</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Majandusaasta kasum (kahjum) </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Omakapitali suurenemine (vähenemine) kokku</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Omakapital {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Raamatupidamine
+#sahko Elektrooniline raamatupidamine ja arhiveerimine
+<h2>Raamatupidamise materjalid</h2>
+<p>Raamatupidamine on korraldatud AutoBooki tarkvaraga. Aastaaruanne, bilansi lisaandmed, kontoplaan, pea- ja päevaraamatud ning algdokumendid on arhiveeritud elektroonilisse arhiivi.
+</p>
+#-sahko
+<h2>Raamatupidamise materjalid</h2>
+<p>Ülevaade raamatupidamise materjalidest ja nende säilitamisest</p>
+#
+<h2>Allkirjad</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Aastaaruande koostaja
+<p>Aastaaruande koostas {{pvm}} {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Audiitorkontroll
+#tilintarkastus Audiitori märge
+<h2>Audiitori märge</h2>
+<p>Teostatud auditi kohta on täna esitatud aruanne</p>
+<p>____________________  ___. _________kuu  _________ </p>
+<p>
+<p>
+
+[tr]
+## Raporlar
+#MIKRO
+@tase/PMA!BİLANÇO (FİNANSAL TABLOLAR)@
+#PIEN
+@tase/PMA!BİLANÇO (FİNANSAL TABLOLAR)@
+#ISO
+@tase/yleinen!BİLANÇO (FİNANSAL TABLOLAR)@
+##Gelir Tablosu
+#mikrobrutto -I -P Mikro işletme kısa brüt kâr gelir tablosu
+@tulos/mikrobrutto!GELİR TABLOSU (FİNANSAL TABLOLAR)@
+#pienbrutto -I -M Küçük işletme brüt kâr gelir tablosu
+@tulos/pienbrutto!GELİR TABLOSU (FİNANSAL TABLOLAR)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!GELİR TABLOSU (FİNANSAL TABLOLAR)@
+<h2>Finansal tablolara ilişkin dipnotlar</h2>
+#MIKRO
+<p>Finansal tablolar, küçük ve mikro işletmelerin finansal tablolarında sunulacak bilgilere ilişkin Yönetmeliğin (PMA) mikro işletme hükümlerine uygun olarak hazırlanmıştır.</p>
+#PIEN
+<p>Finansal tablolar, küçük ve mikro işletmelerin finansal tablolarında sunulacak bilgilere ilişkin Yönetmeliğin (PMA) küçük işletme hükümlerine uygun olarak hazırlanmıştır.</p>
+#ISO
+<b>Şirket için eksiksiz dipnotlar verilmeli ve bir faaliyet raporu hazırlanmalıdır</b>
+<p>Dipnotlar en azından şunları içermelidir:
+<ol><li>finansal tabloların sunumuna ilişkin bilgiler</li>
+<li>finansal tabloların hazırlanma esasları</li>
+<li>gelir tablosuna ilişkin dipnotlar</li>
+<li>bilançoya ilişkin dipnotlar</li>
+<li>gerçeğe uygun değerle ölçüme ilişkin dipnotlar</li>
+<li>gelir vergilerine ilişkin bilgiler</li>
+<li>teminatlar, şarta bağlı yükümlülükler ve bilanço dışı düzenlemeler</li>
+<li>denetçi ücretlerine ilişkin bilgiler</li>
+<li>ilişkili taraf işlemleri</li>
+<li>personel ve yönetim organı üyelerine ilişkin bilgiler</li>
+<li>diğer şirketlerdeki paylar</li>
+<li>bir gruba dahil olan muhasebe yükümlüsüne ilişkin bilgiler</li></ol>
+<p>Ayrıca dipnot olarak kısıtlı fonlar hakkında bilgi verilmelidir</p>
+## Dipnotlar
+#laatimisperuste Finansal tablolarda uygulanan isteğe bağlı hazırlama esasları
+<p>Stoklar (kullanım sırası edinme sırasından farklıdır)</p>
+<p>Bilançoya aktifleştirilen maddi olmayan haklar (edinim maliyeti 10 yıl içinde itfa edilmemektedir)</p>
+<p>Geliştirme gideri, şerefiye veya diğer uzun vadeli gider (gider olarak kaydedilmemiş veya 10 yıl içinde itfa edilmemiştir)</p>
+<p>Uzun üretim süresi gerektiren edim (gelir tamamlanma yüzdesine göre kaydediliyorsa)</p>
+<p>Finansal araç ve yatırım amaçlı gayrimenkul (gerçeğe uygun değerle ölçülüyorsa)</p>
+<p>Döviz kuru (bilanço tarihindeki kur kullanılmadıysa)</p>
+<p>Duran varlıklara dahil varlıklar (edinim maliyetine, edinim ve üretimden kaynaklanan değişken giderler dışında unsurlar dahil edilmiştir)</p>
+<p>Makine, teçhizat ve binalar için plana göre amortisman (vergi açısından izin verilen azami amortismandan farklıdır)</p>
+<p>Bilançoya kaydedilen finansal kiralama yoluyla edinimler</p>
+#kvstand Hazırlıkta uluslararası muhasebe standartları uygulanmıştır
+<p>Hazırlıkta .... (uluslararası finansal raporlama standartları) esas alınmıştır</p>
+#poik -ISO Olağanüstü kalemler
+<h2>Olağanüstü kalemler</h2>
+<p>Kalemler önemliyse, olağanüstü gelir ve gider tutarlarına ilişkin bilgi burada verilir.</p>
+#jalkeen Hesap dönemi sonrası önemli olaylar
+<h2>Hesap dönemi sonrası önemli olaylar </h2>
+<p> Önemli olaylara ve bunların mali önemine ilişkin bilgi burada verilir </p>
+#arvonkorotus Yeniden değerleme fonu
+<h2>Yeniden değerleme fonu</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Yeniden değerleme fonu {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Yeniden değerleme fonundaki artış</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Yeniden değerleme fonu {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Gerçeğe uygun değerle ölçüm
+<h2>Gerçeğe uygun değerle ölçüm</h2>
+<ol>
+<li>Değerleme modelleri ve yöntemlerinin dayandığı temel varsayımlar</li>
+<li>Her bir finansal araç ve diğer varlık kategorisi için toplam gerçeğe uygun değer</li>
+<li>Gelir tablosuna ve gerçeğe uygun değer fonuna kaydedilen değer değişikliği tutarı</li>
+<li>Her türev sözleşme kategorisi için kullanım kapsamına ilişkin bilgi</li>
+<li>Her kategorinin niteliği ile gelecekteki nakit akışlarının tutarını, zamanlamasını ve kesinliğini etkileyebilecek önemli koşullar</li>
+<li>Hesap dönemi içindeki gerçeğe uygun değer değişiklikleri</li>
+</ol>
+#johdannaiset Finansal türev araçlar
+<h2>Finansal türev araçlar</h2>
+<p>Her türev kategorisi için türev araçların gerçeğe uygun değeri ile kullanım kapsamı ve niteliğine ilişkin bilgi</p>
+#pitkalaina Beş yıldan sonra vadesi gelen krediler
+<h2>Uzun vadeli krediler</h2>
+<p>Beş yıldan daha uzun sürede vadesi gelen uzun vadeli yükümlülüklerin toplamı XXX euro'dur.</p>
+#vastuut Ayni teminatlar
+<h2>Verilen ayni teminatlar</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Nakit rehinler</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Araç ipotekleri</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>İşletme ipotekleri</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Gayrimenkul ipotekleri</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Diğer ayni teminat</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Toplam</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Bilanço dışı taahhütler
+<h2>Bilanço dışı taahhütler</h2>
+<p>Bilanço dışı taahhütlerin toplam tutarı XXX euro'dur.</p>
+<p>Yukarıda belirtilen toplam tutara ...... dahildir. Ayrıca .... </p>
+#elake Sigorta kuruluşuna devredilmemiş emeklilik yükümlülüğü
+<h2>Emeklilik yükümlülükleri</h2>
+<p>Emeklilik kuruluşuna devredilmemiş emeklilik yükümlülüğü</p>
+#emoyritys Ana şirket hakkında bilgi
+<h2>Ana şirket hakkında bilgi</h2>
+<p>Ana şirketin adı ve merkezi ile şirketin doğrudan dahil olduğu konsolide finansal tabloları hazırlayan grup hakkında bilgi</p>
+#lahilainat Yönetim organı üyelerine verilen krediler ve onlar adına verilen taahhütler
+<h2>Yönetim organı üyelerine verilen krediler ve onlar adına verilen taahhütler</h2>
+<p>Genel müdür, yönetim kurulu üyeleri ve yedek üyeler ile karşılık gelen organlara ait üyeler hakkında, organ bazında dipnot olarak</p>
+<ol>
+<li>verilen nakdi kredilerin toplam tutarı, tutardaki azalış ve artış, temel faiz ve diğer koşullar</li>
+<li>teminat ve şarta bağlı yükümlülüklerin toplam tutarı ve temel içeriği</li>
+<li>bu görevlerden kaynaklanan emeklilik taahhütleri</li>
+</ol>
+#intressi -MIKRO İlişkili taraflarla işlemler
+<h2>İlişkili taraflarla işlemler</h2>
+<p>Şirketle kontrol veya iştirak ilişkisi içinde olan tüzel kişiler; genel müdür, yönetim kurulu üyeleri ve yedek üyeleri ile karşılık gelen organların üyeleri</p>
+<ol>
+<li>işlemin açıklaması</li>
+<li>işlemin değeri</li>
+<li>ilişkinin niteliği</li>
+<li>mali durumun değerlendirilmesi açısından gerekli diğer bilgiler</li>
+</ol>
+#HENKILOSTO
+<h2>Personel sayısı</h2>
+@henkilosto@Ortalama personel sayısı
+#muut -MIKRO Doğru ve dürüst bir görünüm sağlamak için gerekli diğer bilgiler
+<h2>Diğer bilgiler</h2>
+<p>Doğru ve dürüst bir görünüm sağlamak için gerekli bilgiler. </p>
+?muoto=oy
+##Anonim şirketin sermayesi ve serbest özkaynağın kullanımı
+#oypaaoma Özkaynak değişiklikleri
+<h2>Özkaynak değişiklikleri</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Hisse sermayesi {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Hisse sermayesindeki artış</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Hisse sermayesi {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Emisyon primi fonu {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Emisyon primi fonundaki artış</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Emisyon primi fonu {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Yeniden değerleme fonu {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Yeniden değerleme fonundaki artış</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Yeniden değerleme fonu {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Toplam kısıtlı özkaynak</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Yatırılan serbest özkaynak fonu {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Yatırılan serbest özkaynak fonundaki artış</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Yatırılan serbest özkaynak fonu {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Şirket sözleşmesine göre fonlar {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Şirket sözleşmesine göre fonlardaki artış</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Şirket sözleşmesine göre fonlar {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Diğer fonlar {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Diğer fonlardaki artış</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Diğer fonlar {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Geçmiş dönemler kâr (zararı) {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Kâr payı dağıtımı</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Kendi hisselerinin satın alınması</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Hisse sermayesine veya yatırılan serbest özkaynak fonuna transfer</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Geçmiş kârların şirket sözleşmesine göre fona transferi</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Önceki dönem hatasının düzeltilmesi</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Geçmiş dönemler kâr (zararı) {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Hesap dönemi kârı (zararı)</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Özkaynak niteliğinde sermaye kredisi {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Özkaynak niteliğinde sermaye kredisindeki artış</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Özkaynak niteliğinde sermaye kredisi {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Toplam serbest özkaynak</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>TOPLAM ÖZKAYNAK</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Dağıtılabilir özkaynak hesaplaması
+<h2>Dağıtılabilir özkaynak hesaplaması</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Geçmiş hesap dönemlerinden kâr</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Hesap dönemi kârı</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Yatırılan serbest özkaynak fonu</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Diğer dağıtılabilir fonlar</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Şirket sözleşmesine göre dağıtılmadan bırakılması veya fona aktarılması gereken tutar</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Diğer dağıtılamayan kalemler</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Aktifleştirilen geliştirme giderleri</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Toplam</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Sermaye kredisi sahipleri, dağıtılabilir serbest özkaynaktan X,XX euro almaya hak kazanır.</p>
+@?
+
+#oyeiosinko -oykaytto Kâr payı dağıtılmıyor
+<h2>Yönetim Kurulu'nun dağıtılabilir serbest özkaynağın kullanımına ilişkin önerisi</h2>
+<p>Yönetim Kurulu, kâr payı dağıtılmamasını önermektedir.</p>
+#oykaytto -oyeiosinko Yönetim Kurulu'nun serbest özkaynağın kullanımına ilişkin önerisi
+<h2>Yönetim Kurulu'nun dağıtılabilir serbest özkaynağın kullanımına ilişkin önerisi</h2>
+<p>Dağıtılabilir serbest özkaynak {{e2251 e2371 e206..208}} kadardır</p>
+<p>Yönetim Kurulu, hisse başına XX euro, toplamda XXX euro kâr payı dağıtılmasını önermektedir. Kâr payı, genel kuruldan sonraki gün alınabilir.</p>
+
+?muoto=tmi
+##Şahıs işletmesinin özkaynağı
+#tmipaaoma Özkaynak değişiklikleri
+<h2>Özkaynak değişiklikleri</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Özkaynak {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Özel yatırımlar</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Özel çekimler</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Hesap dönemi kârı (zararı) </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Toplam özkaynak artışı (azalışı)</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Özkaynak {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Muhasebe
+#sahko Elektronik muhasebe ve arşivleme
+<h2>Muhasebe belgeleri</h2>
+<p>Muhasebe, AutoBook yazılımıyla düzenlenmiştir. Finansal tablolar, bilanço detayları, hesap planı, büyük ve günlük defterler ile belgeler elektronik arşive kaydedilmiştir.
+</p>
+#-sahko
+<h2>Muhasebe belgeleri</h2>
+<p>Muhasebe belgeleri ve bunların saklanma şekli hakkında açıklama</p>
+#
+<h2>İmzalar</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Finansal tabloları hazırlayan
+<p>Finansal tablolar {{pvm}} tarihinde {{kayttaja.nimi}} tarafından hazırlanmıştır. </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Denetim
+#tilintarkastus Denetçi notu
+<h2>Denetçi notu</h2>
+<p>Yapılan denetim hakkında bugün bir rapor verilmiştir</p>
+<p>____________________  ___ _________ _________ tarihinde </p>
+<p>
+<p>
+
+[fa]
+## گزارش‌ها
+#MIKRO
+@tase/PMA!ترازنامه (صورت‌های مالی)@
+#PIEN
+@tase/PMA!ترازنامه (صورت‌های مالی)@
+#ISO
+@tase/yleinen!ترازنامه (صورت‌های مالی)@
+##صورت سود و زیان
+#mikrobrutto -I -P صورت سود و زیان ناخالص کوتاه شرکت خرد
+@tulos/mikrobrutto!صورت سود و زیان (صورت‌های مالی)@
+#pienbrutto -I -M صورت سود و زیان ناخالص شرکت کوچک
+@tulos/pienbrutto!صورت سود و زیان (صورت‌های مالی)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!صورت سود و زیان (صورت‌های مالی)@
+<h2>یادداشت‌های توضیحی صورت‌های مالی</h2>
+#MIKRO
+<p>صورت‌های مالی مطابق با مقررات شرکت‌های خرد در آیین‌نامه اطلاعات ارائه‌شده در صورت‌های مالی شرکت‌های کوچک و خرد (PMA) تهیه شده است.</p>
+#PIEN
+<p>صورت‌های مالی مطابق با مقررات شرکت‌های کوچک در آیین‌نامه اطلاعات ارائه‌شده در صورت‌های مالی شرکت‌های کوچک و خرد (PMA) تهیه شده است.</p>
+#ISO
+<b>باید یادداشت‌های توضیحی کامل ارائه و گزارش هیئت مدیره برای شرکت تهیه شود</b>
+<p>یادداشت‌های توضیحی باید حداقل شامل موارد زیر باشد
+<ol><li>اطلاعات مربوط به نحوه ارائه صورت‌های مالی</li>
+<li>مبانی تهیه صورت‌های مالی</li>
+<li>یادداشت‌های توضیحی صورت سود و زیان</li>
+<li>یادداشت‌های توضیحی ترازنامه</li>
+<li>یادداشت‌های اندازه‌گیری به ارزش منصفانه</li>
+<li>اطلاعات مربوط به مالیات بر درآمد</li>
+<li>وثیقه‌ها، بدهی‌های احتمالی و ترتیبات خارج از ترازنامه</li>
+<li>اطلاعات مربوط به حق‌الزحمه حسابرسان</li>
+<li>معاملات با اشخاص وابسته</li>
+<li>اطلاعات مربوط به کارکنان و اعضای ارکان اداره‌کننده</li>
+<li>سهم در سایر شرکت‌ها</li>
+<li>اطلاعات مربوط به واحد گزارشگر عضو یک گروه</li></ol>
+<p>علاوه بر این، اطلاعات مربوط به ذخایر مقید نیز باید به‌عنوان یادداشت ارائه شود</p>
+## یادداشت‌های توضیحی
+#laatimisperuste مبانی اختیاری تهیه به‌کاررفته در صورت‌های مالی
+<p>موجودی کالا (ترتیب مصرف با ترتیب تحصیل متفاوت است)</p>
+<p>حقوق نامشهود سرمایه‌ای‌شده در ترازنامه (بهای تمام‌شده طی ۱۰ سال مستهلک نمی‌شود)</p>
+<p>هزینه توسعه، سرقفلی یا سایر هزینه‌های بلندمدت (به‌عنوان هزینه ثبت نشده یا طی ۱۰ سال مستهلک نمی‌شود)</p>
+<p>تعهد اجرایی نیازمند دوره تولید طولانی (در صورتی که درآمد بر اساس درصد پیشرفت شناسایی شود)</p>
+<p>ابزار مالی و ملک سرمایه‌گذاری (در صورت اندازه‌گیری به ارزش منصفانه)</p>
+<p>نرخ ارز (در صورتی که نرخ تاریخ ترازنامه استفاده نشده باشد)</p>
+<p>دارایی‌های متعلق به دارایی‌های ثابت (بهای تمام‌شده شامل اقلامی غیر از هزینه‌های متغیر ناشی از تحصیل و تولید است)</p>
+<p>استهلاک طبق برنامه ماشین‌آلات، تجهیزات و ساختمان‌ها (متفاوت از حداکثر استهلاک مجاز مالیاتی)</p>
+<p>تحصیلات از طریق اجاره سرمایه‌ای ثبت‌شده در ترازنامه</p>
+#kvstand استانداردهای بین‌المللی حسابداری به‌کاررفته در تهیه
+<p>تهیه صورت‌های مالی مطابق با .... (استانداردهای بین‌المللی گزارشگری مالی) بوده است</p>
+#poik -ISO اقلام استثنایی
+<h2>اقلام استثنایی</h2>
+<p>در صورتی که اقلام با اهمیت باشند، اطلاعات مربوط به مبلغ درآمدها و هزینه‌های استثنایی در این قسمت ارائه می‌شود.</p>
+#jalkeen رویدادهای بااهمیت پس از دوره مالی
+<h2>رویدادهای بااهمیت پس از دوره مالی </h2>
+<p> اطلاعات مربوط به رویدادهای بااهمیت و اهمیت مالی آن‌ها در این قسمت ارائه می‌شود </p>
+#arvonkorotus ذخیره تجدید ارزیابی
+<h2>ذخیره تجدید ارزیابی</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>ذخیره تجدید ارزیابی {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>افزایش ذخیره تجدید ارزیابی</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>ذخیره تجدید ارزیابی {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO اندازه‌گیری به ارزش منصفانه
+<h2>اندازه‌گیری به ارزش منصفانه</h2>
+<ol>
+<li>مفروضات کلیدی مدل‌ها و روش‌های ارزش‌گذاری</li>
+<li>مجموع ارزش منصفانه هر دسته از ابزارهای مالی و سایر طبقات دارایی</li>
+<li>مبلغ تغییر ارزش ثبت‌شده در صورت سود و زیان و ذخیره ارزش منصفانه</li>
+<li>اطلاعات مربوط به دامنه استفاده هر دسته از قرارداد مشتقه</li>
+<li>ماهیت هر دسته و شرایط بااهمیتی که ممکن است بر مبلغ، زمان‌بندی و قطعیت جریان‌های نقدی آتی تأثیر بگذارد</li>
+<li>تغییرات ارزش منصفانه طی دوره مالی</li>
+</ol>
+#johdannaiset ابزارهای مشتقه مالی
+<h2>ابزارهای مشتقه مالی</h2>
+<p>برای هر دسته از ابزار مشتقه، ارزش منصفانه ابزارهای مشتقه و اطلاعات مربوط به دامنه و ماهیت استفاده از آن‌ها</p>
+#pitkalaina وام‌های با سررسید بیش از پنج سال
+<h2>وام‌های بلندمدت</h2>
+<p>بدهی‌های بلندمدت با سررسید بیش از پنج سال جمعاً XXX یورو است.</p>
+#vastuut تضمین‌های عینی
+<h2>تضمین‌های عینی ارائه‌شده</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>وثیقه‌های نقدی</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>رهن خودرو</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>رهن کسب‌وکار</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>رهن ملک</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>سایر تضمین‌های عینی</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>جمع</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset تعهدات خارج از ترازنامه
+<h2>تعهدات خارج از ترازنامه</h2>
+<p>مجموع تعهدات خارج از ترازنامه XXX یورو است.</p>
+<p>مبلغ مجموع فوق شامل ...... است. علاوه بر این .... </p>
+#elake تعهدات بازنشستگی منتقل‌نشده به مؤسسه بیمه
+<h2>تعهدات بازنشستگی</h2>
+<p>تعهدات بازنشستگی که به مؤسسه بازنشستگی منتقل نشده است</p>
+#emoyritys اطلاعات شرکت مادر
+<h2>اطلاعات شرکت مادر</h2>
+<p>نام و محل استقرار شرکت مادر و اطلاعات گروهی که شرکت به‌طور مستقیم در صورت‌های مالی تلفیقی آن گنجانده می‌شود</p>
+#lahilainat وام‌ها و تعهدات به نفع اعضای ارکان اداره‌کننده
+<h2>وام‌های اعطاشده به اعضای ارکان اداره‌کننده و تعهدات اعطاشده به نفع آنان</h2>
+<p>در خصوص مدیرعامل، اعضا و اعضای علی‌البدل هیئت مدیره و اعضای ارکان مشابه، به‌عنوان یادداشت به تفکیک هر رکن</p>
+<ol>
+<li>مبلغ کل وام‌های نقدی اعطاشده، کاهش و افزایش مبلغ، و شرایط اصلی بهره و سایر شرایط</li>
+<li>مبلغ کل و محتوای اصلی تضمین‌ها و بدهی‌های احتمالی</li>
+<li>تعهدات بازنشستگی ناشی از این وظایف</li>
+</ol>
+#intressi -MIKRO معاملات با اشخاص وابسته
+<h2>معاملات با اشخاص وابسته</h2>
+<p>اشخاص حقوقی که با شرکت رابطه کنترلی یا مشارکتی دارند؛ همچنین مدیرعامل، اعضا و اعضای علی‌البدل هیئت مدیره و اعضای ارکان مشابه</p>
+<ol>
+<li>شرح معامله</li>
+<li>ارزش معامله</li>
+<li>ماهیت رابطه</li>
+<li>سایر اطلاعات لازم درباره معامله برای ارزیابی وضعیت مالی</li>
+</ol>
+#HENKILOSTO
+<h2>تعداد کارکنان</h2>
+@henkilosto@میانگین تعداد کارکنان
+#muut -MIKRO سایر اطلاعات لازم برای ارائه تصویری صحیح و منصفانه
+<h2>سایر اطلاعات</h2>
+<p>اطلاعات لازم برای ارائه تصویری صحیح و منصفانه. </p>
+?muoto=oy
+##سرمایه شرکت سهامی و استفاده از حقوق صاحبان سهام آزاد
+#oypaaoma تغییرات حقوق صاحبان سهام
+<h2>تغییرات حقوق صاحبان سهام</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>سرمایه سهام {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>افزایش سرمایه سهام</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>سرمایه سهام {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>ذخیره صرف سهام {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>افزایش ذخیره صرف سهام</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>ذخیره صرف سهام {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>ذخیره تجدید ارزیابی {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>افزایش ذخیره تجدید ارزیابی</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>ذخیره تجدید ارزیابی {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>جمع حقوق صاحبان سهام مقید</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>ذخیره سرمایه آزاد سرمایه‌گذاری‌شده {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>افزایش ذخیره سرمایه آزاد سرمایه‌گذاری‌شده</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>ذخیره سرمایه آزاد سرمایه‌گذاری‌شده {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>ذخایر طبق اساسنامه {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>افزایش ذخایر طبق اساسنامه</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>ذخایر طبق اساسنامه {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>سایر ذخایر {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>افزایش سایر ذخایر</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>سایر ذخایر {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>سود(زیان) انباشته دوره‌های قبل {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>تقسیم سود سهام</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>خرید سهام خزانه</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>انتقال به سرمایه سهام یا ذخیره سرمایه آزاد سرمایه‌گذاری‌شده</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>انتقال سود انباشته به ذخیره طبق اساسنامه</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>اصلاح اشتباه دوره قبل</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>سود(زیان) انباشته دوره‌های قبل {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>سود(زیان) دوره مالی</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>وام سرمایه‌ای با ماهیت حقوق صاحبان سهام {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>افزایش وام سرمایه‌ای با ماهیت حقوق صاحبان سهام</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>وام سرمایه‌ای با ماهیت حقوق صاحبان سهام {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>جمع حقوق صاحبان سهام آزاد</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>جمع کل حقوق صاحبان سهام</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen محاسبه حقوق صاحبان سهام قابل تقسیم
+<h2>محاسبه حقوق صاحبان سهام قابل تقسیم</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>سود دوره‌های مالی قبل</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>سود دوره مالی</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>ذخیره سرمایه آزاد سرمایه‌گذاری‌شده</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>سایر ذخایر قابل تقسیم</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>مبلغی که طبق اساسنامه باید تقسیم‌نشده باقی بماند یا به ذخیره منتقل شود</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>سایر اقلام غیرقابل تقسیم</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>هزینه‌های توسعه سرمایه‌ای‌شده</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>جمع</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>دارندگان وام سرمایه‌ای مستحق X.XX یورو از حقوق صاحبان سهام آزاد قابل تقسیم هستند.</p>
+@?
+
+#oyeiosinko -oykaytto عدم تقسیم سود سهام
+<h2>پیشنهاد هیئت مدیره درباره استفاده از حقوق صاحبان سهام آزاد قابل تقسیم</h2>
+<p>هیئت مدیره پیشنهاد می‌کند سود سهام تقسیم نشود.</p>
+#oykaytto -oyeiosinko پیشنهاد هیئت مدیره درباره استفاده از حقوق صاحبان سهام آزاد
+<h2>پیشنهاد هیئت مدیره درباره استفاده از حقوق صاحبان سهام آزاد قابل تقسیم</h2>
+<p>حقوق صاحبان سهام آزاد قابل تقسیم {{e2251 e2371 e206..208}} است</p>
+<p>هیئت مدیره پیشنهاد می‌کند سود سهام به میزان XX یورو به ازای هر سهم، در مجموع XXX یورو تقسیم شود. سود سهام روز پس از مجمع عمومی قابل برداشت است.</p>
+
+?muoto=tmi
+##حقوق صاحبان سرمایه شخص حقیقی تاجر
+#tmipaaoma تغییرات حقوق صاحبان سرمایه
+<h2>تغییرات حقوق صاحبان سرمایه</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>حقوق صاحبان سرمایه {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>سرمایه‌گذاری‌های شخصی</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>برداشت‌های شخصی</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>سود(زیان) دوره مالی </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>جمع افزایش (کاهش) حقوق صاحبان سرمایه</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>حقوق صاحبان سرمایه {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##حسابداری
+#sahko حسابداری الکترونیکی و بایگانی
+<h2>مدارک حسابداری</h2>
+<p>حسابداری با نرم‌افزار AutoBook سازماندهی شده است. صورت‌های مالی، ریزحساب‌های ترازنامه، جدول حساب‌ها، دفاتر کل و روزنامه و اسناد در بایگانی الکترونیکی نگهداری شده‌اند.
+</p>
+#-sahko
+<h2>مدارک حسابداری</h2>
+<p>توضیح درباره مدارک حسابداری و نحوه نگهداری آن‌ها</p>
+#
+<h2>امضاها</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija تهیه‌کننده صورت‌های مالی
+<p>صورت‌های مالی در تاریخ {{pvm}} توسط {{kayttaja.nimi}} تهیه شده است. </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##حسابرسی
+#tilintarkastus یادداشت حسابرسی
+<h2>یادداشت حسابرسی</h2>
+<p>گزارش حسابرسی انجام‌شده امروز صادر شده است</p>
+<p>____________________  روز ___ ماه _________ سال _________ </p>
+<p>
+<p>
+
+[th]
+## รายงาน
+#MIKRO
+@tase/PMA!งบดุล (งบการเงิน)@
+#PIEN
+@tase/PMA!งบดุล (งบการเงิน)@
+#ISO
+@tase/yleinen!งบดุล (งบการเงิน)@
+##งบกำไรขาดทุน
+#mikrobrutto -I -P งบกำไรขาดทุนแบบกำไรขั้นต้นฉบับย่อของกิจการรายย่อย
+@tulos/mikrobrutto!งบกำไรขาดทุน (งบการเงิน)@
+#pienbrutto -I -M งบกำไรขาดทุนแบบกำไรขั้นต้นของกิจการขนาดเล็ก
+@tulos/pienbrutto!งบกำไรขาดทุน (งบการเงิน)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!งบกำไรขาดทุน (งบการเงิน)@
+<h2>หมายเหตุประกอบงบการเงิน</h2>
+#MIKRO
+<p>งบการเงินนี้จัดทำขึ้นตามหลักเกณฑ์สำหรับกิจการรายย่อยตามระเบียบว่าด้วยข้อมูลที่ต้องแสดงในงบการเงินของกิจการขนาดเล็กและรายย่อย (PMA)</p>
+#PIEN
+<p>งบการเงินนี้จัดทำขึ้นตามหลักเกณฑ์สำหรับกิจการขนาดเล็กตามระเบียบว่าด้วยข้อมูลที่ต้องแสดงในงบการเงินของกิจการขนาดเล็กและรายย่อย (PMA)</p>
+#ISO
+<b>กิจการต้องเปิดเผยหมายเหตุประกอบงบการเงินฉบับสมบูรณ์และจัดทำรายงานคณะกรรมการบริหาร</b>
+<p>หมายเหตุประกอบงบการเงินต้องประกอบด้วยอย่างน้อย
+<ol><li>ข้อมูลเกี่ยวกับวิธีการนำเสนองบการเงิน</li>
+<li>เกณฑ์การจัดทำงบการเงิน</li>
+<li>หมายเหตุประกอบงบกำไรขาดทุน</li>
+<li>หมายเหตุประกอบงบดุล</li>
+<li>หมายเหตุเกี่ยวกับการวัดมูลค่ายุติธรรม</li>
+<li>ข้อมูลเกี่ยวกับภาษีเงินได้</li>
+<li>หลักประกัน ภาระผูกพันที่อาจเกิดขึ้น และรายการนอกงบดุล</li>
+<li>ข้อมูลเกี่ยวกับค่าตอบแทนผู้สอบบัญชี</li>
+<li>รายการกับบุคคลที่เกี่ยวข้อง</li>
+<li>ข้อมูลเกี่ยวกับพนักงานและสมาชิกองค์กรบริหาร</li>
+<li>การถือหุ้นในกิจการอื่น</li>
+<li>ข้อมูลเกี่ยวกับหน่วยงานบัญชีที่เป็นส่วนหนึ่งของกลุ่มกิจการ</li></ol>
+<p>นอกจากนี้ ต้องเปิดเผยข้อมูลเกี่ยวกับสำรองที่มีข้อจำกัดในหมายเหตุประกอบงบการเงินด้วย</p>
+## หมายเหตุประกอบงบการเงิน
+#laatimisperuste เกณฑ์การจัดทำแบบเลือกได้ที่ใช้ในงบการเงิน
+<p>สินค้าคงเหลือ (ลำดับการใช้แตกต่างจากลำดับการได้มา)</p>
+<p>สิทธิที่ไม่มีตัวตนที่บันทึกเป็นสินทรัพย์ในงบดุล (ต้นทุนการได้มาไม่ตัดจำหน่ายภายใน 10 ปี)</p>
+<p>ค่าใช้จ่ายพัฒนา ค่าความนิยม หรือค่าใช้จ่ายระยะยาวอื่น (ไม่บันทึกเป็นค่าใช้จ่ายหรือไม่ตัดจำหน่ายภายใน 10 ปี)</p>
+<p>งานที่ต้องใช้ระยะเวลาผลิตนาน (หากรับรู้รายได้ตามอัตราส่วนความสำเร็จของงาน)</p>
+<p>เครื่องมือทางการเงินและอสังหาริมทรัพย์เพื่อการลงทุน (หากวัดมูลค่าด้วยมูลค่ายุติธรรม)</p>
+<p>อัตราแลกเปลี่ยน (หากไม่ได้ใช้อัตราแลกเปลี่ยน ณ วันสิ้นงวดบัญชี)</p>
+<p>สินทรัพย์ที่จัดอยู่ในสินทรัพย์ไม่หมุนเวียน (ต้นทุนการได้มารวมรายการอื่นนอกเหนือจากค่าใช้จ่ายผันแปรที่เกิดจากการได้มาและการผลิต)</p>
+<p>ค่าเสื่อมราคาตามแผนของเครื่องจักร อุปกรณ์ และอาคาร (แตกต่างจากค่าเสื่อมราคาสูงสุดที่ยอมรับได้ทางภาษี)</p>
+<p>การได้มาโดยการเช่าซื้อทางการเงินที่บันทึกในงบดุล</p>
+#kvstand มาตรฐานการบัญชีระหว่างประเทศที่ใช้ในการจัดทำ
+<p>การจัดทำเป็นไปตาม .... (มาตรฐานการรายงานทางการเงินระหว่างประเทศ)</p>
+#poik -ISO รายการพิเศษ
+<h2>รายการพิเศษ</h2>
+<p>ระบุข้อมูลเกี่ยวกับจำนวนเงินรายได้และค่าใช้จ่ายพิเศษ หากรายการดังกล่าวมีสาระสำคัญ</p>
+#jalkeen เหตุการณ์สำคัญภายหลังรอบระยะเวลาบัญชี
+<h2>เหตุการณ์สำคัญภายหลังรอบระยะเวลาบัญชี </h2>
+<p> ระบุข้อมูลเกี่ยวกับเหตุการณ์สำคัญและนัยสำคัญทางการเงิน </p>
+#arvonkorotus สำรองตีราคาทรัพย์สินเพิ่ม
+<h2>สำรองตีราคาทรัพย์สินเพิ่ม</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>สำรองตีราคาทรัพย์สินเพิ่ม {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>การเพิ่มขึ้นของสำรองตีราคาทรัพย์สินเพิ่ม</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>สำรองตีราคาทรัพย์สินเพิ่ม {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO การวัดมูลค่ายุติธรรม
+<h2>การวัดมูลค่ายุติธรรม</h2>
+<ol>
+<li>ข้อสมมติหลักของแบบจำลองและวิธีการประเมินมูลค่า</li>
+<li>มูลค่ายุติธรรมรวมของเครื่องมือทางการเงินและสินทรัพย์แต่ละประเภท</li>
+<li>จำนวนการเปลี่ยนแปลงมูลค่าที่บันทึกในงบกำไรขาดทุนและสำรองมูลค่ายุติธรรม</li>
+<li>ข้อมูลขอบเขตการใช้สัญญาอนุพันธ์แต่ละประเภท</li>
+<li>ลักษณะของแต่ละประเภทและเงื่อนไขสำคัญที่อาจมีผลต่อจำนวน จังหวะเวลา และความแน่นอนของกระแสเงินสดในอนาคต</li>
+<li>การเปลี่ยนแปลงมูลค่ายุติธรรมในระหว่างรอบระยะเวลาบัญชี</li>
+</ol>
+#johdannaiset ตราสารอนุพันธ์ทางการเงิน
+<h2>ตราสารอนุพันธ์ทางการเงิน</h2>
+<p>สำหรับตราสารอนุพันธ์แต่ละประเภท ให้แสดงมูลค่ายุติธรรมของตราสารอนุพันธ์ พร้อมข้อมูลขอบเขตและลักษณะการใช้งาน</p>
+#pitkalaina เงินกู้ยืมที่ครบกำหนดเกินห้าปี
+<h2>เงินกู้ยืมระยะยาว</h2>
+<p>หนี้สินระยะยาวที่ครบกำหนดชำระเกินห้าปี รวมทั้งสิ้น XXX ยูโร</p>
+#vastuut หลักประกันทางทรัพย์สิน
+<h2>หลักประกันทางทรัพย์สินที่ให้ไว้</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>เงินมัดจำเป็นหลักประกัน</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>การจำนองยานพาหนะ</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>การจำนองกิจการ</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>การจำนองอสังหาริมทรัพย์</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>หลักประกันทางทรัพย์สินอื่น</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>รวม</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset ภาระผูกพันนอกงบดุล
+<h2>ภาระผูกพันนอกงบดุล</h2>
+<p>ภาระผูกพันนอกงบดุลรวมทั้งสิ้น XXX ยูโร</p>
+<p>จำนวนรวมข้างต้นรวมถึง ...... นอกจากนี้ .... </p>
+#elake ภาระผูกพันบำนาญที่ยังไม่ได้โอนให้สถาบันประกัน
+<h2>ภาระผูกพันบำนาญ</h2>
+<p>ภาระผูกพันบำนาญที่ยังไม่ได้โอนให้สถาบันบำนาญดูแล</p>
+#emoyritys ข้อมูลบริษัทแม่
+<h2>ข้อมูลบริษัทแม่</h2>
+<p>ชื่อและที่ตั้งของบริษัทแม่ พร้อมข้อมูลกลุ่มกิจการที่จัดทำงบการเงินรวมซึ่งกิจการนี้เป็นส่วนหนึ่งโดยตรง</p>
+#lahilainat เงินกู้ยืมและภาระผูกพันเพื่อประโยชน์ของสมาชิกองค์กรบริหาร
+<h2>เงินกู้ยืมแก่สมาชิกองค์กรบริหารและภาระผูกพันที่ให้เพื่อประโยชน์ของบุคคลดังกล่าว</h2>
+<p>สำหรับกรรมการผู้จัดการ กรรมการและกรรมการสำรองของคณะกรรมการ และสมาชิกองค์กรที่เทียบเท่า ให้เปิดเผยเป็นหมายเหตุแยกตามองค์กรบริหาร</p>
+<ol>
+<li>จำนวนเงินกู้ยืมรวม การลดลงและเพิ่มขึ้นของจำนวนเงิน อัตราดอกเบี้ยหลักและเงื่อนไขอื่น</li>
+<li>จำนวนรวมและเนื้อหาหลักของหลักประกันและภาระผูกพันที่อาจเกิดขึ้น</li>
+<li>ภาระผูกพันบำนาญที่เกิดจากหน้าที่เหล่านี้</li>
+</ol>
+#intressi -MIKRO รายการกับผู้มีส่วนได้เสีย
+<h2>รายการกับผู้มีส่วนได้เสีย</h2>
+<p>นิติบุคคลที่มีความสัมพันธ์เชิงควบคุมหรือมีส่วนได้เสียกับกิจการ รวมถึงกรรมการผู้จัดการ กรรมการและกรรมการสำรองของคณะกรรมการ และสมาชิกองค์กรที่เทียบเท่า</p>
+<ol>
+<li>คำอธิบายรายการ</li>
+<li>มูลค่าของรายการ</li>
+<li>ลักษณะของความสัมพันธ์</li>
+<li>ข้อมูลอื่นเกี่ยวกับรายการที่จำเป็นต่อการประเมินฐานะทางการเงิน</li>
+</ol>
+#HENKILOSTO
+<h2>จำนวนพนักงาน</h2>
+@henkilosto@จำนวนพนักงานเฉลี่ย
+#muut -MIKRO ข้อมูลอื่นที่จำเป็นเพื่อให้ภาพที่ถูกต้องและเป็นธรรม
+<h2>ข้อมูลอื่น</h2>
+<p>ข้อมูลที่จำเป็นเพื่อให้ภาพที่ถูกต้องและเป็นธรรม </p>
+?muoto=oy
+##ทุนของบริษัทจำกัดและการใช้ส่วนของเจ้าของที่ไม่มีข้อจำกัด
+#oypaaoma การเปลี่ยนแปลงส่วนของเจ้าของ
+<h2>การเปลี่ยนแปลงส่วนของเจ้าของ</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>ทุนหุ้น {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>การเพิ่มทุนหุ้น</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>ทุนหุ้น {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>ส่วนเกินมูลค่าหุ้น {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>การเพิ่มขึ้นของส่วนเกินมูลค่าหุ้น</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>ส่วนเกินมูลค่าหุ้น {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>สำรองตีราคาทรัพย์สินเพิ่ม {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>การเพิ่มขึ้นของสำรองตีราคาทรัพย์สินเพิ่ม</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>สำรองตีราคาทรัพย์สินเพิ่ม {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>รวมส่วนของเจ้าของที่มีข้อจำกัด</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>สำรองส่วนของเจ้าของที่นำส่งแบบไม่จำกัด {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>การเพิ่มขึ้นของสำรองส่วนของเจ้าของที่นำส่งแบบไม่จำกัด</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>สำรองส่วนของเจ้าของที่นำส่งแบบไม่จำกัด {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>สำรองตามข้อบังคับ {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>การเพิ่มขึ้นของสำรองตามข้อบังคับ</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>สำรองตามข้อบังคับ {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>สำรองอื่น {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>การเพิ่มขึ้นของสำรองอื่น</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>สำรองอื่น {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>กำไร(ขาดทุน)สะสมจากรอบระยะเวลาบัญชีก่อน {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>การจ่ายเงินปันผล</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>การซื้อหุ้นของตนเอง</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>การโอนไปยังทุนหุ้นหรือสำรองส่วนของเจ้าของที่นำส่งแบบไม่จำกัด</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>การโอนกำไรสะสมไปยังสำรองตามข้อบังคับ</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>การแก้ไขข้อผิดพลาดของรอบระยะเวลาบัญชีก่อน</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>กำไร(ขาดทุน)สะสมจากรอบระยะเวลาบัญชีก่อน {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>กำไร(ขาดทุน)สำหรับรอบระยะเวลาบัญชี</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>เงินกู้ยืมด้อยสิทธิลักษณะส่วนของเจ้าของ {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>การเพิ่มขึ้นของเงินกู้ยืมด้อยสิทธิลักษณะส่วนของเจ้าของ</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>เงินกู้ยืมด้อยสิทธิลักษณะส่วนของเจ้าของ {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>รวมส่วนของเจ้าของที่ไม่มีข้อจำกัด</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>รวมส่วนของเจ้าของทั้งสิ้น</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen การคำนวณส่วนของเจ้าของที่สามารถจัดสรรได้
+<h2>การคำนวณส่วนของเจ้าของที่สามารถจัดสรรได้</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>กำไรจากรอบระยะเวลาบัญชีก่อน</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>กำไรของรอบระยะเวลาบัญชี</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>สำรองส่วนของเจ้าของที่นำส่งแบบไม่จำกัด</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>สำรองอื่นที่สามารถจัดสรรได้</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>จำนวนที่ต้องคงไว้โดยไม่จัดสรรหรือโอนไปยังสำรองตามข้อบังคับ</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>รายการอื่นที่ไม่สามารถจัดสรรได้</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>ค่าใช้จ่ายพัฒนาที่บันทึกเป็นสินทรัพย์</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>รวม</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>ผู้ถือเงินกู้ยืมด้อยสิทธิมีสิทธิได้รับ X,XX ยูโร จากส่วนของเจ้าของที่ไม่มีข้อจำกัดที่สามารถจัดสรรได้</p>
+@?
+
+#oyeiosinko -oykaytto ไม่จ่ายเงินปันผล
+<h2>ข้อเสนอของคณะกรรมการเกี่ยวกับการใช้ส่วนของเจ้าของที่ไม่มีข้อจำกัดที่สามารถจัดสรรได้</h2>
+<p>คณะกรรมการเสนอว่าจะไม่จ่ายเงินปันผล</p>
+#oykaytto -oyeiosinko ข้อเสนอของคณะกรรมการเกี่ยวกับการใช้ส่วนของเจ้าของที่ไม่มีข้อจำกัด
+<h2>ข้อเสนอของคณะกรรมการเกี่ยวกับการใช้ส่วนของเจ้าของที่ไม่มีข้อจำกัดที่สามารถจัดสรรได้</h2>
+<p>ส่วนของเจ้าของที่ไม่มีข้อจำกัดที่สามารถจัดสรรได้คือ {{e2251 e2371 e206..208}}</p>
+<p>คณะกรรมการเสนอให้จ่ายเงินปันผล XX ยูโรต่อหุ้น รวมเป็นเงิน XXX ยูโร โดยสามารถรับเงินปันผลได้ในวันถัดจากวันประชุมใหญ่ผู้ถือหุ้น</p>
+
+?muoto=tmi
+##ส่วนของเจ้าของกิจการเจ้าของคนเดียว
+#tmipaaoma การเปลี่ยนแปลงส่วนของเจ้าของ
+<h2>การเปลี่ยนแปลงส่วนของเจ้าของ</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>ส่วนของเจ้าของ {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>เงินลงทุนส่วนตัว</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>เงินถอนส่วนตัว</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>กำไร(ขาดทุน)สำหรับรอบระยะเวลาบัญชี </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>รวมการเพิ่มขึ้น(ลดลง)ของส่วนของเจ้าของ</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>ส่วนของเจ้าของ {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##การบัญชี
+#sahko การบัญชีอิเล็กทรอนิกส์และการจัดเก็บเอกสาร
+<h2>เอกสารทางบัญชี</h2>
+<p>ระบบบัญชีจัดทำด้วยซอฟต์แวร์ AutoBook งบการเงิน รายละเอียดงบดุล ผังบัญชี สมุดบัญชีแยกประเภทและสมุดรายวัน รวมถึงเอกสารประกอบการลงบัญชี ได้จัดเก็บไว้ในระบบจัดเก็บเอกสารอิเล็กทรอนิกส์
+</p>
+#-sahko
+<h2>เอกสารทางบัญชี</h2>
+<p>คำอธิบายเกี่ยวกับเอกสารทางบัญชีและวิธีการจัดเก็บ</p>
+#
+<h2>ลายมือชื่อ</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija ผู้จัดทำงบการเงิน
+<p>งบการเงินจัดทำโดย {{kayttaja.nimi}} เมื่อวันที่ {{pvm}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##การสอบบัญชี
+#tilintarkastus บันทึกการสอบบัญชี
+<h2>บันทึกการสอบบัญชี</h2>
+<p>ได้มีการออกรายงานผลการสอบบัญชีที่ดำเนินการแล้วในวันนี้</p>
+<p>____________________  วันที่ ___ เดือน _________ ปี _________ </p>
+<p>
+<p>
+[es]
+## Informes
+#MIKRO
+@tase/PMA!BALANCE (CUENTAS ANUALES)@
+#PIEN
+@tase/PMA!BALANCE (CUENTAS ANUALES)@
+#ISO
+@tase/yleinen!BALANCE (CUENTAS ANUALES)@
+##Cuenta de resultados
+#mikrobrutto -I -P Cuenta de resultados breve con resultado bruto para microempresa
+@tulos/mikrobrutto!CUENTA DE RESULTADOS (CUENTAS ANUALES)@
+#pienbrutto -I -M Cuenta de resultados con resultado bruto para pequeña empresa
+@tulos/pienbrutto!CUENTA DE RESULTADOS (CUENTAS ANUALES)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!CUENTA DE RESULTADOS (CUENTAS ANUALES)@
+<h2>Memoria de las cuentas anuales</h2>
+#MIKRO
+<p>Las cuentas anuales se han formulado conforme a las disposiciones para microempresas del Decreto sobre la información que debe presentarse en las cuentas anuales de las pequeñas y microempresas (PMA).</p>
+#PIEN
+<p>Las cuentas anuales se han formulado conforme a las disposiciones para pequeñas empresas del Decreto sobre la información que debe presentarse en las cuentas anuales de las pequeñas y microempresas (PMA).</p>
+#ISO
+<b>La sociedad debe presentar la memoria completa y elaborar el informe de gestión del órgano de administración</b>
+<p>La memoria debe incluir al menos
+<ol><li>información sobre la presentación de las cuentas anuales</li>
+<li>los criterios contables aplicados</li>
+<li>notas a la cuenta de resultados</li>
+<li>notas al balance</li>
+<li>notas sobre la valoración a valor razonable</li>
+<li>información sobre el impuesto sobre beneficios</li>
+<li>garantías, pasivos contingentes y acuerdos fuera de balance</li>
+<li>información sobre los honorarios de los auditores</li>
+<li>operaciones con partes vinculadas</li>
+<li>información sobre el personal y los miembros de los órganos de gobierno</li>
+<li>participaciones en otras empresas</li>
+<li>información relativa a una entidad contable que forma parte de un grupo</li></ol>
+<p>Además, se dará como nota la información sobre las reservas restringidas</p>
+## Notas
+#laatimisperuste Criterios contables alternativos aplicados en las cuentas anuales
+<p>Existencias (el orden de consumo difiere del orden de adquisición)</p>
+<p>Derechos intangibles capitalizados en el balance (el coste de adquisición no se amortiza en 10 años)</p>
+<p>Gastos de desarrollo, fondo de comercio u otros gastos plurianuales (no se llevan a gastos ni se amortizan en 10 años)</p>
+<p>Una obligación de ejecución que requiere un largo periodo de producción (si el ingreso se reconoce según el grado de avance)</p>
+<p>Instrumentos financieros e inversiones inmobiliarias (si se valoran a valor razonable)</p>
+<p>Tipo de cambio (si no se ha usado el tipo de cambio de la fecha del balance)</p>
+<p>Activos incluidos en el inmovilizado (el coste de adquisición incluye partidas distintas de los gastos variables derivados de la adquisición y la fabricación)</p>
+<p>Amortización según plan de maquinaria, equipos y construcciones (difiere de la amortización máxima permitida a efectos fiscales)</p>
+<p>Adquisiciones en arrendamiento financiero reconocidas en el balance</p>
+#kvstand Normas internacionales de contabilidad aplicadas en la formulación
+<p>Las cuentas anuales se han formulado conforme a .... (normas internacionales de información financiera)</p>
+#poik -ISO Partidas excepcionales
+<h2>Partidas excepcionales</h2>
+<p>Información sobre el importe de los ingresos y gastos excepcionales, si las partidas son significativas.</p>
+#jalkeen Hechos significativos posteriores al cierre del ejercicio
+<h2>Hechos significativos posteriores al cierre del ejercicio </h2>
+<p> Información sobre los hechos significativos y su relevancia económica </p>
+#arvonkorotus Reserva de revalorización
+<h2>Reserva de revalorización</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Reserva de revalorización {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Aumento de la reserva de revalorización</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Reserva de revalorización {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Valoración a valor razonable
+<h2>Valoración a valor razonable</h2>
+<ol>
+<li>Las hipótesis clave en que se basan los modelos y métodos de valoración</li>
+<li>El valor razonable agregado de cada categoría de instrumento financiero y de otras clases de activo</li>
+<li>El importe de la variación de valor reconocida en la cuenta de resultados y en la reserva por valor razonable</li>
+<li>Información sobre el alcance del uso de cada categoría de contrato de derivados</li>
+<li>La naturaleza de cada categoría y las condiciones significativas que pueden afectar al importe, el momento y la certeza de los flujos de efectivo futuros</li>
+<li>Variaciones del valor razonable durante el ejercicio</li>
+</ol>
+#johdannaiset Derivados financieros
+<h2>Derivados financieros</h2>
+<p>Para cada categoría de derivado, el valor razonable de los derivados, así como información sobre el alcance y la naturaleza de su uso</p>
+#pitkalaina Préstamos con vencimiento superior a cinco años
+<h2>Préstamos a largo plazo</h2>
+<p>Los pasivos a largo plazo con vencimiento superior a cinco años ascienden a XXX euros.</p>
+#vastuut Garantías reales prestadas
+<h2>Garantías reales prestadas</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Prendas de efectivo</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Hipotecas de vehículos</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Hipotecas mobiliarias de empresa</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Hipotecas inmobiliarias</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Otras garantías reales</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Total</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Compromisos fuera de balance
+<h2>Compromisos fuera de balance</h2>
+<p>El importe total de los compromisos fuera de balance es de XXX euros.</p>
+<p>El importe total presentado arriba incluye ...... Además .... </p>
+#elake Pasivo por pensiones no transferido a la entidad aseguradora
+<h2>Pasivos por pensiones</h2>
+<p>Pasivo por pensiones que no se ha transferido a una entidad de pensiones</p>
+#emoyritys Información sobre la sociedad dominante
+<h2>Información sobre la sociedad dominante</h2>
+<p>El nombre y el domicilio de la sociedad dominante, e información sobre el grupo en cuyas cuentas anuales consolidadas se integra de forma más inmediata la entidad</p>
+#lahilainat Préstamos y compromisos con miembros de los órganos de gobierno
+<h2>Préstamos concedidos a miembros de los órganos de gobierno y compromisos otorgados por su cuenta</h2>
+<p>Respecto del director general, los miembros y suplentes del consejo de administración y los miembros de órganos equivalentes, desglosado por órgano de gobierno</p>
+<ol>
+<li>el importe total de los préstamos monetarios concedidos, su disminución y aumento, y el interés principal y demás condiciones</li>
+<li>el importe total y el contenido principal de las garantías y los pasivos contingentes</li>
+<li>los compromisos por pensiones derivados de estas funciones</li>
+</ol>
+#intressi -MIKRO Operaciones con partes vinculadas
+<h2>Operaciones con partes vinculadas</h2>
+<p>Personas jurídicas que mantienen con la entidad una relación de control o de participación; y el director general, los miembros y suplentes del consejo de administración y los miembros de órganos equivalentes</p>
+<ol>
+<li>una descripción de la operación</li>
+<li>el importe de la operación</li>
+<li>la naturaleza de la relación</li>
+<li>otra información sobre la operación necesaria para evaluar la situación financiera</li>
+</ol>
+#HENKILOSTO
+<h2>Número de empleados</h2>
+@henkilosto@Número medio de empleados
+#muut -MIKRO Otra información necesaria para la imagen fiel
+<h2>Otra información</h2>
+<p>Información necesaria para dar una imagen fiel. </p>
+?muoto=oy
+##Patrimonio de la sociedad de capital y aplicación del patrimonio de libre disposición
+#oypaaoma Variaciones del patrimonio neto
+<h2>Variaciones del patrimonio neto</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Capital social {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Aumento de capital social</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Capital social {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Prima de emisión {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Aumento de la prima de emisión</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Prima de emisión {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Reserva de revalorización {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Aumento de la reserva de revalorización</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Reserva de revalorización {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Total patrimonio restringido</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Reserva de aportaciones de socios {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Aumento de la reserva de aportaciones de socios</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Reserva de aportaciones de socios {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Reservas estatutarias {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Aumento de las reservas estatutarias</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Reservas estatutarias {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Otras reservas {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Aumento de otras reservas</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Otras reservas {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Resultados de ejercicios anteriores {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Reparto de dividendos</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Compra de acciones propias</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Traspaso a capital social o a la reserva de aportaciones de socios</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Traspaso de resultados a una reserva estatutaria</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Corrección de un error de un ejercicio anterior</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Resultados de ejercicios anteriores {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Resultado del ejercicio</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Préstamo subordinado con carácter de patrimonio {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Aumento del préstamo subordinado con carácter de patrimonio</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Préstamo subordinado con carácter de patrimonio {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Total patrimonio de libre disposición</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>TOTAL PATRIMONIO NETO</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Cálculo del patrimonio distribuible
+<h2>Cálculo del patrimonio distribuible</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Resultados de ejercicios anteriores</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Resultado del ejercicio</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Reserva de aportaciones de socios</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Otras reservas distribuibles</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Importe que debe quedar sin distribuir o traspasarse a una reserva estatutaria</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Otras partidas no distribuibles</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Gastos de desarrollo capitalizados</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Total</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Los titulares del préstamo subordinado tienen derecho a X,XX euros del patrimonio de libre disposición distribuible.</p>
+@?
+
+#oyeiosinko -oykaytto Sin dividendo
+<h2>Propuesta del órgano de administración sobre la aplicación del patrimonio de libre disposición distribuible</h2>
+<p>El órgano de administración propone que no se distribuya dividendo.</p>
+#oykaytto -oyeiosinko Propuesta del órgano de administración sobre la aplicación del patrimonio de libre disposición
+<h2>Propuesta del órgano de administración sobre la aplicación del patrimonio de libre disposición distribuible</h2>
+<p>El patrimonio de libre disposición distribuible es de {{e2251 e2371 e206..208}}</p>
+<p>El órgano de administración propone que se distribuya un dividendo de XX euros por acción, por un total de XXX euros. El dividendo podrá retirarse el día siguiente a la junta general.</p>
+
+?muoto=tmi
+##Patrimonio del empresario individual
+#tmipaaoma Variaciones del patrimonio neto
+<h2>Variaciones del patrimonio neto</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Patrimonio neto {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Aportaciones particulares</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Retiradas particulares</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Resultado del ejercicio </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Aumento (disminución) total del patrimonio neto</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Patrimonio neto {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Contabilidad
+#sahko Contabilidad y archivo electrónicos
+<h2>Material contable</h2>
+<p>La contabilidad se ha llevado con el programa AutoBook. Las cuentas anuales, los detalles del balance, el plan contable, los libros mayor y diario y los justificantes se han archivado en un archivo electrónico.
+</p>
+#-sahko
+<h2>Material contable</h2>
+<p>Descripción del material contable y de cómo se conserva</p>
+#
+<h2>Firmas</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Persona que ha formulado las cuentas anuales
+<p>Las cuentas anuales fueron formuladas el {{pvm}} por {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Auditoría
+#tilintarkastus Nota del auditor
+<h2>Nota del auditor</h2>
+<p>Hoy se ha emitido un informe sobre la auditoría realizada</p>
+<p>____________________  a ___ de _________ de _________ </p>
+<p>
+<p>
+
+[vi]
+## Báo cáo
+#MIKRO
+@tase/PMA!BẢNG CÂN ĐỐI KẾ TOÁN (BÁO CÁO TÀI CHÍNH)@
+#PIEN
+@tase/PMA!BẢNG CÂN ĐỐI KẾ TOÁN (BÁO CÁO TÀI CHÍNH)@
+#ISO
+@tase/yleinen!BẢNG CÂN ĐỐI KẾ TOÁN (BÁO CÁO TÀI CHÍNH)@
+##Báo cáo kết quả hoạt động kinh doanh
+#mikrobrutto -I -P Báo cáo kết quả hoạt động kinh doanh rút gọn từ lợi nhuận gộp cho công ty siêu nhỏ
+@tulos/mikrobrutto!BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH (BÁO CÁO TÀI CHÍNH)@
+#pienbrutto -I -M Báo cáo kết quả hoạt động kinh doanh từ lợi nhuận gộp cho công ty nhỏ
+@tulos/pienbrutto!BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH (BÁO CÁO TÀI CHÍNH)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH (BÁO CÁO TÀI CHÍNH)@
+<h2>Thuyết minh báo cáo tài chính</h2>
+#MIKRO
+<p>Báo cáo tài chính được lập theo các quy định dành cho doanh nghiệp siêu nhỏ của Nghị định về thông tin trình bày trong báo cáo tài chính của doanh nghiệp nhỏ và siêu nhỏ (PMA).</p>
+#PIEN
+<p>Báo cáo tài chính được lập theo các quy định dành cho doanh nghiệp nhỏ của Nghị định về thông tin trình bày trong báo cáo tài chính của doanh nghiệp nhỏ và siêu nhỏ (PMA).</p>
+#ISO
+<b>Công ty phải trình bày đầy đủ thuyết minh và lập báo cáo của Hội đồng quản trị</b>
+<p>Thuyết minh phải bao gồm ít nhất
+<ol><li>thông tin về việc trình bày báo cáo tài chính</li>
+<li>các chính sách kế toán áp dụng</li>
+<li>thuyết minh báo cáo kết quả hoạt động kinh doanh</li>
+<li>thuyết minh bảng cân đối kế toán</li>
+<li>thuyết minh về định giá theo giá trị hợp lý</li>
+<li>thông tin về thuế thu nhập</li>
+<li>tài sản bảo đảm, nợ tiềm tàng và các thỏa thuận ngoài bảng cân đối</li>
+<li>thông tin về phí kiểm toán</li>
+<li>giao dịch với bên liên quan</li>
+<li>thông tin về nhân sự và thành viên các cơ quan quản lý</li>
+<li>phần vốn tại doanh nghiệp khác</li>
+<li>thông tin về đơn vị kế toán thuộc tập đoàn</li></ol>
+<p>Ngoài ra, thông tin về các quỹ hạn chế phải được trình bày trong thuyết minh</p>
+## Thuyết minh
+#laatimisperuste Các chính sách kế toán tùy chọn áp dụng trong báo cáo tài chính
+<p>Hàng tồn kho (thứ tự sử dụng khác với thứ tự mua vào)</p>
+<p>Quyền vô hình được vốn hóa trên bảng cân đối (nguyên giá không được khấu hao trong vòng 10 năm)</p>
+<p>Chi phí phát triển, lợi thế thương mại hoặc chi phí dài hạn khác (không được ghi nhận vào chi phí hoặc khấu hao trong vòng 10 năm)</p>
+<p>Nghĩa vụ thực hiện có thời gian sản xuất dài (nếu doanh thu được ghi nhận theo tiến độ hoàn thành)</p>
+<p>Công cụ tài chính và bất động sản đầu tư (nếu được định giá theo giá trị hợp lý)</p>
+<p>Tỷ giá (nếu không dùng tỷ giá tại ngày lập bảng cân đối)</p>
+<p>Tài sản thuộc tài sản dài hạn (nguyên giá bao gồm các khoản ngoài chi phí biến đổi phát sinh từ việc mua và sản xuất)</p>
+<p>Khấu hao theo kế hoạch đối với máy móc, thiết bị và nhà cửa (khác với mức khấu hao tối đa được phép về thuế)</p>
+<p>Tài sản thuê tài chính được ghi nhận trên bảng cân đối</p>
+#kvstand Chuẩn mực kế toán quốc tế áp dụng khi lập báo cáo
+<p>Báo cáo tài chính được lập theo .... (chuẩn mực báo cáo tài chính quốc tế)</p>
+#poik -ISO Các khoản bất thường
+<h2>Các khoản bất thường</h2>
+<p>Thông tin về số tiền thu nhập và chi phí bất thường, nếu các khoản này trọng yếu.</p>
+#jalkeen Sự kiện trọng yếu sau năm tài chính
+<h2>Sự kiện trọng yếu sau năm tài chính </h2>
+<p> Thông tin về các sự kiện trọng yếu và ảnh hưởng tài chính của chúng </p>
+#arvonkorotus Quỹ đánh giá lại
+<h2>Quỹ đánh giá lại</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Quỹ đánh giá lại {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Tăng quỹ đánh giá lại</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Quỹ đánh giá lại {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Định giá theo giá trị hợp lý
+<h2>Định giá theo giá trị hợp lý</h2>
+<ol>
+<li>Các giả định chính làm cơ sở cho mô hình và phương pháp định giá</li>
+<li>Tổng giá trị hợp lý của từng loại công cụ tài chính và từng nhóm tài sản khác</li>
+<li>Số tiền thay đổi giá trị được ghi nhận vào báo cáo kết quả hoạt động kinh doanh và quỹ giá trị hợp lý</li>
+<li>Thông tin về mức độ sử dụng từng loại hợp đồng phái sinh</li>
+<li>Bản chất của từng loại và các điều khoản trọng yếu có thể ảnh hưởng đến số tiền, thời điểm và độ chắc chắn của dòng tiền tương lai</li>
+<li>Thay đổi giá trị hợp lý trong năm tài chính</li>
+</ol>
+#johdannaiset Công cụ tài chính phái sinh
+<h2>Công cụ tài chính phái sinh</h2>
+<p>Với từng loại công cụ phái sinh, giá trị hợp lý của các công cụ phái sinh cũng như thông tin về mức độ và bản chất của việc sử dụng</p>
+#pitkalaina Khoản vay đáo hạn sau hơn năm năm
+<h2>Khoản vay dài hạn</h2>
+<p>Tổng nợ dài hạn đáo hạn sau hơn năm năm là XXX euro.</p>
+#vastuut Tài sản bảo đảm đã cung cấp
+<h2>Tài sản bảo đảm đã cung cấp</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Cầm cố tiền mặt</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Thế chấp phương tiện</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Thế chấp doanh nghiệp</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Thế chấp bất động sản</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Tài sản bảo đảm khác</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Tổng cộng</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Cam kết ngoài bảng cân đối
+<h2>Cam kết ngoài bảng cân đối</h2>
+<p>Tổng số tiền cam kết ngoài bảng cân đối là XXX euro.</p>
+<p>Tổng số tiền trên bao gồm ...... Ngoài ra .... </p>
+#elake Nợ hưu trí chưa chuyển cho tổ chức bảo hiểm
+<h2>Nợ hưu trí</h2>
+<p>Nợ hưu trí chưa được chuyển cho tổ chức hưu trí</p>
+#emoyritys Thông tin về công ty mẹ
+<h2>Thông tin về công ty mẹ</h2>
+<p>Tên và nơi đăng ký trụ sở của công ty mẹ, và thông tin về tập đoàn mà báo cáo tài chính hợp nhất trực tiếp nhất có bao gồm doanh nghiệp</p>
+#lahilainat Khoản vay và cam kết với thành viên các cơ quan quản lý
+<h2>Khoản cho thành viên các cơ quan quản lý vay và cam kết thay mặt họ</h2>
+<p>Đối với giám đốc điều hành, thành viên và thành viên dự khuyết của hội đồng quản trị và thành viên các cơ quan tương đương, trình bày theo từng cơ quan quản lý</p>
+<ol>
+<li>tổng số tiền cho vay, mức giảm và tăng của số tiền, lãi suất chính và các điều khoản khác</li>
+<li>tổng số tiền và nội dung chính của tài sản bảo đảm và nợ tiềm tàng</li>
+<li>cam kết hưu trí phát sinh từ các nhiệm vụ này</li>
+</ol>
+#intressi -MIKRO Giao dịch với bên liên quan
+<h2>Giao dịch với bên liên quan</h2>
+<p>Pháp nhân có quan hệ kiểm soát hoặc có quan hệ liên kết với doanh nghiệp; và giám đốc điều hành, thành viên và thành viên dự khuyết của hội đồng quản trị và thành viên các cơ quan tương đương</p>
+<ol>
+<li>mô tả giao dịch</li>
+<li>giá trị giao dịch</li>
+<li>bản chất của mối quan hệ</li>
+<li>thông tin khác về giao dịch cần thiết để đánh giá tình hình tài chính</li>
+</ol>
+#HENKILOSTO
+<h2>Số lượng nhân viên</h2>
+@henkilosto@Số nhân viên bình quân
+#muut -MIKRO Thông tin khác cần thiết để phản ánh trung thực và hợp lý
+<h2>Thông tin khác</h2>
+<p>Thông tin cần thiết để phản ánh trung thực và hợp lý. </p>
+?muoto=oy
+##Vốn của công ty TNHH và sử dụng vốn chủ sở hữu tự do
+#oypaaoma Biến động vốn chủ sở hữu
+<h2>Biến động vốn chủ sở hữu</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Vốn cổ phần {{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+  <tr><td>Tăng vốn cổ phần</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+  <tr><td>Vốn cổ phần {{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Thặng dư vốn cổ phần {{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+  <tr><td>Tăng thặng dư vốn cổ phần</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+  <tr><td>Thặng dư vốn cổ phần {{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Quỹ đánh giá lại {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+  <tr><td>Tăng quỹ đánh giá lại</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Quỹ đánh giá lại {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Tổng vốn chủ sở hữu hạn chế</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Quỹ vốn góp tự do {{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+  <tr><td>Tăng quỹ vốn góp tự do</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+  <tr><td>Quỹ vốn góp tự do {{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Các quỹ theo điều lệ {{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+  <tr><td>Tăng các quỹ theo điều lệ</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+  <tr><td>Các quỹ theo điều lệ {{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Các quỹ khác {{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+  <tr><td>Tăng các quỹ khác</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+  <tr><td>Các quỹ khác {{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Lợi nhuận (lỗ) sau thuế chưa phân phối từ các năm tài chính trước {{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+  <tr><td>Chia cổ tức</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+  <tr><td>Mua cổ phiếu quỹ</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+  <tr><td>Chuyển sang vốn cổ phần hoặc quỹ vốn góp tự do</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Chuyển lợi nhuận sau thuế chưa phân phối sang quỹ theo điều lệ</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Điều chỉnh sai sót của kỳ trước</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Lợi nhuận (lỗ) sau thuế chưa phân phối từ các năm tài chính trước {{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Lợi nhuận (lỗ) của năm tài chính</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Khoản vay thứ cấp dạng vốn {{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+  <tr><td>Tăng khoản vay thứ cấp dạng vốn</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+  <tr><td>Khoản vay thứ cấp dạng vốn {{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>Tổng vốn chủ sở hữu tự do</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td><b>TỔNG VỐN CHỦ SỞ HỮU</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Tính vốn chủ sở hữu có thể phân phối
+<h2>Tính vốn chủ sở hữu có thể phân phối</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+  <tr><td>Lợi nhuận sau thuế chưa phân phối từ các năm tài chính trước</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td>Lợi nhuận của năm tài chính</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td>Quỹ vốn góp tự do</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td>Các quỹ có thể phân phối khác</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+  <tr><td>Số tiền phải để lại không phân phối hoặc chuyển vào quỹ theo điều lệ</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Các khoản không được phân phối khác</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td>Chi phí phát triển đã vốn hóa</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Tổng cộng</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Người nắm giữ khoản vay thứ cấp được hưởng X.XX euro trong vốn chủ sở hữu tự do có thể phân phối.</p>
+@?
+
+#oyeiosinko -oykaytto Không chia cổ tức
+<h2>Đề xuất của Hội đồng quản trị về việc sử dụng vốn chủ sở hữu tự do có thể phân phối</h2>
+<p>Hội đồng quản trị đề xuất không chia cổ tức.</p>
+#oykaytto -oyeiosinko Đề xuất của Hội đồng quản trị về việc sử dụng vốn chủ sở hữu tự do
+<h2>Đề xuất của Hội đồng quản trị về việc sử dụng vốn chủ sở hữu tự do có thể phân phối</h2>
+<p>Vốn chủ sở hữu tự do có thể phân phối là {{e2251 e2371 e206..208}}</p>
+<p>Hội đồng quản trị đề xuất chia cổ tức XX euro mỗi cổ phần, tổng cộng XXX euro. Cổ tức có thể được nhận vào ngày sau ngày họp đại hội đồng cổ đông.</p>
+
+?muoto=tmi
+##Vốn chủ sở hữu của hộ kinh doanh cá thể
+#tmipaaoma Biến động vốn chủ sở hữu
+<h2>Biến động vốn chủ sở hữu</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Vốn chủ sở hữu {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Góp vốn cá nhân</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+  <tr><td>Rút vốn cá nhân</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+  <tr><td>Lợi nhuận (lỗ) của năm tài chính </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Tổng tăng (giảm) vốn chủ sở hữu</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Vốn chủ sở hữu {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Kế toán
+#sahko Ghi sổ và lưu trữ điện tử
+<h2>Tài liệu kế toán</h2>
+<p>Việc ghi sổ được thực hiện bằng phần mềm AutoBook. Báo cáo tài chính, chi tiết bảng cân đối, hệ thống tài khoản, sổ cái, sổ nhật ký và chứng từ đã được lưu trong kho lưu trữ điện tử.
+</p>
+#-sahko
+<h2>Tài liệu kế toán</h2>
+<p>Mô tả tài liệu kế toán và cách lưu giữ</p>
+#
+<h2>Chữ ký</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Người lập báo cáo tài chính
+<p>Báo cáo tài chính được lập ngày {{pvm}} bởi {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Kiểm toán
+#tilintarkastus Ghi chú của kiểm toán viên
+<h2>Ghi chú của kiểm toán viên</h2>
+<p>Báo cáo về cuộc kiểm toán đã thực hiện được phát hành hôm nay</p>
+<p>____________________  ngày ___ tháng _________ năm _________ </p>
+<p>
+<p>
+[uk]
+## Звіти
+#MIKRO
+@tase/PMA!БАЛАНС (ФІНАНСОВИЙ ЗВІТ)@
+#PIEN
+@tase/PMA!БАЛАНС (ФІНАНСОВИЙ ЗВІТ)@
+#ISO
+@tase/yleinen!БАЛАНС (ФІНАНСОВИЙ ЗВІТ)@
+##Tuloslaskelma
+#mikrobrutto -I -P Короткий звіт про валовий прибуток мікропідприємства
+@tulos/mikrobrutto!ЗВІТ ПРО ПРИБУТКИ (ФІНАНСОВИЙ ЗВІТ)@
+#pienbrutto -I -M Звіт про валовий прибуток малого бізнесу
+@tulos/pienbrutto!ЗВІТ ПРО ПРИБУТКИ (ФІНАНСОВИЙ ЗВІТ)@
+#-mikrobrutto -pienbrutto
+@tulos/yleinen!ЗВІТ ПРО ПРИБУТКИ (ФІНАНСОВИЙ ЗВІТ)@
+<h2>Примітки до фінансової звітності</h2>
+#MIKRO
+<p>Під час підготовки фінансової звітності дотримувались положень мікробізнесу Положення про інформацію, подану у фінансовій звітності малих та мікрокомпаній (PMA).</p>
+#PIEN
+<p>Під час підготовки фінансової звітності дотримувались положень малого бізнесу Положення про інформацію, подану у фінансовій звітності малих та мікропідприємств (МПМ).</p>
+#ISO
+<b>Компанія повинна надати повну додаткову інформацію та підготувати звіт про діяльність</b>
+<p>Додатки містять принаймні
+<ol><li>інформація щодо подання фінансової звітності</li>
+<li>основа для складання фінансової звітності</li>
+<li>додав інформацію про звіт про доходи</li>
+<li>додається інформація про баланс</li>
+<li>додаткова інформація про маркування</li>до справедливої вартості
+<li>інформація про податки на прибуток</li>
+<li>Застава, зобов’язання щодо зобов’язань і позабалансові угоди</li>
+<li>інформація про гонорари аудиторів</li>
+<li>транзакції пов’язаних сторін</li>
+<li>інформація про персонал і членів установ</li>
+<li>холдинги в інших компаніях</li>
+<li>інформація щодо бухгалтера групи</li></ol>
+<p>Крім того, необхідно надати інформацію про пов’язані кошти</p>як додаток
+## Додатки
+#laatimisperuste У фінансовій звітності використовуються додаткові критерії підготовки
+<p>Інвентар (порядок використання відрізняється від порядку придбання)</p>
+<p>Активовані нематеріальні права в балансі (вартість придбання не списується через 10 років)</p>
+<p>Витрати на розвиток, гудвіл або інші довгострокові витрати (не зареєстровані як витрати або списані через 10 років)</p>
+<p>Процес, що потребує тривалого часу виробництва (якщо дохід реєструється відповідно до ступеня виробництва)</p>
+<p>Фінансовий інструмент та інвестиційна нерухомість (якщо оцінюється за справедливою вартістю)</p>
+<p>Курс обміну (якщо курс обміну на дату закриття не використовувався)</p>
+<p>Товари, що належать до постійних активів (вартість придбання включає більше, ніж змінні витрати в результаті придбання та виробництва)</p>
+<p>Запланована амортизація машин і обладнання та будівель (відрізняється від максимальної амортизації, дозволеної в оподаткуванні)</p>
+<p>Важливість придбання фінансового лізингу в балансі</p>
+#kvstand При підготовці використовувалися міжнародні стандарти бухгалтерського обліку
+<p>Завантаження відбулося після .... (міжнародні стандарти бухгалтерського обліку)</p>
+#poik -ISO Виняткові лоти
+<h2>Надзвичайні лоти</h2>
+<p>Тут інформація про суму надзвичайних доходів і витрат, якщо статті є суттєвими.</p>
+#jalkeen Важливі події після фінансового року
+<h2>Останні операції після звітного періоду </h2>
+<p> Ось інформація про важливі події та їх фінансове значення </p>
+#arvonkorotus Подячний фонд
+<h2>Aфонд вдячності</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Фонд подяки {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+<tr><td>Збільшення фонду вдячності</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Фонд подяки {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+</table>
+<p>  </p>
+#kaypa -MIKRO Оцінка за справедливою вартістю
+<h2>Token до вартості </h2>
+<ol>
+<li>Ключові припущення моделей і процедур оцінки</li>
+<li>Загальна справедлива вартість кожного фінансового інструменту та іншого типу активу</li>
+<li>Сума, введена зі зміни вартості у звіт про прибутки та збитки та фонд справедливої вартості</li>
+<li>Інформація про ступінь їх використання для кожного типу похідних контрактів</li>
+<li>Характер кожного типу та суттєві умови, які можуть вплинути на суму, час і надійність грошових потоків</li>
+<li>Зміни поточних грошей протягом звітного періоду</li>
+</ol>
+#johdannaiset Похідні фінансові інструменти
+<h2>Похідні фінансові інструменти</h2>
+<p>Для кожного типу похідних інструментів, справедлива вартість похідних інструментів, а також інформація про обсяг і характер використання</p>
+#pitkalaina Позики підлягають погашенню через п'ять років
+<h2>Довгострокові позики</h2>
+<p>Yабо довгострокові борги зі строком погашення через п’ять років на загальну суму XXX євро.</p>
+#vastuut Речове забезпечення
+<h2>Захищено безпеку </h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+<tr><td>Готівкові застави</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+<tr><td>AАвтомобільні кріплення</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+<tr><td>Корпоративні токени</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+<tr><td>Іпотека нерухомості</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+<tr><td>Oінша застава</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+  <tr><td><b>Усього</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+#sitoumukset Позабалансові зобов'язання
+<h2>Позабалансові зобов'язання</h2>
+<p>Загальна сума позабалансових зобов'язань становить XXX євро.</p>
+<p>Зазначена вище сума включає ...... Крім того ....</p>
+#elake Пенсійне зобов'язання, яке не було передано страховій компанії
+<h2>Пенсійні зобов'язання</h2>
+<p>Пенсійне зобов'язання, яке не було передано пенсійній установі</p>
+#emoyritys Інформація про головну компанію
+<h2>Інформація про материнську компанію</h2>
+<p>Назва та зареєстрований офіс материнської компанії та інформація про групу, яка готує консолідовану фінансову звітність, до якої компанія безпосередньо належить</p>
+#lahilainat Позики та зобов'язання від імені членів адміністративних органів
+<h2>Позики членам адміністративних органів та зобов’язання, надані від їх імені</h2>
+<p>Про генерального директора, членів правління та заступників членів, а також осіб, які належать до відповідних установ, як додаткову інформацію про установу</p>
+<ol>
+<li>загальна сума грошової позики, зменшення та збільшення суми, основний процент та інші умови</li>
+<li>загальна сума та основний зміст гарантій та зобов’язань щодо відповідальності</li>
+<li>пенсійні зобов'язання з цих позицій</li>
+</ol>
+#intressi -MIKRO Операції із заінтересованими особами
+<h2>Операції із зацікавленими сторонами</h2>
+<p>Юридичні особи, які мають контрольні або партнерські відносини з компанією; та генеральний директор, член правління та заступник члена та члени відповідних установ</p>
+<ol>
+<li>опис транзакції</li>
+<li>вартість транзакції</li>
+<li>характер інтересу</li>
+<li>інша інформація про операцію, необхідна для оцінки фінансового стану</li>
+</ol>
+#HENKILOSTO
+<h2>Чисельність </h2>
+@henkilosto@Henkilöstöä в середньому
+#muut -MIKRO Відповідна та необхідна інформація звіту про роботу для достатньої картини
+<h2>Oінша інформація</h2>
+<p>Інформація, необхідна для надання правильного та достатнього зображення. </p>
+?format=oy
+##Osakeyhtiön капіталу та використання необмеженого капіталу
+#oypaaoma Зміни у власному капіталі
+<h2>Зміни капіталу</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+<tr><td>Стаціонарний капітал{{alkupvm}}</td><td align="right">{{s200}}</td><td align="right">{{S200}}</td></tr>
+<tr><td>Збільшення акціонерного капіталу</td><td align="right">{{d200}}</td><td align="right">{{D200}}</td></tr>
+<tr><td>Стаціонарний капітал{{loppupvm}}</td><td align="right">{{e200}}</td><td align="right">{{E200}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Фонд преміум-ставки{{alkupvm}}</td><td align="right">{{s202}}</td><td align="right">{{S202}}</td></tr>
+<tr><td>Збільшення преміум-фонду</td><td align="right">{{d202}}</td><td align="right">{{D202}}</td></tr>
+<tr><td>Фонд преміум-ставки{{loppupvm}}</td><td align="right">{{e202}}</td><td align="right">{{E202}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Фонд подяки {{alkupvm}}</td><td align="right">{{s203}}</td><td align="right">{{S203}}</td></tr>
+<tr><td>Збільшення фонду вдячності</td><td align="right">{{d203}}</td><td align="right">{{D203}}</td></tr>
+  <tr><td>Фонд подяки {{loppupvm}}</td><td align="right">{{e203}}</td><td align="right">{{E203}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td><b>Загальний власний капітал</b></td><td align="right"><b>{{e200..205}}</b></td><td align="right"><b>{{E200..205}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Інвестований фонд безкоштовних акцій{{alkupvm}}</td><td align="right">{{s206}}</td><td align="right">{{S206}}</td></tr>
+<tr><td>Збільшення інвестованого вільного капіталу</td><td align="right">{{d206}}</td><td align="right">{{D206}}</td></tr>
+<tr><td>Інвестований фонд безкоштовних акцій{{loppupvm}}</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Кошти відповідно до Статуту{{alkupvm}}</td><td align="right">{{s207}}</td><td align="right">{{S207}}</td></tr>
+<tr><td>Збільшення коштів відповідно до статуту</td><td align="right">{{d207}}</td><td align="right">{{D207}}</td></tr>
+<tr><td>Кошти відповідно до Статуту{{loppupvm}}</td><td align="right">{{e207}}</td><td align="right">{{E207}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Інші кошти{{alkupvm}}</td><td align="right">{{s208}}</td><td align="right">{{S208}}</td></tr>
+<tr><td>Додавання інших коштів</td><td align="right">{{d208}}</td><td align="right">{{D208}}</td></tr>
+<tr><td>Інші кошти{{loppupvm}}</td><td align="right">{{e208}}</td><td align="right">{{E208}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Прибуток (збиток) попередніх фінансових періодів{{alkupvm}}</td><td align="right">{{s2251}}</td><td align="right">{{S2251}}</td></tr>
+<tr><td>Дивіденд</td><td align="right">{{e2261}}</td><td align="right">{{E2261}}</td></tr>
+<tr><td>Придбання власних акцій</td><td align="right">{{e2265}}</td><td align="right">{{E2265}}</td></tr>
+<tr><td>Передача до акціонерного капіталу або інвестованого фонду акцій</td><td align="right">0,00 євро</td><td align="right">0,00 євро</td></tr>
+<tr><td>Переказ прибутку до фонду згідно зі статутом</td><td align="right">0,00 євро</td><td align="right">0,00 євро</td></tr>
+<tr><td>Виправлення помилки попереднього звітного періоду</td><td align="right">0,00 євро</td><td align="right">0,00 євро</td></tr>
+<tr><td>Прибуток (збиток) попередніх фінансових періодів{{loppupvm}}</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Прибуток (збиток) за звітний період</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Позика на власний капітал{{alkupvm}}</td><td align="right">{{s238}}</td><td align="right">{{S238}}</td></tr>
+<tr><td>Збільшення позики в капіталі</td><td align="right">{{d238}}</td><td align="right">{{D238}}</td></tr>
+<tr><td>Позика на власний капітал{{loppupvm}}</td><td align="right">{{e238}}</td><td align="right">{{E238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td><b>Загальний вільний капітал</b></td><td align="right"><b>{{e206..238}}</b></td><td align="right"><b>{{E206..238}}</b></td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td><b>ЗАГАЛЬНИЙ КАПІТАЛ</b></td><td align="right"><b>{{e20..238}}</b></td><td align="right"><b>{{E20..238}}</b></td></tr>
+</table>
+
+<p>  </p>
+
+#jakokelpoinen Розрахунок власного капіталу, що розподіляється
+<h2>Розрахунок розподіленого капіталу</h2>
+
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%"> {{kausi.loppupvm}}</th><th align="right" width="25%"> {{edkausi.loppupvm}}</th></tr>
+<tr><td>Прибуток за попередні облікові періоди</td><td align="right">{{e2251}}</td><td align="right">{{E2251}}</td></tr>
+<tr><td>Прибуток за фінансовий рік</td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+<tr><td>Інвестований фонд безкоштовних акцій</td><td align="right">{{e206}}</td><td align="right">{{E206}}</td></tr>
+<tr><td>Інші розподілені кошти</td><td align="right">{{e207..208}}</td><td align="right">{{E207..208}}</td></tr>
+<tr><td>Сума, яка згідно зі статутом повинна залишитися нерозподіленою або перерахованою до фонду</td><td align="right">0,00 євро</td><td align="right">0,00 євро</td></tr>
+<tr><td>Інші неподільні лоти</td><td align="right">0,00 €</td><td align="right">0,00 €</td></tr>
+<tr><td>Активовані витрати на розробку</td><td align="right">0,00 євро</td><td align="right">0,00 євро</td></tr>
+  <tr><td><b>Усього</b></td><td align="right"><b>^^^^</b></td><td align="right"><b>^^^^</b></td></tr>
+</table>
+
+@? e238 e280
+<p>Власники капітальної позики мають право на X,XX безкоштовних акцій, які можна розподілити.</p>
+@?
+
+#oyeiosinko -oykaytto Без дивідендів
+<h2>Пропозиція правління щодо використання безкоштовних акцій</h2>
+<p>Правління пропонує не розподіляти дивіденди.</p>
+#oykaytto -oyeiosinko Пропозиція правління щодо використання необмеженого власного капіталу
+<h2>Пропозиція правління щодо використання безкоштовних акцій</h2>
+<p>Вільний капітал, який можна розподілити, становить{{e2251 e2371 e206..208}}</p>
+<p>Правління пропонує розподілити дивіденди у розмірі XX євро на акцію, тобто загалом XXX євро. Дивіденди можуть бути вилучені наступного дня після загальних зборів.</p>
+
+?format=tmi
+##Elinkeinonharjoittajan власний капітал
+#tmipaaoma Зміни у власному капіталі
+<h2>Зміни капіталу</h2>
+<table width="100%">
+  <tr><th width="50%"> </th><th align="right" width="25%">{{kausi.loppupvm}}</th><th align="right" width="25%">{{edkausi.loppupvm}}</th></tr>
+  <tr><td>Капітал {{alkupvm}}</td><td align="right">{{s20..238}}</td><td align="right">{{S20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>Yприватні інвестиції</td><td align="right">{{e2361..2364}}</td><td align="right">{{E2361..2364}}</td></tr>
+<tr><td>Yдеталі</td><td align="right">{{e2365..2369}}</td><td align="right">{{E2365..2369}}</td></tr>
+<tr><td>Прибуток (збиток) за фінансовий період </td><td align="right">{{e2371}}</td><td align="right">{{E2371}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+<tr><td>OЗагальне збільшення (зменшення) капіталу</td><td align="right">{{d20..238}}</td><td align="right">{{D20..238}}</td></tr>
+  <tr><td> </td><td> </td><td> </td></tr>
+  <tr><td>Капітал {{loppupvm}}</td><td align="right">{{e20..238}}</td><td align="right">{{E20..238}}</td></tr>
+</table>
+?
+##Kirjanpito
+#sahko Електронний облік та архівація
+<h2>Aобліковий матеріал</h2>
+<p>Бухгалтерія організована за допомогою програмного забезпечення AutoBook. Фінансова звітність, розбивка балансу, план рахунків, бухгалтерські книги та журнали, а також ваучери заархівовано в електронному архіві.
+</p>
+#-sahko
+<h2>Aобліковий матеріал</h2>
+<p>Дослідження облікових матеріалів та їх зберігання</p>
+#
+<h2>Aпідписи</h2>
+<p>{{kotipaikka}} ____________</p>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp;  </span></p>
+<table width=100%><tr><td width="33%">______________</td><td width="33%">______________</td><td width="33%">______________</td></tr></table>
+<p> <span font-size="12pt"> &nbsp; </span></p>
+#laatija Упорядник фінансової звітності
+<p>Підготовка фінансової звітності {{pvm}} {{kayttaja.nimi}} </p>
+<p> <span font-size="18pt"> &nbsp; </span></p>
+<p>
+##Tilintarkastus
+#tilintarkastus Ревізійний запис
+<h2>Aмаркер аудиту</h2>
+<p>A звіт про проведений аудит був виданий сьогодні</p>
+<p>__________________ ___. _________місяць _________ </p>
+<p>
+<p>

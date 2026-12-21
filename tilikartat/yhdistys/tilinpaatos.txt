@@ -1,0 +1,1847 @@
+[fi]
+## Raportit
+#pmaTaseE -I Tilikohtaisesti eritelty tase
+@tase/yleinen:E!TASE (TILINPÄÄTÖS)@
+#-pmaTaseE -ISO
+@tase/PMA!TASE (TILINPÄÄTÖS)@
+#isoTaseE -P -M Tilikohtaisesti eritelty tase
+@tase/yleinen:E!TASE (TILINPÄÄTÖS)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!TASE (TILINPÄÄTÖS)@
+#eriteltyTulos Tilikohtaisesti eritelty tuloslaskelma
+@tulos/yleinen:E!TULOSLASKELMA (TILINPÄÄTÖS)@
+#-eriteltyTulos
+@tulos/yleinen!TULOSLASKELMA (TILINPÄÄTÖS)@
+#toiminnanalat -toiminnanalatE Toiminnanalojen erittely
+@tulos/yleinen:K!TOIMINNANALAT (TILINPÄÄTÖS)@
+#toiminnanalatE -toiminnanalat Toiminnanalojen erittely tileittäin
+@tulos/yleinen:KE!TOIMINNANALAT (TILINPÄÄTÖS)@
+<h2>Tilinpäätöksen laatimisperusteet</h2>
+#MIKRO
+<p>Tilinpäätöksen laatimisessa on noudatettu pien- ja mikroyrityksen tilinpäätöksessä esitettävistä tiedoista annetun asetuksen (PMA) mikroyrityssäännöstöä.</p>
+#PIEN
+<p>Tilinpäätöksen laatimisessa on noudatettu pien- ja mikroyrityksen tilinpäätöksessä esitettävistä tiedoista annetun asetuksen (PMA) pienyrityssäännöstöä.</p>
+#ISO
+<b>Yhdistyksestä on annettava täydet liitetiedot ja laadittava toimintakertomus</b>
+<p>Liitetiedot sisältävät ainakin
+<ol><li>tilinpäätöksen esittämistapaa koskevat tiedot</li>
+<li>tilinpäätöksen laatimisperusteet</li>
+<li>tuloslaskelmaa koskevat liitetiedot</li>
+<li>tasetta koskevat liitetiedot</li>
+<li>liitetiedot käypään arvoon merkitsemisestä</li>
+<li>tuloveroja koskevat tiedot</li>
+<li>vakuudet, vastuusitoumukset ja taseen ulkopuoliset järjestelyt</li>
+<li>tiedot tilintarkaastajien palkkioista</li>
+<li>lähipiiriliiketoimet</li>
+<li>tiedot henkilöstöstä ja toimielinten jäsenistä</li>
+<li>omistukset muissa yrityksissä</li>
+<li>konserniin kuuluvaa kirjanpitovelvollista koskevat tiedot</li></ol>
+<p>Lisäksi liitetietona on annettava tiedot sidotuista rahastoista</p>
+## Liitetiedot
+#laatimisperuste Tilinpäätöksessä käytetään valinnaisia laatimisperusteita
+<p>Vaihto-omaisuus (käyttöjärjestys poikkeaa hankkimisjärjestyksestä)</p>
+<p>Taseeseen aktivoidut aineettomat oikeudet (hankintamenoa ei poisteta 10 vuodessa)</p>
+<p>Kehitysmeno, liikearvo tai muu pitkävaikutteinen meno (ei kirjattu kuluksi tai poisteta 10 vuodessa)</p>
+<p>Pitkän valmistusajan vaativa suorite (jos tulo kirjataan valmistusasteen mukaisesti)</p>
+<p>Rahoitusväline ja sijoituskiinteistö (jos arvostetaan käypään arvoon)</p>
+<p>Valuuttakurssi (jos ei käytetty tilinpäätöspäivän kurssia)</p>
+<p>Pysyviin vastaaviin kuuluvat hyödykkeet (hankitamenoon luettu muutakin kuin hankinnasta ja valmistuksesta johtuvat muuttuvat menot)</p>
+<p>Koneiden ja kaluston sekä rakennusten suunnitelmapoistot (poikkeavat verotuksessa hyväksytyistä enimmäispoistoista)</p>
+<p>Taseeseen merkitys rahoitusleasing-hankinnat</p>
+#kvstand Laadinnassa käytetty kansainvälisiä tilinpäätösstandadeja
+<p>Laadinnassa on noudatettu .... (kansainväliset tilinpäätösstandardit)</p>
+#maksuperuste -PIEN -ISO Maksuperusteinen tilinpäätös
+<p>Tilinpäätös on laadittu maksuperusteisesti.<p>
+<p>Menettely vaikuttaa tilikauden tulokseen ja taloudelliseen asemaan siten, että ... / Menettelyllä ei ole olennaista merkitystä tilikauden tulokseen ja taloudelliseen asemaan.</p>
+<p>Taseeseen merkitsemättömiä ostovelkoja on XX € ja myyntisaamisia XX €.</p>
+<p>Muutokset vaihto-omaisuudessa:</p>
+<p>Muutokset pysyvissä vastaavissa:</p>
+<p>Vieraan pääoman korkojen suoriteperusteinen määrä:</p>
+<p>Lomapalkkavelan suoriteperusteinen määrä:</p>
+#poik -ISO Poikkeukselliset erät
+<h2>Poikkeukselliset erät</h2>
+<p>Tähän tieto poikkeuksellisista tuottojen ja kulujen määrästä, jos erät ovat olennaisia.</p>
+#jalkeen Olennaiset tapahtumat tilikauden jälkeen
+<h2>Olennaiset tapahtumat tilikauden jälkeen </h2>
+<p> Tähän tieto olennaisista tapahtumista ja niiden taloudellisesta merkityksestä </p>
+#sidotut Sidotut rahastot
+<h2>Sidotut rahastot</h2>
+<p>Sidotut rahastot, pääoman katteena olevien varojen käyttö, rahaston tuotot, kulut, varat ja velat; rahaston pääoma ja sen muutokset.</p>
+#kaypa -MIKRO Käypään arvoon merkitseminen
+<h2>Käypään arvoon merkitseminen</h2>
+<ol>
+<li>Arvonmääritysmallien ja -menettelyjen keskeiset olettamukset</li>
+<li>Kustakin rahoitusväline- ja muusta omaisuuslajista yhteenlaskettu käypä arvo</li>
+<li>Arvonmuutoksesta tuloslaskelmaan ja käyvän arvon rahastoon merkitty määrä</li>
+<li>Kustakin johdannainnaissopimuslajista tieto niiden käytön laajuudesta</li>
+<li>Jokaisen lajin luonne sekä olennaiset ehdot, jotka voivat vaikuttaa rahavirtojen määrään, ajoitukseen ja varmuuteen</li>
+<li>Käyvän rahan muutokset tilikauden aikana</li>
+</ol>
+#johdannaiset Rahoitusjohdannaiset
+<h2>Rahoitusjohdannaiset</h2>
+<p>Jokaisen johdannaislajin osalta johdannaisten käypä arvo, sekä tiedot käytön laajuudesta  ja luonteesta</p>
+#pitkalaina Yli viiden vuoden kuluttua erääntyvät lainat
+<h2>Pitkäaikaiset lainat</h2>
+<p>Yhteenlaskettu määrä pitkäaikaiseen vieraaseen pääomaan kuuluvista veloista, jotka erääntyvät yli viiden vuoden kuluttua</p>
+#vastuut Esineoikeudelliset vakuudet
+<h2>Annetut esineoikeudelliset vakuudet</h2>
+<p>Esineoikeudelliset vakuudet, eriteltyinä käteispanttien, ajoneuvokiinnitysten, yrityskiinnitysten, kiinteistökiinnitysten ja muun
+mahdollisen esinevakuuslakin mukaisiin määriin</p>
+#sitoumukset Taseen ulkopuoliset sitoumukset
+<h2>Taseen ulkopuoliset sitoumukset</h2>
+<p>Taseen ulkopuolisten sitoumusten yhteismäärä on XXX euroa.</p>
+<p>Edellä esitettyyn yhteismäärään sisältyy ...... Lisäksi .... </p>
+#elake Eläkevastuu, jota ei siirretty vakuutuslaitoksen kannettavaksi
+<h2>Eläkevastuut</h2>
+<p>Eläkevastuu, jota ei ole siirretty eläkelaitoksen hoidettavaksi</p>
+#emoyritys Tiedot emoyrityksestä
+<h2>Tiedot emoyrityksestä</h2>
+<p>Emoyrityksen nimi ja kotipaikka sekä tiedot siitä konsernitilinpäätöksen laativasta kosernista, johon yritys välittömimmin kuuluu</p>
+#lahilainat Lainat ja sitoumukset hallintoelimiin kuuluvien puolesta
+<h2>Lainat hallintoelimiin kuuluville sekä heidän puolestaan annetut sitoumukset</h2>
+<p>Toiminnanjohtajasta, hallituksen jäsenistä ja varajäsenistä, sekä vastaaviin toimielimiin kuuluvista, toimielinkohtaisena liitetietona</p>
+<ol>
+<li>rahalainojen yhteenlaskettu määrä, määrän vähennys ja lisäys, pääasialliset korko- ja muut ehdot</li>
+<li>vakuuksien ja vastuusitoumusten yhteenlaskettu määrä ja pääasiallinen sisältö</li>
+<li>eläkesitoumukset näistä tehtävistä</li>
+</ol>
+#intressi -MIKRO Liiketoimet intressitahojen kanssa
+<h2>Liiketoimet intressitahojen kanssa</h2>
+<p>Oikeushenkilöt, jotka yrityksen kanssa määräysvalta- tai osakkuussuhteessa; sekä toimitusjohtaja, hallituksen jäsen ja varajäsen sekä vastaavien toimielinten jäsenet</p>
+<ol>
+<li>kuvaus liiketoimesta</li>
+<li>liiketoimen arvo</li>
+<li>intressisuhteen luonne</li>
+<li>muut taloudellisen aseman arvioimisen kannalta välttämättömät tiedot liiketoimesta</li>
+</ol>
+#HENKILOSTO
+<h2>Henkilöstön määrä</h2>
+@henkilosto@
+#muut -MIKRO Olennaiset ja riitävän kuvan kannalta tarpeellinen toimintakertomustieto
+<h2>Muut tiedot</h2>
+<p>Tiedot, jotka ovat tarpeen oikean ja riittävän kuvan antamiseksi. </p>
+##Kirjanpito
+#sahko Sähköinen kirjanpito ja arkistointi
+<h2>Kirjanpitoaineisto</h2>
+<p>Kirjanpito on järjestetty AutoBook-ohjelmistolla. Tilinpäätös, tase-erittelyt, tilikartta, pää- ja päiväkirjat sekä pdf-muodossa olevat tositteet on arkistoitu html-muotoiseksi sähköiseksi arkistoksi.
+</p>
+#-sahko
+<h2>Kirjanpitoaineisto</h2>
+<p>Selvitys kirjanpitoaineistosta ja sen säilyttämisestä</p>
+#
+<h2>Allekirjoitukset</h2>
+<p> __________________ssa XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Tilintarkastus
+#tilintarkastus -toiminnantarkastus Tilintarkastusmerkintä
+<h2>Tilintarkastusmerkintä</h2>
+<p>Suoritetusta tilintarkastuksesta on tänään annettu kertomus</p>
+<p>____________________  ___. päivänä _________kuuta  _________ </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Toiminnantarkastusmerkintä
+<h2>Toiminnantarkastusmerkintä</h2>
+<p>Suoritetusta toiminnantarkastuksesta on tänään annettu kertomus</p>
+<p>____________________  ___. päivänä _________kuuta  _________ </p>
+<p>
+<p>
+[sv]
+##Rapporter
+#pmaTaseE -I Balansräkning uppdelad efter konto
+@tase/yleinen:E!BALANSRÄKNING (BOKSLUT)@
+#-pmaTaseE -ISO
+@tase/PMA!BALANSRÄKNING (BOKSLUT)@
+#isoTaseE -P -M Balansräkning uppdelad efter konto
+@tase/yleinen:E!BALANSRÄKNING (BOKSLUT)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!BALANSRÄKNING (BOKSLUT)@
+#eriteltyTulos Resultaträkning updelad efter konto
+@tulos/yleinen:E!RESULTATRÄKNING (BOKSLUT)@
+#-eriteltyTulos
+@tulos/yleinen!RESULTATRÄKNING (BOKSLUT)@
+#toiminnanalat -toiminnanalatE Specifikation av verksamhetsområden
+@tulos/yleinen:K!VERKSAMHETSOMRÅDEN (BOKSLUT)@
+#toiminnanalatE -toiminnanalat Specifikation av verksamhetsområden per konto
+@tulos/yleinen:KE!VERKSAMHETSOMRÅDEN (BOKSLUT)@
+#MIKRO
+<p> Vid uppgörandet av detta bokslut har statsrådets förordning om uppgifter som ska tas upp i små- och mikroföretags bokslut följts.</p>
+#PIEN
+<p> Vid uppgörandet av detta bokslut har statrådets förordning om uppgifter som ska tas upp i små- och mikroföretags bokslut följts.</p>
+#ISO
+<b>För företaget måste fullständiga noter och verksamhetsberättelse uppgöras</b>
+<p>Noterna skall innehålla åtminstone
+<ol><li>noter om presentation av bokslut</li>
+<li>principerna för uppgörandet av bokslutet</li>
+<li>noter till resultaträkningen</li>
+<li>noter till balansräkningen</li>
+<li>noter om värdering till verkligt värde</li>
+<li>uppgifter om inkomstskatter</li>
+<li> Säkerheter, ansvarsförbindelser och arrangemang som inte har tagits med i balansräkningen</li>
+<li>uppgifter om revisorernas arvoden</li>
+<li>transaktioner med närstående parter</li>
+<li>uppgifter om personal och organens medlemmar</li>
+<li>innehav i andra företag</li>
+<li>noter angående en bokföringsskyldig som hör till en koncern </li></ol>
+<p>Därtill skall i noterna ges information om bundna fonder</p>
+##Noter
+#laatimisperuste I bokslutet används alternativa grunder för upprättandet
+<p> Omsättningstillgångar (skiljer sig från FIFO-metoden)</p>
+<p> I balansräkningen aktiverade immateriella rättigheter (anskaffningsutgiften skrivs inte av på 10 år)</p>
+<p> Utvecklingsutgift, affärsvärde och övrig utgift med lång verkningstid (inte kostnadsförd eller avskriven på 10 år)</p>
+<p> Inkomsten av en prestation som kräver lång framställningstid (om inkomsten bokförs enligt färdighetsgrad)</p>
+<p>Finansiella instrument och placeringsfastighet (om värderad till verkligt värde)</p>
+<p> Valutakurs (om man inte använt bokslutsdagens valutakurs)</p>
+<p> Till bestående aktiva tillhörande nyttigheter (till anskaffningsutgiften har räknats annat än rörliga kostnader som härrör från anskaffning och tillverkning)</p>
+<p> Avskrivningar enligt plan på maskiner och inventarier (avviker från maximala tillåtna avskrivningar i beskattningen)</p>
+<p> I balansräkningen upptagna anskaffningar genom finansieringsleasing </p>
+#kvstand Vid uppgörandet har internationella bokslutsstandarder använts
+<p> Vid uppgörandet har internationella bokslutsstandarder använts)</p>
+#maksuperuste -PIEN -ISO Bokslut enligt kontantprincipen
+<p>Bokslutet har upprättats enligt kontantprincipen.<p>
+<p>Förfarandet påverkar räkenskapsperiodens resultat och ekonomiska ställning på följande sätt: ... / Förfarandet har ingen väsentlig betydelse för räkenskapsperiodens resultat och ekonomiska ställning.</p>
+<p>Leverantörsskulder som inte tagits upp i balansräkningen uppgår till XX € och kundfordringar till XX €.</p>
+<p>Förändringar i omsättningstillgångarna (varulager):</p>
+<p>Förändringar i bestående aktiva:</p>
+<p>Prestationsbaserat belopp av räntor på främmande kapital:</p>
+<p>Prestationsbaserat belopp av semesterlöneskulden:</p>
+#poik -ISO Exceptionella poster
+<h2> Exceptionella poster </h2>
+<p> Här information om exceptionella inkomster och utgifter om posterna är väsentliga.</p>
+#jalkeen Uppgifter om väsentliga händelser som inträffat efter räkenskapsperioden
+<h2> Uppgifter om väsentliga händelser som inträffat efter räkenskapsperioden </h2>
+<p> Här uppgifter om väsentliga händelser och deras ekonomiska betydelse </p>
+#sidotut Bundna fonder
+<h2>Bundna fonder</h2>
+<p>Bundna fonder, användningen av de medel som utgör fondens kapital, fondens intäkter, kostnader, tillgångar och skulder; fondens kapital och förändringarna i det.</p>
+#kaypa -MIKRO Verkligt värde i noterna
+<h2>Verkligt värde i noterna</h2>
+<ol>
+<li> de viktigaste bakomliggande antagandena för värderingsmodellerna och -metoderna</li>
+<li> det sammanlagda verkliga värdet för varje kategori av finansiella instrument eller andra tillgångar</li>
+<li> de förändringar av värdet på kategorier som redovisas i resultaträkningen och i fonden för verkligt värde </li>
+<li> för varje kategori av derivatinstrument, upplysningar om i vilken omfattning de används</li>
+<li>för varje typ av kategori karaktären samt viktiga villkor som kan påverka belopp, tidpunkt och säkerhet vad gäller framtida kassaflöden </li>
+<li>förändringar i fonden för verkligt värde under räkenskapsperioden </li>
+</ol>
+#johdannaiset Derivativinstrument
+<h2>Derivativinstrument</h2>
+<p>För varje kategori av derivatinstrument, derivatets verkliga värde samt uppgifter om omfattningen och arten av deras användning. </p>
+#pitkalaina Långfristiga lån som förfaller senare än om fem år
+<h2>Långfristiga lån över fem år</h2>
+<p> Det sammanlagda beloppet av till långfristigt främmande kapital hörande skulder som förfaller senare än efter fem år. </p>
+#vastuut Sakrättsliga säkerheter
+<h2> Sakrättsliga säkerheter som ett företag har ställt</h2>
+<p>Sakrättsliga säkerheter som ett målföretag har ställt av sina tillgångar specificerade som handfången pant, fordonsinteckningar, företagsinteckningar, fastighetsinteckningar och eventuella andra slag av realsäkerhet</p>
+#sitoumukset Ekonomiska åtaganden utanför balansräkningen
+<h2> Ekonomiska åtaganden utanför balansräkningen</h2>
+<p> De ekonomiska åtagandena utanför balansräkningen totalt är XXX euro.</p>
+<p> I detta totala belopp ingår....... Därtill.......</p>
+#elake Pensionsansvar som inte överförts till pensionsförsäkringsbolag
+<h2>Pensionsansvar</h2>
+<p> Pensionsansvar som inte överförts till pensionsförsäkringsbolag</p>
+#emoyritys Information om moderbolaget
+<h2>Information om moderbolaget</h2>
+<p> Moderbolagets namn och hemort samt information om den koncern som upprättar koncernbokslutet</p>
+#lahilainat Lån till verkställande direktören och personer inom administrationen samt åtaganden till förmån för dem
+<h2> Lån till verkställande direktören och personer inom administrationen samt åtaganden till förmån för dem</h2>
+<p> I fråga om verkställande direktören, medlemmarna och suppleanterna i styrelsen samt i fråga om personer tillhörande motsvarande förvaltningsorgan ska per förvaltningsorgan i noterna anges</p>
+<ol>
+<li> det sammanlagda beloppet av penninglån som beviljats dem, minskningen och ökningen av beloppet under räkenskapsperioden samt de huvudsakliga räntevillkoren och övriga villkor för lånen</li>
+<li> det sammanlagda beloppet av säkerheter och ansvarsförbindelser som gäller dem och det huvudsakliga innehållet</li>
+<li> pensionsförbindelserna för dessa uppdrag</li>
+</ol>
+#intressi -MIKRO Transaktioner med intressenter
+<h2> Transaktioner med intressenter</h2>
+<p>Juridiska personer som har bestämmande inflytande eller är i partsrelation till företaget, samt Verkställande direktör, medlem eller suppleant av styrelsen samt medlemmar av motsvarande organ</p>
+<ol>
+<li>en beskrivning av transaktionen</li>
+<li>värdet av transaktionen</li>
+<li>uppgift om typen av intresseförhållandet</li>
+<li> annan information avseende transaktionerna som är nödvändig för att bedöma småföretagets ekonomiska ställning </li>
+</ol>
+#HENKILOSTO
+<h2>Personalens storlek</h2>
+@henkilosto@Genomsnittlig personalstorlek
+#muut -MIKRO Information som behövs för att ge en riktig och tillräcklig bild
+<h2>Övrig information</h2>
+<p>Information som behövs för att ge en riktig och tillräcklig bild </p>
+##Bokföring
+#sahko Elektronisk bokföring och arkivering
+<h2>Bokföringsmaterialet</h2>
+<p> Bokföringen är uppgjord med AutoBook-programvaran. Bokslutet, balansspecifikationer, kontoplanen, huvud- och dagböcker samt verifikat i pdf-form är arkiverade i ett elektroniskt arkiv i html-format</p>
+#-sahko
+<h2>Bokföringsmaterialet</h2>
+<p>Redogörelse över bokföringsmaterialet och hur det sparas</p>
+#
+<h2>Underskrifter</h2>
+<p> __________________XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Revision
+#tilintarkastus Revisionsanteckning
+<h2>Revisionsanteckning</h2>
+<p> Över utförd revision har idag avgetts berättelse</p>
+<p>____________________ ___.  _________ 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Förvaltningsrevisionsanteckning
+<h2>Förvaltningsrevisionsanteckning</h2>
+<p>Över utförd förvaltningsrevision har idag avgetts berättelse</p>
+<p>____________________  ___.  _________  20XX </p>
+<p>
+<p>
+
+
+[zh]
+## 报表
+#pmaTaseE -I 按科目明细列示的资产负债表
+@tase/yleinen:E!TASE (TILINPÄÄTÖS)@
+#-pmaTaseE -ISO
+@tase/PMA!TASE (TILINPÄÄTÖS)@
+#isoTaseE -P -M 按科目明细列示的资产负债表
+@tase/yleinen:E!TASE (TILINPÄÄTÖS)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!TASE (TILINPÄÄTÖS)@
+#eriteltyTulos 按科目明细列示的利润表
+@tulos/yleinen:E!TULOSLASKELMA (TILINPÄÄTÖS)@
+#-eriteltyTulos
+@tulos/yleinen!TULOSLASKELMA (TILINPÄÄTÖS)@
+#toiminnanalat -toiminnanalatE 业务领域明细
+@tulos/yleinen:K!TOIMINNANALAT (TILINPÄÄTÖS)@
+#toiminnanalatE -toiminnanalat 按科目列示的业务领域明细
+@tulos/yleinen:KE!TOIMINNANALAT (TILINPÄÄTÖS)@
+<h2>财务报表编制基础</h2>
+#MIKRO
+<p>本财务报表的编制遵循《小型与微型企业财务报表信息披露条例（PMA）》中的微型企业规定。</p>
+#PIEN
+<p>本财务报表的编制遵循《小型与微型企业财务报表信息披露条例（PMA）》中的小型企业规定。</p>
+#ISO
+<b>协会须提供完整的附注并编制经营报告</b>
+<p>附注至少包括以下内容</p>
+<ol>
+  <li>关于财务报表呈现方式的说明</li>
+  <li>财务报表的编制基础</li>
+  <li>利润表相关附注</li>
+  <li>资产负债表相关附注</li>
+  <li>按公允价值计量的相关附注</li>
+  <li>所得税相关信息</li>
+  <li>担保、或有负债及表外安排</li>
+  <li>审计人员报酬信息</li>
+  <li>关联方交易</li>
+  <li>员工与治理机构成员信息</li>
+  <li>在其他企业的持股</li>
+  <li>属于集团的会计义务主体的相关信息</li>
+</ol>
+<p>此外，还应作为附注提供受限制的各项基金信息</p>
+
+## 附注信息
+#laatimisperuste 财务报表中使用的可选编制基础
+<p>存货（发出顺序与取得顺序不一致）</p>
+<p>计入资产负债表的无形权利（取得成本未在10年内摊销）</p>
+<p>开发支出、商誉或其他长期性费用（未计入当期费用或未在10年内摊销）</p>
+<p>需较长生产周期的履约产出（若收入按完工百分比确认）</p>
+<p>金融工具与投资性房地产（若按公允价值计量）</p>
+<p>汇率（若未采用资产负债表日汇率）</p>
+<p>属于长期资产的项目（取得成本包含除取得与制造所致的变动成本以外的其他项目）</p>
+<p>机器设备与建筑物的计划折旧（与税法允许的最高折旧不同）</p>
+<p>计入资产负债表的融资租赁取得</p>
+
+#kvstand 编制中采用的国际会计准则
+<p>编制遵循……（国际财务报告准则等）</p>
+
+#maksuperuste -PIEN -ISO 收付实现制财务报表
+<p>财务报表按收付实现制编制。</p>
+<p>该处理方式对本期损益与财务状况的影响为：…… / 该处理方式对本期损益与财务状况无重大影响。</p>
+<p>未计入资产负债表的应付账款为 XX €，应收账款为 XX €。</p>
+<p>存货变动：</p>
+<p>长期资产变动：</p>
+<p>有息负债按权责发生制计算的利息金额：</p>
+<p>带薪休假工资债务按权责发生制计算的金额：</p>
+
+#poik -ISO 异常项目
+<h2>异常项目</h2>
+<p>如存在重大异常的收入与费用，请在此披露其金额。</p>
+
+#jalkeen 会计期后重大事项
+<h2>会计期后重大事项</h2>
+<p>在此披露期后重大事项及其经济影响。</p>
+
+#sidotut 受限制基金
+<h2>受限制基金</h2>
+<p>受限制基金、以资本为覆盖的资金使用、基金的收入、费用、资产与负债；基金资本及其变动。</p>
+
+#kaypa -MIKRO 公允价值计量
+<h2>公允价值计量</h2>
+<ol>
+  <li>估值模型与程序的关键假设</li>
+  <li>各类金融工具与其他资产项目的公允价值合计</li>
+  <li>计入利润表与公允价值储备的变动额</li>
+  <li>各类衍生合同的使用范围</li>
+  <li>各类项目的性质及影响现金流金额、时点与确定性的主要条款</li>
+  <li>会计期间的公允价值变动</li>
+</ol>
+
+#johdannaiset 金融衍生品
+<h2>金融衍生品</h2>
+<p>就每类衍生品披露其公允价值，以及使用范围与性质。</p>
+
+#pitkalaina 五年以上到期的借款
+<h2>长期借款</h2>
+<p>到期日在五年以上的长期外来资金负债的合计金额。</p>
+
+#vastuut 物权性担保
+<h2>提供的物权性担保</h2>
+<p>物权性担保，分别列示为现金质押、车辆抵押、企业抵押、不动产抵押以及其他依物权担保法规定的项目金额。</p>
+
+#sitoumukset 表外承诺
+<h2>表外承诺</h2>
+<p>表外承诺的合计金额为 XXX 欧元。</p>
+<p>上述合计包含……此外……</p>
+
+#elake 未移交保险机构承担的养老责任
+<h2>养老责任</h2>
+<p>未移交至养老保险机构承担的养老义务。</p>
+
+#emoyritys 母公司信息
+<h2>母公司信息</h2>
+<p>母公司的名称与注册地，以及企业直接隶属的合并财务报表集团信息。</p>
+
+#lahilainat 向治理机构成员提供的贷款及代表其承担的承诺
+<h2>向治理机构成员提供的贷款及代表其承担的承诺</h2>
+<p>就执行董事、董事会成员与候补成员及相应机构成员，按机构分别披露：</p>
+<ol>
+  <li>货币贷款合计、减少与增加、主要利率与其他条款</li>
+  <li>担保与或有负债的合计及主要内容</li>
+  <li>与上述职务相关的养老承诺</li>
+</ol>
+
+#intressi -MIKRO 与利益相关方的交易
+<h2>与利益相关方的交易</h2>
+<p>与本企业存在控制或参股关系的法人，以及总经理、董事会成员与候补成员及相应机构成员：</p>
+<ol>
+  <li>交易描述</li>
+  <li>交易金额</li>
+  <li>关系性质</li>
+  <li>评估财务状况所必需的其他信息</li>
+</ol>
+
+#HENKILOSTO
+<h2>员工数量</h2>
+@henkilosto@
+#muut -MIKRO 其他必要信息
+<h2>其他信息</h2>
+<p>为提供真实且充分的财务状况所必需的说明。</p>
+
+## 会计
+#sahko 电子会计与归档
+<h2>会计资料</h2>
+<p>本公司使用 AutoBook 软件进行会计核算。财务报表、资产负债表明细、科目表、总账与日记账，以及 PDF 形式的凭证均已归档为 HTML 形式的电子档案。
+</p>
+#-sahko
+<h2>会计资料</h2>
+<p>关于会计资料及其保存方式的说明</p>
+#
+<h2>签字</h2>
+<p> __________________ssa XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+## 审计
+#tilintarkastus -toiminnantarkastus 审计标注
+<h2>审计标注</h2>
+<p>本日已就所执行的审计出具审计报告</p>
+<p>____________________  ___. 日 _________ 月  _________ 年 </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus 业务监督检查标注
+<h2>业务监督检查标注</h2>
+<p>本日已就所执行的业务监督检查出具报告</p>
+<p>____________________  ___. 日 _________ 月  _________ 年 </p>
+<p>
+<p>
+[en]
+## Reports
+#pmaTaseE -I Balance sheet itemised by account
+@tase/yleinen:E!BALANCE SHEET (FINANCIAL STATEMENTS)@
+#-pmaTaseE -ISO
+@tase/PMA!BALANCE SHEET (FINANCIAL STATEMENTS)@
+#isoTaseE -P -M Balance sheet itemised by account
+@tase/yleinen:E!BALANCE SHEET (FINANCIAL STATEMENTS)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!BALANCE SHEET (FINANCIAL STATEMENTS)@
+#eriteltyTulos Income statement itemised by account
+@tulos/yleinen:E!INCOME STATEMENT (FINANCIAL STATEMENTS)@
+#-eriteltyTulos
+@tulos/yleinen!INCOME STATEMENT (FINANCIAL STATEMENTS)@
+#toiminnanalat -toiminnanalatE Breakdown by area of operation
+@tulos/yleinen:K!AREAS OF OPERATION (FINANCIAL STATEMENTS)@
+#toiminnanalatE -toiminnanalat Breakdown by area of operation, itemised by account
+@tulos/yleinen:KE!AREAS OF OPERATION (FINANCIAL STATEMENTS)@
+<h2>Accounting policies applied in the financial statements</h2>
+#MIKRO
+<p>The financial statements have been prepared in accordance with the micro-entity provisions of the Decree on the information to be presented in the financial statements of small and micro entities (PMA).</p>
+#PIEN
+<p>The financial statements have been prepared in accordance with the small-entity provisions of the Decree on the information to be presented in the financial statements of small and micro entities (PMA).</p>
+#ISO
+<b>Full notes must be given and a report of the Board of Directors must be prepared for the association</b>
+<p>The notes shall include at least
+<ol><li>information on the presentation of the financial statements</li>
+<li>the accounting policies applied</li>
+<li>notes to the income statement</li>
+<li>notes to the balance sheet</li>
+<li>notes on measurement at fair value</li>
+<li>information on income taxes</li>
+<li>collateral, contingent liabilities and off-balance-sheet arrangements</li>
+<li>information on auditors' fees</li>
+<li>related-party transactions</li>
+<li>information on personnel and members of the governing bodies</li>
+<li>holdings in other undertakings</li>
+<li>information concerning an accounting entity belonging to a group</li></ol>
+<p>In addition, information on restricted reserves shall be given as a note</p>
+## Notes
+#laatimisperuste Optional accounting policies applied in the financial statements
+<p>Inventories (the order of use differs from the order of acquisition)</p>
+<p>Intangible rights capitalised in the balance sheet (acquisition cost not amortised within 10 years)</p>
+<p>Development expenditure, goodwill or other long-term expenditure (not expensed or amortised within 10 years)</p>
+<p>A performance obligation requiring a long production period (if income is recognised according to the stage of completion)</p>
+<p>Financial instruments and investment property (if measured at fair value)</p>
+<p>Exchange rate (if the exchange rate on the balance sheet date was not used)</p>
+<p>Assets included in non-current assets (acquisition cost includes items other than variable expenses arising from acquisition and manufacture)</p>
+<p>Depreciation according to plan on machinery, equipment and buildings (differs from the maximum depreciation permitted for tax purposes)</p>
+<p>Finance lease acquisitions recognised in the balance sheet</p>
+#kvstand International accounting standards applied in preparation
+<p>The financial statements have been prepared in accordance with .... (international financial reporting standards)</p>
+#maksuperuste -PIEN -ISO Cash-basis financial statements
+<p>The financial statements have been prepared on a cash basis.<p>
+<p>This method affects the result and financial position for the financial year in the following way: ... / This method has no material effect on the result and financial position for the financial year.</p>
+<p>Trade payables not recognised in the balance sheet amount to XX € and trade receivables to XX €.</p>
+<p>Changes in inventories:</p>
+<p>Changes in non-current assets:</p>
+<p>Accrual-basis amount of interest on liabilities:</p>
+<p>Accrual-basis amount of holiday pay liability:</p>
+#poik -ISO Exceptional items
+<h2>Exceptional items</h2>
+<p>Information on the amount of exceptional income and expenses, if the items are material.</p>
+#jalkeen Material events after the financial year
+<h2>Material events after the financial year </h2>
+<p> Information on material events and their financial significance </p>
+#sidotut Restricted reserves
+<h2>Restricted reserves</h2>
+<p>Restricted reserves, the use of assets covering the capital, the reserve's income, expenses, assets and liabilities; the reserve's capital and its changes.</p>
+#kaypa -MIKRO Measurement at fair value
+<h2>Measurement at fair value</h2>
+<ol>
+<li>The key assumptions underlying the valuation models and methods</li>
+<li>The aggregate fair value for each category of financial instrument and other asset class</li>
+<li>The amount of change in value recognised in the income statement and in the fair value reserve</li>
+<li>Information on the extent of use of each category of derivative contract</li>
+<li>The nature of each category and the material terms that may affect the amount, timing and certainty of future cash flows</li>
+<li>Changes in fair value during the financial year</li>
+</ol>
+#johdannaiset Financial derivatives
+<h2>Financial derivatives</h2>
+<p>For each category of derivative, the fair value of the derivatives, as well as information on the extent and nature of their use</p>
+#pitkalaina Loans falling due after more than five years
+<h2>Long-term loans</h2>
+<p>The aggregate amount of long-term liabilities falling due after more than five years</p>
+#vastuut Security given in rem
+<h2>Security in rem given</h2>
+<p>Security in rem, itemised by amounts of cash pledges, vehicle mortgages, business mortgages, real estate mortgages and any
+other type of security in rem</p>
+#sitoumukset Off-balance-sheet commitments
+<h2>Off-balance-sheet commitments</h2>
+<p>The total amount of off-balance-sheet commitments is XXX euros.</p>
+<p>The total amount presented above includes ...... In addition .... </p>
+#elake Pension liability not transferred to the insurance institution
+<h2>Pension liabilities</h2>
+<p>Pension liability that has not been transferred to a pension institution</p>
+#emoyritys Information on the parent undertaking
+<h2>Information on the parent undertaking</h2>
+<p>The name and domicile of the parent undertaking, and information on the group whose consolidated financial statements the undertaking is most immediately included in</p>
+#lahilainat Loans and commitments to members of the governing bodies
+<h2>Loans given to members of the governing bodies and commitments given on their behalf</h2>
+<p>In respect of the managing director, members and deputy members of the board of directors and members of corresponding bodies, disclosed by governing body</p>
+<ol>
+<li>the aggregate amount of monetary loans granted, the decrease and increase in the amount, and the principal interest and other terms</li>
+<li>the aggregate amount and principal content of collateral and contingent liabilities</li>
+<li>pension commitments arising from these duties</li>
+</ol>
+#intressi -MIKRO Transactions with related parties
+<h2>Transactions with related parties</h2>
+<p>Legal persons that are in a controlling or participating-interest relationship with the undertaking; and the managing director, members and deputy members of the board of directors and members of corresponding bodies</p>
+<ol>
+<li>a description of the transaction</li>
+<li>the value of the transaction</li>
+<li>the nature of the relationship</li>
+<li>other information on the transaction necessary for assessing the financial position</li>
+</ol>
+#HENKILOSTO
+<h2>Number of personnel</h2>
+@henkilosto@
+#muut -MIKRO Other information necessary for a true and fair view
+<h2>Other information</h2>
+<p>Information necessary to give a true and fair view. </p>
+##Accounting
+#sahko Electronic bookkeeping and archiving
+<h2>Accounting material</h2>
+<p>The bookkeeping has been organised with the AutoBook software. The financial statements, balance sheet specifications, chart of accounts, general and journal ledgers, and vouchers in PDF form have been archived in an electronic archive in HTML format.
+</p>
+#-sahko
+<h2>Accounting material</h2>
+<p>Description of the accounting material and how it is retained</p>
+#
+<h2>Signatures</h2>
+<p> In __________________, on XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Audit
+#tilintarkastus -toiminnantarkastus Auditor's note
+<h2>Auditor's note</h2>
+<p>A report on the audit performed has been issued today</p>
+<p>____________________  on this ___ day of _________, 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Operational auditor's note
+<h2>Operational auditor's note</h2>
+<p>A report on the operational audit performed has been issued today</p>
+<p>____________________  on this ___ day of _________, 20XX </p>
+<p>
+<p>
+
+[ru]
+## Отчёты
+#pmaTaseE -I Бухгалтерский баланс с детализацией по счетам
+@tase/yleinen:E!БУХГАЛТЕРСКИЙ БАЛАНС (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#-pmaTaseE -ISO
+@tase/PMA!БУХГАЛТЕРСКИЙ БАЛАНС (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#isoTaseE -P -M Бухгалтерский баланс с детализацией по счетам
+@tase/yleinen:E!БУХГАЛТЕРСКИЙ БАЛАНС (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!БУХГАЛТЕРСКИЙ БАЛАНС (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#eriteltyTulos Отчёт о прибылях и убытках с детализацией по счетам
+@tulos/yleinen:E!ОТЧЁТ О ПРИБЫЛЯХ И УБЫТКАХ (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#-eriteltyTulos
+@tulos/yleinen!ОТЧЁТ О ПРИБЫЛЯХ И УБЫТКАХ (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#toiminnanalat -toiminnanalatE Разбивка по направлениям деятельности
+@tulos/yleinen:K!НАПРАВЛЕНИЯ ДЕЯТЕЛЬНОСТИ (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+#toiminnanalatE -toiminnanalat Разбивка по направлениям деятельности, с детализацией по счетам
+@tulos/yleinen:KE!НАПРАВЛЕНИЯ ДЕЯТЕЛЬНОСТИ (ФИНАНСОВАЯ ОТЧЁТНОСТЬ)@
+<h2>Принципы составления финансовой отчётности</h2>
+#MIKRO
+<p>Финансовая отчётность подготовлена в соответствии с положениями для микропредприятий Постановления об информации, подлежащей раскрытию в финансовой отчётности малых и микропредприятий (PMA).</p>
+#PIEN
+<p>Финансовая отчётность подготовлена в соответствии с положениями для малых предприятий Постановления об информации, подлежащей раскрытию в финансовой отчётности малых и микропредприятий (PMA).</p>
+#ISO
+<b>Для ассоциации должны быть представлены полные примечания и составлен отчёт правления</b>
+<p>Примечания должны включать как минимум
+<ol><li>информацию о представлении финансовой отчётности</li>
+<li>принципы составления финансовой отчётности</li>
+<li>примечания к отчёту о прибылях и убытках</li>
+<li>примечания к бухгалтерскому балансу</li>
+<li>примечания об оценке по справедливой стоимости</li>
+<li>информацию о налогах на прибыль</li>
+<li>обеспечение, условные обязательства и внебалансовые договорённости</li>
+<li>информацию о вознаграждении аудиторов</li>
+<li>сделки со связанными сторонами</li>
+<li>информацию о персонале и членах органов управления</li>
+<li>доли участия в других предприятиях</li>
+<li>информацию, касающуюся организации, входящей в состав группы</li></ol>
+<p>Кроме того, в качестве примечания должна быть представлена информация о связанных резервах</p>
+## Примечания
+#laatimisperuste В финансовой отчётности применены альтернативные принципы составления
+<p>Товарно-материальные запасы (порядок использования отличается от порядка приобретения)</p>
+<p>Нематериальные права, капитализированные в балансе (стоимость приобретения не амортизируется в течение 10 лет)</p>
+<p>Расходы на разработку, деловая репутация или иные долгосрочные расходы (не отнесены на затраты или не амортизируются в течение 10 лет)</p>
+<p>Обязательство по исполнению, требующее длительного периода производства (если доход признаётся по степени готовности)</p>
+<p>Финансовые инструменты и инвестиционная недвижимость (если оцениваются по справедливой стоимости)</p>
+<p>Валютный курс (если не использован курс на дату баланса)</p>
+<p>Активы, относящиеся к внеоборотным активам (в стоимость приобретения включены статьи, отличные от переменных расходов на приобретение и изготовление)</p>
+<p>Плановая амортизация машин, оборудования и зданий (отличается от максимально допустимой для целей налогообложения)</p>
+<p>Приобретения по финансовому лизингу, отражённые в балансе</p>
+#kvstand В составлении применены международные стандарты финансовой отчётности
+<p>Отчётность составлена в соответствии с .... (международные стандарты финансовой отчётности)</p>
+#maksuperuste -PIEN -ISO Финансовая отчётность на кассовой основе
+<p>Финансовая отчётность составлена на кассовой основе.<p>
+<p>Этот метод влияет на результат и финансовое положение за отчётный период следующим образом: ... / Этот метод не оказывает существенного влияния на результат и финансовое положение за отчётный период.</p>
+<p>Не отражённая в балансе кредиторская задолженность составляет XX €, а торговая дебиторская задолженность — XX €.</p>
+<p>Изменения товарно-материальных запасов:</p>
+<p>Изменения внеоборотных активов:</p>
+<p>Сумма процентов по заёмному капиталу на основе начисления:</p>
+<p>Сумма задолженности по отпускным на основе начисления:</p>
+#poik -ISO Чрезвычайные статьи
+<h2>Чрезвычайные статьи</h2>
+<p>Здесь указывается информация о суммах чрезвычайных доходов и расходов, если статьи являются существенными.</p>
+#jalkeen Существенные события после отчётного периода
+<h2>Существенные события после отчётного периода </h2>
+<p> Здесь указывается информация о существенных событиях и их финансовом значении </p>
+#sidotut Связанные фонды
+<h2>Связанные фонды</h2>
+<p>Связанные фонды, использование средств, обеспечивающих капитал, доходы, расходы, активы и обязательства фонда; капитал фонда и его изменения.</p>
+#kaypa -MIKRO Оценка по справедливой стоимости
+<h2>Оценка по справедливой стоимости</h2>
+<ol>
+<li>Ключевые допущения, лежащие в основе моделей и методов оценки</li>
+<li>Совокупная справедливая стоимость по каждой категории финансовых инструментов и прочих классов активов</li>
+<li>Сумма изменения стоимости, отражённая в отчёте о прибылях и убытках и в фонде справедливой стоимости</li>
+<li>Информация об объёме использования по каждой категории производных договоров</li>
+<li>Характер каждой категории, а также существенные условия, которые могут повлиять на сумму, сроки и определённость будущих денежных потоков</li>
+<li>Изменения справедливой стоимости в течение отчётного периода</li>
+</ol>
+#johdannaiset Финансовые производные инструменты
+<h2>Финансовые производные инструменты</h2>
+<p>По каждой категории производных инструментов — справедливая стоимость производных инструментов, а также информация об объёме и характере их использования</p>
+#pitkalaina Займы со сроком погашения более пяти лет
+<h2>Долгосрочные займы</h2>
+<p>Совокупная сумма обязательств, входящих в состав долгосрочного заёмного капитала, со сроком погашения более пяти лет</p>
+#vastuut Вещные обеспечения
+<h2>Предоставленные вещные обеспечения</h2>
+<p>Вещные обеспечения, с разбивкой по суммам денежных залогов, залога транспортных средств, залога предприятия, залога недвижимости и
+прочих видов вещного обеспечения</p>
+#sitoumukset Внебалансовые обязательства
+<h2>Внебалансовые обязательства</h2>
+<p>Общая сумма внебалансовых обязательств составляет XXX евро.</p>
+<p>В указанную общую сумму включено ...... Кроме того .... </p>
+#elake Пенсионные обязательства, не переданные страховому учреждению
+<h2>Пенсионные обязательства</h2>
+<p>Пенсионные обязательства, не переданные в ведение пенсионного учреждения</p>
+#emoyritys Информация о материнской компании
+<h2>Информация о материнской компании</h2>
+<p>Название и место нахождения материнской компании, а также информация о группе, в консолидированную финансовую отчётность которой непосредственно включается предприятие</p>
+#lahilainat Займы и обязательства в пользу членов органов управления
+<h2>Займы, предоставленные членам органов управления, и обязательства, данные в их пользу</h2>
+<p>В отношении управляющего директора, членов и заместителей членов правления, а также членов соответствующих органов, в качестве примечания по каждому органу управления</p>
+<ol>
+<li>совокупная сумма предоставленных денежных займов, её уменьшение и увеличение, основные процентные и прочие условия</li>
+<li>совокупная сумма и основное содержание обеспечения и условных обязательств</li>
+<li>пенсионные обязательства, возникающие из этих функций</li>
+</ol>
+#intressi -MIKRO Сделки со связанными сторонами
+<h2>Сделки со связанными сторонами</h2>
+<p>Юридические лица, находящиеся в отношениях контроля или участия с предприятием; а также управляющий директор, члены и заместители членов правления и члены соответствующих органов</p>
+<ol>
+<li>описание сделки</li>
+<li>стоимость сделки</li>
+<li>характер отношений связанности</li>
+<li>прочая информация о сделке, необходимая для оценки финансового положения</li>
+</ol>
+#HENKILOSTO
+<h2>Численность персонала</h2>
+@henkilosto@
+#muut -MIKRO Прочая информация, необходимая для достоверного и полного представления
+<h2>Прочая информация</h2>
+<p>Информация, необходимая для достоверного и полного представления. </p>
+##Бухгалтерский учёт
+#sahko Электронный бухгалтерский учёт и архивирование
+<h2>Учётные материалы</h2>
+<p>Бухгалтерский учёт организован с использованием программного обеспечения AutoBook. Финансовая отчётность, расшифровки баланса, план счетов, главная книга и журналы, а также первичные документы в формате PDF заархивированы в электронном архиве в формате HTML.
+</p>
+#-sahko
+<h2>Учётные материалы</h2>
+<p>Описание учётных материалов и порядка их хранения</p>
+#
+<h2>Подписи</h2>
+<p> В __________________, XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Аудит
+#tilintarkastus -toiminnantarkastus Аудиторская отметка
+<h2>Аудиторская отметка</h2>
+<p>По результатам проведённого аудита сегодня выдано заключение</p>
+<p>____________________ ___.  _________ 20XX года </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Отметка о проверке деятельности
+<h2>Отметка о проверке деятельности</h2>
+<p>По результатам проведённой проверки деятельности сегодня выдано заключение</p>
+<p>____________________ ___.  _________ 20XX года </p>
+<p>
+<p>
+
+[et]
+## Aruanded
+#pmaTaseE -I Kontode kaupa liigendatud bilanss
+@tase/yleinen:E!BILANSS (RAAMATUPIDAMISE AASTAARUANNE)@
+#-pmaTaseE -ISO
+@tase/PMA!BILANSS (RAAMATUPIDAMISE AASTAARUANNE)@
+#isoTaseE -P -M Kontode kaupa liigendatud bilanss
+@tase/yleinen:E!BILANSS (RAAMATUPIDAMISE AASTAARUANNE)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!BILANSS (RAAMATUPIDAMISE AASTAARUANNE)@
+#eriteltyTulos Kontode kaupa liigendatud kasumiaruanne
+@tulos/yleinen:E!KASUMIARUANNE (RAAMATUPIDAMISE AASTAARUANNE)@
+#-eriteltyTulos
+@tulos/yleinen!KASUMIARUANNE (RAAMATUPIDAMISE AASTAARUANNE)@
+#toiminnanalat -toiminnanalatE Tegevusvaldkondade jaotus
+@tulos/yleinen:K!TEGEVUSVALDKONNAD (RAAMATUPIDAMISE AASTAARUANNE)@
+#toiminnanalatE -toiminnanalat Tegevusvaldkondade jaotus, kontode kaupa
+@tulos/yleinen:KE!TEGEVUSVALDKONNAD (RAAMATUPIDAMISE AASTAARUANNE)@
+<h2>Aastaaruande koostamise põhimõtted</h2>
+#MIKRO
+<p>Aastaaruande koostamisel on järgitud väikeste ja mikroettevõtete aastaaruandes esitatavat teavet käsitleva määruse (PMA) mikroettevõtte sätteid.</p>
+#PIEN
+<p>Aastaaruande koostamisel on järgitud väikeste ja mikroettevõtete aastaaruandes esitatavat teavet käsitleva määruse (PMA) väikeettevõtte sätteid.</p>
+#ISO
+<b>Ühingu kohta tuleb esitada täielikud lisad ja koostada tegevusaruanne</b>
+<p>Lisad peavad sisaldama vähemalt
+<ol><li>teavet aastaaruande esitusviisi kohta</li>
+<li>aastaaruande koostamise põhimõtteid</li>
+<li>kasumiaruande lisasid</li>
+<li>bilansi lisasid</li>
+<li>lisasid õiglase väärtuse alusel kajastamise kohta</li>
+<li>teavet tulumaksude kohta</li>
+<li>tagatised, tingimuslikud kohustised ja bilansivälised korraldused</li>
+<li>teavet audiitorite tasude kohta</li>
+<li>tehinguid seotud osapooltega</li>
+<li>teavet personali ja juhtorganite liikmete kohta</li>
+<li>osalusi teistes ettevõtetes</li>
+<li>teavet kontserni kuuluva raamatupidamiskohustuslase kohta</li></ol>
+<p>Lisaks tuleb lisana esitada teave seotud reservide kohta</p>
+## Lisad
+#laatimisperuste Aastaaruandes on kasutatud valikulisi koostamise põhimõtteid
+<p>Käibevara (kasutusjärjekord erineb soetusjärjekorrast)</p>
+<p>Bilansis kapitaliseeritud immateriaalsed õigused (soetusmaksumust ei amortiseerita 10 aasta jooksul)</p>
+<p>Arenduskulu, firmaväärtus või muu pikaajaline kulu (ei ole kajastatud kuluna ega amortiseeritud 10 aasta jooksul)</p>
+<p>Pikka valmistamisaega nõudev tarne (kui tulu kajastatakse valmidusastme järgi)</p>
+<p>Finantsinstrument ja investeerimiskinnisvara (kui hinnatakse õiglases väärtuses)</p>
+<p>Vahetuskurss (kui ei kasutatud bilansipäeva kurssi)</p>
+<p>Põhivarasse kuuluvad varad (soetusmaksumusse on arvatud muid kulusid peale soetamisest ja tootmisest tulenevate muutuvkulude)</p>
+<p>Masinate, seadmete ja hoonete plaanikohane amortisatsioon (erineb maksustamisel lubatud maksimaalsest amortisatsioonist)</p>
+<p>Bilansis kajastatud kapitalirendiga soetused</p>
+#kvstand Koostamisel on kasutatud rahvusvahelisi raamatupidamisstandardeid
+<p>Koostamisel on järgitud .... (rahvusvahelised finantsaruandluse standardid)</p>
+#maksuperuste -PIEN -ISO Kassapõhine aastaaruanne
+<p>Aastaaruanne on koostatud kassapõhiselt.<p>
+<p>See meetod mõjutab majandusaasta tulemust ja finantsseisundit järgmiselt: ... / Sellel meetodil ei ole olulist mõju majandusaasta tulemusele ja finantsseisundile.</p>
+<p>Bilansis kajastamata ostuvõlad on XX € ja müügitulu nõuded XX €.</p>
+<p>Käibevara muutused:</p>
+<p>Põhivara muutused:</p>
+<p>Võõrkapitali intresside tekkepõhine summa:</p>
+<p>Puhkusetasu võla tekkepõhine summa:</p>
+#poik -ISO Erakorralised kirjed
+<h2>Erakorralised kirjed</h2>
+<p>Siin teave erakorraliste tulude ja kulude summa kohta, kui kirjed on olulised.</p>
+#jalkeen Olulised sündmused pärast majandusaasta lõppu
+<h2>Olulised sündmused pärast majandusaasta lõppu </h2>
+<p> Siin teave oluliste sündmuste ja nende majandusliku tähenduse kohta </p>
+#sidotut Seotud reservid
+<h2>Seotud reservid</h2>
+<p>Seotud reservid, kapitali katteks olevate vahendite kasutamine, reservi tulud, kulud, varad ja kohustised; reservi kapital ja selle muutused.</p>
+#kaypa -MIKRO Õiglases väärtuses kajastamine
+<h2>Õiglases väärtuses kajastamine</h2>
+<ol>
+<li>Väärtuse hindamise mudelite ja meetodite peamised eeldused</li>
+<li>Iga finantsinstrumendi ja muu vara liigi kokku liidetud õiglane väärtus</li>
+<li>Kasumiaruandesse ja õiglase väärtuse reservi kantud väärtuse muutuse summa</li>
+<li>Teave iga tuletisinstrumendi liigi kasutamise ulatuse kohta</li>
+<li>Iga liigi olemus ning olulised tingimused, mis võivad mõjutada tulevaste rahavoogude summat, ajastust ja kindlust</li>
+<li>Õiglase väärtuse muutused majandusaasta jooksul</li>
+</ol>
+#johdannaiset Finantstuletisinstrumendid
+<h2>Finantstuletisinstrumendid</h2>
+<p>Iga tuletisinstrumendi liigi kohta tuletisinstrumentide õiglane väärtus ning teave nende kasutamise ulatuse ja olemuse kohta</p>
+#pitkalaina Rohkem kui viie aasta pärast tähtaeguvad laenud
+<h2>Pikaajalised laenud</h2>
+<p>Pikaajalisse võõrkapitali kuuluvate kohustiste kogusumma, mis muutub sissenõutavaks rohkem kui viie aasta pärast</p>
+#vastuut Asjaõiguslikud tagatised
+<h2>Antud asjaõiguslikud tagatised</h2>
+<p>Asjaõiguslikud tagatised, liigendatuna sularahatagatiste, sõidukihüpoteekide, ettevõttehüpoteekide, kinnisvarahüpoteekide ja
+muude võimalike asjaõiguslike tagatiste summadeks</p>
+#sitoumukset Bilansivälised kohustused
+<h2>Bilansivälised kohustused</h2>
+<p>Bilansiväliste kohustuste kogusumma on XXX eurot.</p>
+<p>Eespool esitatud kogusumma hõlmab ...... Lisaks .... </p>
+#elake Pensionikohustus, mida ei ole üle antud kindlustusasutusele
+<h2>Pensionikohustused</h2>
+<p>Pensionikohustus, mida ei ole üle antud pensioniasutuse hallata</p>
+#emoyritys Teave emaettevõtte kohta
+<h2>Teave emaettevõtte kohta</h2>
+<p>Emaettevõtte nimi ja asukoht ning teave kontserni kohta, mille konsolideeritud aastaaruandesse ettevõte vahetult kuulub</p>
+#lahilainat Laenud ja kohustused juhtorganite liikmete kasuks
+<h2>Juhtorganite liikmetele antud laenud ning nende kasuks antud kohustused</h2>
+<p>Tegevjuhi, juhatuse liikmete ja asendusliikmete ning vastavate organite liikmete kohta juhtorgani kaupa esitatava lisana</p>
+<ol>
+<li>antud rahaliste laenude kogusumma, summa vähenemine ja suurenemine, peamised intressi- ja muud tingimused</li>
+<li>tagatiste ja tingimuslike kohustuste kogusumma ning peamine sisu</li>
+<li>nendest ülesannetest tulenevad pensionikohustused</li>
+</ol>
+#intressi -MIKRO Tehingud seotud osapooltega
+<h2>Tehingud seotud osapooltega</h2>
+<p>Juriidilised isikud, kes on ettevõttega valitseva mõju või osaluse suhtes; samuti tegevjuht, juhatuse liikmed ja asendusliikmed ning vastavate organite liikmed</p>
+<ol>
+<li>tehingu kirjeldus</li>
+<li>tehingu väärtus</li>
+<li>seose olemus</li>
+<li>muu teave tehingu kohta, mis on vajalik finantsseisundi hindamiseks</li>
+</ol>
+#HENKILOSTO
+<h2>Personali arv</h2>
+@henkilosto@
+#muut -MIKRO Muu teave, mis on vajalik õige ja õiglase ülevaate andmiseks
+<h2>Muu teave</h2>
+<p>Teave, mis on vajalik õige ja õiglase ülevaate andmiseks. </p>
+##Raamatupidamine
+#sahko Elektrooniline raamatupidamine ja arhiveerimine
+<h2>Raamatupidamise materjalid</h2>
+<p>Raamatupidamine on korraldatud AutoBooki tarkvaraga. Aastaaruanne, bilansi lisaandmed, kontoplaan, pea- ja päevaraamatud ning PDF-vormingus algdokumendid on arhiveeritud elektroonilisse arhiivi HTML-vormingus.
+</p>
+#-sahko
+<h2>Raamatupidamise materjalid</h2>
+<p>Ülevaade raamatupidamise materjalidest ja nende säilitamisest</p>
+#
+<h2>Allkirjad</h2>
+<p> __________________s, XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Audiitorkontroll
+#tilintarkastus -toiminnantarkastus Audiitori märge
+<h2>Audiitori märge</h2>
+<p>Teostatud auditi kohta on täna esitatud aruanne</p>
+<p>____________________ ___.  _________ 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Tegevuskontrolli märge
+<h2>Tegevuskontrolli märge</h2>
+<p>Teostatud tegevuskontrolli kohta on täna esitatud aruanne</p>
+<p>____________________ ___.  _________ 20XX </p>
+<p>
+<p>
+
+[tr]
+## Raporlar
+#pmaTaseE -I Hesaba göre ayrıntılı bilanço
+@tase/yleinen:E!BİLANÇO (FİNANSAL TABLOLAR)@
+#-pmaTaseE -ISO
+@tase/PMA!BİLANÇO (FİNANSAL TABLOLAR)@
+#isoTaseE -P -M Hesaba göre ayrıntılı bilanço
+@tase/yleinen:E!BİLANÇO (FİNANSAL TABLOLAR)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!BİLANÇO (FİNANSAL TABLOLAR)@
+#eriteltyTulos Hesaba göre ayrıntılı gelir tablosu
+@tulos/yleinen:E!GELİR TABLOSU (FİNANSAL TABLOLAR)@
+#-eriteltyTulos
+@tulos/yleinen!GELİR TABLOSU (FİNANSAL TABLOLAR)@
+#toiminnanalat -toiminnanalatE Faaliyet alanlarına göre döküm
+@tulos/yleinen:K!FAALİYET ALANLARI (FİNANSAL TABLOLAR)@
+#toiminnanalatE -toiminnanalat Faaliyet alanlarına göre döküm, hesap bazında
+@tulos/yleinen:KE!FAALİYET ALANLARI (FİNANSAL TABLOLAR)@
+<h2>Finansal tabloların hazırlanma esasları</h2>
+#MIKRO
+<p>Finansal tablolar, küçük ve mikro işletmelerin finansal tablolarında sunulacak bilgilere ilişkin Yönetmeliğin (PMA) mikro işletme hükümlerine uygun olarak hazırlanmıştır.</p>
+#PIEN
+<p>Finansal tablolar, küçük ve mikro işletmelerin finansal tablolarında sunulacak bilgilere ilişkin Yönetmeliğin (PMA) küçük işletme hükümlerine uygun olarak hazırlanmıştır.</p>
+#ISO
+<b>Dernek için eksiksiz dipnotlar verilmeli ve bir faaliyet raporu hazırlanmalıdır</b>
+<p>Dipnotlar en azından şunları içermelidir:
+<ol><li>finansal tabloların sunumuna ilişkin bilgiler</li>
+<li>finansal tabloların hazırlanma esasları</li>
+<li>gelir tablosuna ilişkin dipnotlar</li>
+<li>bilançoya ilişkin dipnotlar</li>
+<li>gerçeğe uygun değerle ölçüme ilişkin dipnotlar</li>
+<li>gelir vergilerine ilişkin bilgiler</li>
+<li>teminatlar, şarta bağlı yükümlülükler ve bilanço dışı düzenlemeler</li>
+<li>denetçi ücretlerine ilişkin bilgiler</li>
+<li>ilişkili taraf işlemleri</li>
+<li>personel ve yönetim organı üyelerine ilişkin bilgiler</li>
+<li>diğer şirketlerdeki paylar</li>
+<li>bir gruba dahil olan muhasebe yükümlüsüne ilişkin bilgiler</li></ol>
+<p>Ayrıca dipnot olarak kısıtlı fonlar hakkında bilgi verilmelidir</p>
+## Dipnotlar
+#laatimisperuste Finansal tablolarda uygulanan isteğe bağlı hazırlama esasları
+<p>Stoklar (kullanım sırası edinme sırasından farklıdır)</p>
+<p>Bilançoya aktifleştirilen maddi olmayan haklar (edinim maliyeti 10 yıl içinde itfa edilmemektedir)</p>
+<p>Geliştirme gideri, şerefiye veya diğer uzun vadeli gider (gider olarak kaydedilmemiş veya 10 yıl içinde itfa edilmemiştir)</p>
+<p>Uzun üretim süresi gerektiren edim (gelir tamamlanma yüzdesine göre kaydediliyorsa)</p>
+<p>Finansal araç ve yatırım amaçlı gayrimenkul (gerçeğe uygun değerle ölçülüyorsa)</p>
+<p>Döviz kuru (bilanço tarihindeki kur kullanılmadıysa)</p>
+<p>Duran varlıklara dahil varlıklar (edinim maliyetine, edinim ve üretimden kaynaklanan değişken giderler dışında unsurlar dahil edilmiştir)</p>
+<p>Makine, teçhizat ve binalar için plana göre amortisman (vergi açısından izin verilen azami amortismandan farklıdır)</p>
+<p>Bilançoya kaydedilen finansal kiralama yoluyla edinimler</p>
+#kvstand Hazırlıkta uluslararası muhasebe standartları uygulanmıştır
+<p>Hazırlıkta .... (uluslararası finansal raporlama standartları) esas alınmıştır</p>
+#maksuperuste -PIEN -ISO Nakit esasına dayalı finansal tablolar
+<p>Finansal tablolar nakit esasına göre hazırlanmıştır.<p>
+<p>Bu yöntem, hesap dönemi sonucunu ve mali durumu şu şekilde etkilemektedir: ... / Bu yöntemin hesap dönemi sonucu ve mali durum üzerinde önemli bir etkisi yoktur.</p>
+<p>Bilançoya kaydedilmemiş satın alma borçları XX € ve ticari alacaklar XX €'dur.</p>
+<p>Stoklardaki değişiklikler:</p>
+<p>Duran varlıklardaki değişiklikler:</p>
+<p>Yabancı kaynak faizlerinin tahakkuk esasına göre tutarı:</p>
+<p>İzin ücreti borcunun tahakkuk esasına göre tutarı:</p>
+#poik -ISO Olağanüstü kalemler
+<h2>Olağanüstü kalemler</h2>
+<p>Kalemler önemliyse, olağanüstü gelir ve gider tutarlarına ilişkin bilgi burada verilir.</p>
+#jalkeen Hesap dönemi sonrası önemli olaylar
+<h2>Hesap dönemi sonrası önemli olaylar </h2>
+<p> Önemli olaylara ve bunların mali önemine ilişkin bilgi burada verilir </p>
+#sidotut Bağlı fonlar
+<h2>Bağlı fonlar</h2>
+<p>Bağlı fonlar, sermayeyi karşılayan varlıkların kullanımı, fonun gelirleri, giderleri, varlıkları ve yükümlülükleri; fonun sermayesi ve değişiklikleri.</p>
+#kaypa -MIKRO Gerçeğe uygun değerle ölçüm
+<h2>Gerçeğe uygun değerle ölçüm</h2>
+<ol>
+<li>Değerleme modelleri ve yöntemlerinin dayandığı temel varsayımlar</li>
+<li>Her bir finansal araç ve diğer varlık kategorisi için toplam gerçeğe uygun değer</li>
+<li>Gelir tablosuna ve gerçeğe uygun değer fonuna kaydedilen değer değişikliği tutarı</li>
+<li>Her türev sözleşme kategorisi için kullanım kapsamına ilişkin bilgi</li>
+<li>Her kategorinin niteliği ile gelecekteki nakit akışlarının tutarını, zamanlamasını ve kesinliğini etkileyebilecek önemli koşullar</li>
+<li>Hesap dönemi içindeki gerçeğe uygun değer değişiklikleri</li>
+</ol>
+#johdannaiset Finansal türev araçlar
+<h2>Finansal türev araçlar</h2>
+<p>Her türev kategorisi için türev araçların gerçeğe uygun değeri ile kullanım kapsamı ve niteliğine ilişkin bilgi</p>
+#pitkalaina Beş yıldan sonra vadesi gelen krediler
+<h2>Uzun vadeli krediler</h2>
+<p>Uzun vadeli yabancı kaynağa dahil, beş yıldan daha uzun sürede vadesi gelen yükümlülüklerin toplam tutarı</p>
+#vastuut Ayni teminatlar
+<h2>Verilen ayni teminatlar</h2>
+<p>Nakit rehin, araç ipoteği, işletme ipoteği, gayrimenkul ipoteği ve
+diğer olası ayni teminat türlerine göre ayrıştırılmış ayni teminatlar</p>
+#sitoumukset Bilanço dışı taahhütler
+<h2>Bilanço dışı taahhütler</h2>
+<p>Bilanço dışı taahhütlerin toplam tutarı XXX euro'dur.</p>
+<p>Yukarıda belirtilen toplam tutara ...... dahildir. Ayrıca .... </p>
+#elake Sigorta kuruluşuna devredilmemiş emeklilik yükümlülüğü
+<h2>Emeklilik yükümlülükleri</h2>
+<p>Emeklilik kuruluşuna devredilmemiş emeklilik yükümlülüğü</p>
+#emoyritys Ana şirket hakkında bilgi
+<h2>Ana şirket hakkında bilgi</h2>
+<p>Ana şirketin adı ve merkezi ile şirketin doğrudan dahil olduğu konsolide finansal tabloları hazırlayan grup hakkında bilgi</p>
+#lahilainat Yönetim organı üyelerine verilen krediler ve onlar adına verilen taahhütler
+<h2>Yönetim organı üyelerine verilen krediler ve onlar adına verilen taahhütler</h2>
+<p>Genel müdür, yönetim kurulu üyeleri ve yedek üyeler ile karşılık gelen organlara ait üyeler hakkında, organ bazında dipnot olarak</p>
+<ol>
+<li>verilen nakdi kredilerin toplam tutarı, tutardaki azalış ve artış, temel faiz ve diğer koşullar</li>
+<li>teminat ve şarta bağlı yükümlülüklerin toplam tutarı ve temel içeriği</li>
+<li>bu görevlerden kaynaklanan emeklilik taahhütleri</li>
+</ol>
+#intressi -MIKRO İlişkili taraflarla işlemler
+<h2>İlişkili taraflarla işlemler</h2>
+<p>Şirketle kontrol veya iştirak ilişkisi içinde olan tüzel kişiler; genel müdür, yönetim kurulu üyeleri ve yedek üyeleri ile karşılık gelen organların üyeleri</p>
+<ol>
+<li>işlemin açıklaması</li>
+<li>işlemin değeri</li>
+<li>ilişkinin niteliği</li>
+<li>mali durumun değerlendirilmesi açısından gerekli diğer bilgiler</li>
+</ol>
+#HENKILOSTO
+<h2>Personel sayısı</h2>
+@henkilosto@
+#muut -MIKRO Doğru ve dürüst bir görünüm sağlamak için gerekli diğer bilgiler
+<h2>Diğer bilgiler</h2>
+<p>Doğru ve dürüst bir görünüm sağlamak için gerekli bilgiler. </p>
+##Muhasebe
+#sahko Elektronik muhasebe ve arşivleme
+<h2>Muhasebe belgeleri</h2>
+<p>Muhasebe, AutoBook yazılımıyla düzenlenmiştir. Finansal tablolar, bilanço detayları, hesap planı, büyük ve günlük defterler ile PDF formatındaki belgeler HTML formatında elektronik arşive kaydedilmiştir.
+</p>
+#-sahko
+<h2>Muhasebe belgeleri</h2>
+<p>Muhasebe belgeleri ve bunların saklanma şekli hakkında açıklama</p>
+#
+<h2>İmzalar</h2>
+<p> __________________'de, XX.XX.20XX tarihinde</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Denetim
+#tilintarkastus -toiminnantarkastus Denetçi notu
+<h2>Denetçi notu</h2>
+<p>Yapılan denetim hakkında bugün bir rapor verilmiştir</p>
+<p>____________________ ___.  _________ 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Faaliyet denetçisi notu
+<h2>Faaliyet denetçisi notu</h2>
+<p>Yapılan faaliyet denetimi hakkında bugün bir rapor verilmiştir</p>
+<p>____________________ ___.  _________ 20XX </p>
+<p>
+<p>
+
+[fa]
+## گزارش‌ها
+#pmaTaseE -I ترازنامه با تفکیک بر اساس حساب
+@tase/yleinen:E!ترازنامه (صورت‌های مالی)@
+#-pmaTaseE -ISO
+@tase/PMA!ترازنامه (صورت‌های مالی)@
+#isoTaseE -P -M ترازنامه با تفکیک بر اساس حساب
+@tase/yleinen:E!ترازنامه (صورت‌های مالی)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!ترازنامه (صورت‌های مالی)@
+#eriteltyTulos صورت سود و زیان با تفکیک بر اساس حساب
+@tulos/yleinen:E!صورت سود و زیان (صورت‌های مالی)@
+#-eriteltyTulos
+@tulos/yleinen!صورت سود و زیان (صورت‌های مالی)@
+#toiminnanalat -toiminnanalatE تفکیک بر اساس حوزه فعالیت
+@tulos/yleinen:K!حوزه‌های فعالیت (صورت‌های مالی)@
+#toiminnanalatE -toiminnanalat تفکیک بر اساس حوزه فعالیت، به تفکیک حساب
+@tulos/yleinen:KE!حوزه‌های فعالیت (صورت‌های مالی)@
+<h2>مبانی تهیه صورت‌های مالی</h2>
+#MIKRO
+<p>صورت‌های مالی مطابق با مقررات شرکت‌های خرد در آیین‌نامه اطلاعات ارائه‌شده در صورت‌های مالی شرکت‌های کوچک و خرد (PMA) تهیه شده است.</p>
+#PIEN
+<p>صورت‌های مالی مطابق با مقررات شرکت‌های کوچک در آیین‌نامه اطلاعات ارائه‌شده در صورت‌های مالی شرکت‌های کوچک و خرد (PMA) تهیه شده است.</p>
+#ISO
+<b>برای انجمن باید یادداشت‌های توضیحی کامل ارائه و گزارش هیئت مدیره تهیه شود</b>
+<p>یادداشت‌های توضیحی باید حداقل شامل موارد زیر باشد
+<ol><li>اطلاعات مربوط به نحوه ارائه صورت‌های مالی</li>
+<li>مبانی تهیه صورت‌های مالی</li>
+<li>یادداشت‌های توضیحی صورت سود و زیان</li>
+<li>یادداشت‌های توضیحی ترازنامه</li>
+<li>یادداشت‌های اندازه‌گیری به ارزش منصفانه</li>
+<li>اطلاعات مربوط به مالیات بر درآمد</li>
+<li>وثیقه‌ها، بدهی‌های احتمالی و ترتیبات خارج از ترازنامه</li>
+<li>اطلاعات مربوط به حق‌الزحمه حسابرسان</li>
+<li>معاملات با اشخاص وابسته</li>
+<li>اطلاعات مربوط به کارکنان و اعضای ارکان اداره‌کننده</li>
+<li>سهم در سایر شرکت‌ها</li>
+<li>اطلاعات مربوط به واحد گزارشگر عضو یک گروه</li></ol>
+<p>علاوه بر این، اطلاعات مربوط به ذخایر مقید نیز باید به‌عنوان یادداشت ارائه شود</p>
+## یادداشت‌های توضیحی
+#laatimisperuste مبانی اختیاری تهیه به‌کاررفته در صورت‌های مالی
+<p>موجودی کالا (ترتیب مصرف با ترتیب تحصیل متفاوت است)</p>
+<p>حقوق نامشهود سرمایه‌ای‌شده در ترازنامه (بهای تمام‌شده طی ۱۰ سال مستهلک نمی‌شود)</p>
+<p>هزینه توسعه، سرقفلی یا سایر هزینه‌های بلندمدت (به‌عنوان هزینه ثبت نشده یا طی ۱۰ سال مستهلک نمی‌شود)</p>
+<p>تعهد اجرایی نیازمند دوره تولید طولانی (در صورتی که درآمد بر اساس درصد پیشرفت شناسایی شود)</p>
+<p>ابزار مالی و ملک سرمایه‌گذاری (در صورت اندازه‌گیری به ارزش منصفانه)</p>
+<p>نرخ ارز (در صورتی که نرخ تاریخ ترازنامه استفاده نشده باشد)</p>
+<p>دارایی‌های متعلق به دارایی‌های ثابت (بهای تمام‌شده شامل اقلامی غیر از هزینه‌های متغیر ناشی از تحصیل و تولید است)</p>
+<p>استهلاک طبق برنامه ماشین‌آلات، تجهیزات و ساختمان‌ها (متفاوت از حداکثر استهلاک مجاز مالیاتی)</p>
+<p>تحصیلات از طریق اجاره سرمایه‌ای ثبت‌شده در ترازنامه</p>
+#kvstand استانداردهای بین‌المللی حسابداری به‌کاررفته در تهیه
+<p>تهیه صورت‌های مالی مطابق با .... (استانداردهای بین‌المللی گزارشگری مالی) بوده است</p>
+#maksuperuste -PIEN -ISO صورت‌های مالی بر مبنای نقدی
+<p>صورت‌های مالی بر مبنای نقدی تهیه شده است.<p>
+<p>این روش بر نتیجه و وضعیت مالی دوره مالی به این صورت تأثیر می‌گذارد: ... / این روش تأثیر بااهمیتی بر نتیجه و وضعیت مالی دوره مالی ندارد.</p>
+<p>حساب‌های پرداختنی ثبت‌نشده در ترازنامه XX یورو و مطالبات تجاری XX یورو است.</p>
+<p>تغییرات موجودی کالا:</p>
+<p>تغییرات دارایی‌های ثابت:</p>
+<p>مبلغ تعهدی بهره سرمایه بدهی:</p>
+<p>مبلغ تعهدی بدهی مرخصی:</p>
+#poik -ISO اقلام استثنایی
+<h2>اقلام استثنایی</h2>
+<p>در صورتی که اقلام با اهمیت باشند، اطلاعات مربوط به مبلغ درآمدها و هزینه‌های استثنایی در این قسمت ارائه می‌شود.</p>
+#jalkeen رویدادهای بااهمیت پس از دوره مالی
+<h2>رویدادهای بااهمیت پس از دوره مالی </h2>
+<p> اطلاعات مربوط به رویدادهای بااهمیت و اهمیت مالی آن‌ها در این قسمت ارائه می‌شود </p>
+#sidotut ذخایر مقید
+<h2>ذخایر مقید</h2>
+<p>ذخایر مقید، استفاده از دارایی‌های پشتوانه سرمایه، درآمدها، هزینه‌ها، دارایی‌ها و بدهی‌های ذخیره؛ سرمایه ذخیره و تغییرات آن.</p>
+#kaypa -MIKRO اندازه‌گیری به ارزش منصفانه
+<h2>اندازه‌گیری به ارزش منصفانه</h2>
+<ol>
+<li>مفروضات کلیدی مدل‌ها و روش‌های ارزش‌گذاری</li>
+<li>مجموع ارزش منصفانه هر دسته از ابزارهای مالی و سایر طبقات دارایی</li>
+<li>مبلغ تغییر ارزش ثبت‌شده در صورت سود و زیان و ذخیره ارزش منصفانه</li>
+<li>اطلاعات مربوط به دامنه استفاده هر دسته از قرارداد مشتقه</li>
+<li>ماهیت هر دسته و شرایط بااهمیتی که ممکن است بر مبلغ، زمان‌بندی و قطعیت جریان‌های نقدی آتی تأثیر بگذارد</li>
+<li>تغییرات ارزش منصفانه طی دوره مالی</li>
+</ol>
+#johdannaiset ابزارهای مشتقه مالی
+<h2>ابزارهای مشتقه مالی</h2>
+<p>برای هر دسته از ابزار مشتقه، ارزش منصفانه ابزارهای مشتقه و اطلاعات مربوط به دامنه و ماهیت استفاده از آن‌ها</p>
+#pitkalaina وام‌های با سررسید بیش از پنج سال
+<h2>وام‌های بلندمدت</h2>
+<p>مبلغ کل بدهی‌های متعلق به سرمایه بدهی بلندمدت که سررسید آن‌ها بیش از پنج سال است</p>
+#vastuut تضمین‌های عینی
+<h2>تضمین‌های عینی ارائه‌شده</h2>
+<p>تضمین‌های عینی، به تفکیک مبالغ وثیقه‌های نقدی، رهن خودرو، رهن کسب‌وکار، رهن ملک و
+سایر انواع تضمین عینی</p>
+#sitoumukset تعهدات خارج از ترازنامه
+<h2>تعهدات خارج از ترازنامه</h2>
+<p>مجموع تعهدات خارج از ترازنامه XXX یورو است.</p>
+<p>مبلغ مجموع فوق شامل ...... است. علاوه بر این .... </p>
+#elake تعهدات بازنشستگی منتقل‌نشده به مؤسسه بیمه
+<h2>تعهدات بازنشستگی</h2>
+<p>تعهدات بازنشستگی که به مؤسسه بازنشستگی منتقل نشده است</p>
+#emoyritys اطلاعات شرکت مادر
+<h2>اطلاعات شرکت مادر</h2>
+<p>نام و محل استقرار شرکت مادر و اطلاعات گروهی که شرکت به‌طور مستقیم در صورت‌های مالی تلفیقی آن گنجانده می‌شود</p>
+#lahilainat وام‌ها و تعهدات به نفع اعضای ارکان اداره‌کننده
+<h2>وام‌های اعطاشده به اعضای ارکان اداره‌کننده و تعهدات اعطاشده به نفع آنان</h2>
+<p>در خصوص مدیرعامل، اعضا و اعضای علی‌البدل هیئت مدیره و اعضای ارکان مشابه، به‌عنوان یادداشت به تفکیک هر رکن</p>
+<ol>
+<li>مبلغ کل وام‌های نقدی اعطاشده، کاهش و افزایش مبلغ، و شرایط اصلی بهره و سایر شرایط</li>
+<li>مبلغ کل و محتوای اصلی تضمین‌ها و بدهی‌های احتمالی</li>
+<li>تعهدات بازنشستگی ناشی از این وظایف</li>
+</ol>
+#intressi -MIKRO معاملات با اشخاص وابسته
+<h2>معاملات با اشخاص وابسته</h2>
+<p>اشخاص حقوقی که با شرکت رابطه کنترلی یا مشارکتی دارند؛ همچنین مدیرعامل، اعضا و اعضای علی‌البدل هیئت مدیره و اعضای ارکان مشابه</p>
+<ol>
+<li>شرح معامله</li>
+<li>ارزش معامله</li>
+<li>ماهیت رابطه</li>
+<li>سایر اطلاعات لازم درباره معامله برای ارزیابی وضعیت مالی</li>
+</ol>
+#HENKILOSTO
+<h2>تعداد کارکنان</h2>
+@henkilosto@
+#muut -MIKRO سایر اطلاعات لازم برای ارائه تصویری صحیح و منصفانه
+<h2>سایر اطلاعات</h2>
+<p>اطلاعات لازم برای ارائه تصویری صحیح و منصفانه. </p>
+##حسابداری
+#sahko حسابداری الکترونیکی و بایگانی
+<h2>مدارک حسابداری</h2>
+<p>حسابداری با نرم‌افزار AutoBook سازماندهی شده است. صورت‌های مالی، ریزحساب‌های ترازنامه، جدول حساب‌ها، دفاتر کل و روزنامه و اسناد به فرمت PDF در بایگانی الکترونیکی به فرمت HTML نگهداری شده‌اند.
+</p>
+#-sahko
+<h2>مدارک حسابداری</h2>
+<p>توضیح درباره مدارک حسابداری و نحوه نگهداری آن‌ها</p>
+#
+<h2>امضاها</h2>
+<p> در __________________، تاریخ XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##حسابرسی
+#tilintarkastus -toiminnantarkastus یادداشت حسابرسی
+<h2>یادداشت حسابرسی</h2>
+<p>گزارش حسابرسی انجام‌شده امروز صادر شده است</p>
+<p>____________________ ___.  _________ 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus یادداشت بازرسی عملکرد
+<h2>یادداشت بازرسی عملکرد</h2>
+<p>گزارش بازرسی عملکرد انجام‌شده امروز صادر شده است</p>
+<p>____________________ ___.  _________ 20XX </p>
+<p>
+<p>
+
+[th]
+## รายงาน
+#pmaTaseE -I งบดุลแยกตามบัญชี
+@tase/yleinen:E!งบดุล (งบการเงิน)@
+#-pmaTaseE -ISO
+@tase/PMA!งบดุล (งบการเงิน)@
+#isoTaseE -P -M งบดุลแยกตามบัญชี
+@tase/yleinen:E!งบดุล (งบการเงิน)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!งบดุล (งบการเงิน)@
+#eriteltyTulos งบกำไรขาดทุนแยกตามบัญชี
+@tulos/yleinen:E!งบกำไรขาดทุน (งบการเงิน)@
+#-eriteltyTulos
+@tulos/yleinen!งบกำไรขาดทุน (งบการเงิน)@
+#toiminnanalat -toiminnanalatE รายละเอียดแยกตามสาขาการดำเนินงาน
+@tulos/yleinen:K!สาขาการดำเนินงาน (งบการเงิน)@
+#toiminnanalatE -toiminnanalat รายละเอียดแยกตามสาขาการดำเนินงาน แยกตามบัญชี
+@tulos/yleinen:KE!สาขาการดำเนินงาน (งบการเงิน)@
+<h2>เกณฑ์การจัดทำงบการเงิน</h2>
+#MIKRO
+<p>งบการเงินนี้จัดทำขึ้นตามหลักเกณฑ์สำหรับกิจการรายย่อยตามระเบียบว่าด้วยข้อมูลที่ต้องแสดงในงบการเงินของกิจการขนาดเล็กและรายย่อย (PMA)</p>
+#PIEN
+<p>งบการเงินนี้จัดทำขึ้นตามหลักเกณฑ์สำหรับกิจการขนาดเล็กตามระเบียบว่าด้วยข้อมูลที่ต้องแสดงในงบการเงินของกิจการขนาดเล็กและรายย่อย (PMA)</p>
+#ISO
+<b>สมาคมต้องเปิดเผยหมายเหตุประกอบงบการเงินฉบับสมบูรณ์และจัดทำรายงานคณะกรรมการบริหาร</b>
+<p>หมายเหตุประกอบงบการเงินต้องประกอบด้วยอย่างน้อย
+<ol><li>ข้อมูลเกี่ยวกับวิธีการนำเสนองบการเงิน</li>
+<li>เกณฑ์การจัดทำงบการเงิน</li>
+<li>หมายเหตุประกอบงบกำไรขาดทุน</li>
+<li>หมายเหตุประกอบงบดุล</li>
+<li>หมายเหตุเกี่ยวกับการวัดมูลค่ายุติธรรม</li>
+<li>ข้อมูลเกี่ยวกับภาษีเงินได้</li>
+<li>หลักประกัน ภาระผูกพันที่อาจเกิดขึ้น และรายการนอกงบดุล</li>
+<li>ข้อมูลเกี่ยวกับค่าตอบแทนผู้สอบบัญชี</li>
+<li>รายการกับบุคคลที่เกี่ยวข้อง</li>
+<li>ข้อมูลเกี่ยวกับพนักงานและสมาชิกองค์กรบริหาร</li>
+<li>การถือหุ้นในกิจการอื่น</li>
+<li>ข้อมูลเกี่ยวกับหน่วยงานบัญชีที่เป็นส่วนหนึ่งของกลุ่มกิจการ</li></ol>
+<p>นอกจากนี้ ต้องเปิดเผยข้อมูลเกี่ยวกับสำรองที่มีข้อจำกัดในหมายเหตุประกอบงบการเงินด้วย</p>
+## หมายเหตุประกอบงบการเงิน
+#laatimisperuste เกณฑ์การจัดทำแบบเลือกได้ที่ใช้ในงบการเงิน
+<p>สินค้าคงเหลือ (ลำดับการใช้แตกต่างจากลำดับการได้มา)</p>
+<p>สิทธิที่ไม่มีตัวตนที่บันทึกเป็นสินทรัพย์ในงบดุล (ต้นทุนการได้มาไม่ตัดจำหน่ายภายใน 10 ปี)</p>
+<p>ค่าใช้จ่ายพัฒนา ค่าความนิยม หรือค่าใช้จ่ายระยะยาวอื่น (ไม่บันทึกเป็นค่าใช้จ่ายหรือไม่ตัดจำหน่ายภายใน 10 ปี)</p>
+<p>งานที่ต้องใช้ระยะเวลาผลิตนาน (หากรับรู้รายได้ตามอัตราส่วนความสำเร็จของงาน)</p>
+<p>เครื่องมือทางการเงินและอสังหาริมทรัพย์เพื่อการลงทุน (หากวัดมูลค่าด้วยมูลค่ายุติธรรม)</p>
+<p>อัตราแลกเปลี่ยน (หากไม่ได้ใช้อัตราแลกเปลี่ยน ณ วันสิ้นงวดบัญชี)</p>
+<p>สินทรัพย์ที่จัดอยู่ในสินทรัพย์ไม่หมุนเวียน (ต้นทุนการได้มารวมรายการอื่นนอกเหนือจากค่าใช้จ่ายผันแปรที่เกิดจากการได้มาและการผลิต)</p>
+<p>ค่าเสื่อมราคาตามแผนของเครื่องจักร อุปกรณ์ และอาคาร (แตกต่างจากค่าเสื่อมราคาสูงสุดที่ยอมรับได้ทางภาษี)</p>
+<p>การได้มาโดยการเช่าซื้อทางการเงินที่บันทึกในงบดุล</p>
+#kvstand มาตรฐานการบัญชีระหว่างประเทศที่ใช้ในการจัดทำ
+<p>การจัดทำเป็นไปตาม .... (มาตรฐานการรายงานทางการเงินระหว่างประเทศ)</p>
+#maksuperuste -PIEN -ISO งบการเงินตามเกณฑ์เงินสด
+<p>งบการเงินนี้จัดทำขึ้นตามเกณฑ์เงินสด<p>
+<p>วิธีการนี้มีผลต่อผลการดำเนินงานและฐานะการเงินของรอบระยะเวลาบัญชีดังนี้ ... / วิธีการนี้ไม่มีผลกระทบอย่างมีนัยสำคัญต่อผลการดำเนินงานและฐานะการเงินของรอบระยะเวลาบัญชี</p>
+<p>เจ้าหนี้การค้าที่ยังไม่ได้บันทึกในงบดุลมีจำนวน XX ยูโร และลูกหนี้การค้ามีจำนวน XX ยูโร</p>
+<p>การเปลี่ยนแปลงสินค้าคงเหลือ:</p>
+<p>การเปลี่ยนแปลงสินทรัพย์ไม่หมุนเวียน:</p>
+<p>จำนวนดอกเบี้ยหนี้สินตามเกณฑ์คงค้าง:</p>
+<p>จำนวนหนี้สินค่าจ้างวันหยุดตามเกณฑ์คงค้าง:</p>
+#poik -ISO รายการพิเศษ
+<h2>รายการพิเศษ</h2>
+<p>ระบุข้อมูลเกี่ยวกับจำนวนเงินรายได้และค่าใช้จ่ายพิเศษ หากรายการดังกล่าวมีสาระสำคัญ</p>
+#jalkeen เหตุการณ์สำคัญภายหลังรอบระยะเวลาบัญชี
+<h2>เหตุการณ์สำคัญภายหลังรอบระยะเวลาบัญชี </h2>
+<p> ระบุข้อมูลเกี่ยวกับเหตุการณ์สำคัญและนัยสำคัญทางการเงิน </p>
+#sidotut สำรองที่มีข้อจำกัด
+<h2>สำรองที่มีข้อจำกัด</h2>
+<p>สำรองที่มีข้อจำกัด การใช้สินทรัพย์ที่เป็นหลักประกันของทุน รายได้ ค่าใช้จ่าย สินทรัพย์และหนี้สินของสำรอง ทุนของสำรองและการเปลี่ยนแปลง</p>
+#kaypa -MIKRO การวัดมูลค่ายุติธรรม
+<h2>การวัดมูลค่ายุติธรรม</h2>
+<ol>
+<li>ข้อสมมติหลักของแบบจำลองและวิธีการประเมินมูลค่า</li>
+<li>มูลค่ายุติธรรมรวมของเครื่องมือทางการเงินและสินทรัพย์แต่ละประเภท</li>
+<li>จำนวนการเปลี่ยนแปลงมูลค่าที่บันทึกในงบกำไรขาดทุนและสำรองมูลค่ายุติธรรม</li>
+<li>ข้อมูลขอบเขตการใช้สัญญาอนุพันธ์แต่ละประเภท</li>
+<li>ลักษณะของแต่ละประเภทและเงื่อนไขสำคัญที่อาจมีผลต่อจำนวน จังหวะเวลา และความแน่นอนของกระแสเงินสดในอนาคต</li>
+<li>การเปลี่ยนแปลงมูลค่ายุติธรรมในระหว่างรอบระยะเวลาบัญชี</li>
+</ol>
+#johdannaiset ตราสารอนุพันธ์ทางการเงิน
+<h2>ตราสารอนุพันธ์ทางการเงิน</h2>
+<p>สำหรับตราสารอนุพันธ์แต่ละประเภท ให้แสดงมูลค่ายุติธรรมของตราสารอนุพันธ์ พร้อมข้อมูลขอบเขตและลักษณะการใช้งาน</p>
+#pitkalaina เงินกู้ยืมที่ครบกำหนดเกินห้าปี
+<h2>เงินกู้ยืมระยะยาว</h2>
+<p>จำนวนรวมของหนี้สินในหมวดหนี้สินระยะยาวที่ครบกำหนดชำระเกินห้าปี</p>
+#vastuut หลักประกันทางทรัพย์สิน
+<h2>หลักประกันทางทรัพย์สินที่ให้ไว้</h2>
+<p>หลักประกันทางทรัพย์สิน แยกตามจำนวนเงินมัดจำเป็นหลักประกัน การจำนองยานพาหนะ การจำนองกิจการ การจำนองอสังหาริมทรัพย์ และ
+หลักประกันทางทรัพย์สินประเภทอื่นที่อาจมี</p>
+#sitoumukset ภาระผูกพันนอกงบดุล
+<h2>ภาระผูกพันนอกงบดุล</h2>
+<p>ภาระผูกพันนอกงบดุลรวมทั้งสิ้น XXX ยูโร</p>
+<p>จำนวนรวมข้างต้นรวมถึง ...... นอกจากนี้ .... </p>
+#elake ภาระผูกพันบำนาญที่ยังไม่ได้โอนให้สถาบันประกัน
+<h2>ภาระผูกพันบำนาญ</h2>
+<p>ภาระผูกพันบำนาญที่ยังไม่ได้โอนให้สถาบันบำนาญดูแล</p>
+#emoyritys ข้อมูลบริษัทแม่
+<h2>ข้อมูลบริษัทแม่</h2>
+<p>ชื่อและที่ตั้งของบริษัทแม่ พร้อมข้อมูลกลุ่มกิจการที่จัดทำงบการเงินรวมซึ่งกิจการนี้เป็นส่วนหนึ่งโดยตรง</p>
+#lahilainat เงินกู้ยืมและภาระผูกพันเพื่อประโยชน์ของสมาชิกองค์กรบริหาร
+<h2>เงินกู้ยืมแก่สมาชิกองค์กรบริหารและภาระผูกพันที่ให้เพื่อประโยชน์ของบุคคลดังกล่าว</h2>
+<p>สำหรับกรรมการผู้จัดการ กรรมการและกรรมการสำรองของคณะกรรมการ และสมาชิกองค์กรที่เทียบเท่า ให้เปิดเผยเป็นหมายเหตุแยกตามองค์กรบริหาร</p>
+<ol>
+<li>จำนวนเงินกู้ยืมรวม การลดลงและเพิ่มขึ้นของจำนวนเงิน อัตราดอกเบี้ยหลักและเงื่อนไขอื่น</li>
+<li>จำนวนรวมและเนื้อหาหลักของหลักประกันและภาระผูกพันที่อาจเกิดขึ้น</li>
+<li>ภาระผูกพันบำนาญที่เกิดจากหน้าที่เหล่านี้</li>
+</ol>
+#intressi -MIKRO รายการกับผู้มีส่วนได้เสีย
+<h2>รายการกับผู้มีส่วนได้เสีย</h2>
+<p>นิติบุคคลที่มีความสัมพันธ์เชิงควบคุมหรือมีส่วนได้เสียกับกิจการ รวมถึงกรรมการผู้จัดการ กรรมการและกรรมการสำรองของคณะกรรมการ และสมาชิกองค์กรที่เทียบเท่า</p>
+<ol>
+<li>คำอธิบายรายการ</li>
+<li>มูลค่าของรายการ</li>
+<li>ลักษณะของความสัมพันธ์</li>
+<li>ข้อมูลอื่นเกี่ยวกับรายการที่จำเป็นต่อการประเมินฐานะทางการเงิน</li>
+</ol>
+#HENKILOSTO
+<h2>จำนวนพนักงาน</h2>
+@henkilosto@
+#muut -MIKRO ข้อมูลอื่นที่จำเป็นเพื่อให้ภาพที่ถูกต้องและเป็นธรรม
+<h2>ข้อมูลอื่น</h2>
+<p>ข้อมูลที่จำเป็นเพื่อให้ภาพที่ถูกต้องและเป็นธรรม </p>
+##การบัญชี
+#sahko การบัญชีอิเล็กทรอนิกส์และการจัดเก็บเอกสาร
+<h2>เอกสารทางบัญชี</h2>
+<p>ระบบบัญชีจัดทำด้วยซอฟต์แวร์ AutoBook งบการเงิน รายละเอียดงบดุล ผังบัญชี สมุดบัญชีแยกประเภทและสมุดรายวัน รวมถึงเอกสารประกอบการลงบัญชีในรูปแบบ PDF ได้จัดเก็บไว้ในระบบจัดเก็บเอกสารอิเล็กทรอนิกส์รูปแบบ HTML
+</p>
+#-sahko
+<h2>เอกสารทางบัญชี</h2>
+<p>คำอธิบายเกี่ยวกับเอกสารทางบัญชีและวิธีการจัดเก็บ</p>
+#
+<h2>ลายมือชื่อ</h2>
+<p> ณ __________________ วันที่ XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##การสอบบัญชี
+#tilintarkastus -toiminnantarkastus บันทึกการสอบบัญชี
+<h2>บันทึกการสอบบัญชี</h2>
+<p>ได้มีการออกรายงานผลการสอบบัญชีที่ดำเนินการแล้วในวันนี้</p>
+<p>____________________ วันที่ ___  _________ 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus บันทึกการตรวจสอบการดำเนินงาน
+<h2>บันทึกการตรวจสอบการดำเนินงาน</h2>
+<p>ได้มีการออกรายงานผลการตรวจสอบการดำเนินงานที่ดำเนินการแล้วในวันนี้</p>
+<p>____________________ วันที่ ___  _________ 20XX </p>
+<p>
+<p>
+[es]
+## Informes
+#pmaTaseE -I Balance desglosado por cuenta
+@tase/yleinen:E!BALANCE (CUENTAS ANUALES)@
+#-pmaTaseE -ISO
+@tase/PMA!BALANCE (CUENTAS ANUALES)@
+#isoTaseE -P -M Balance desglosado por cuenta
+@tase/yleinen:E!BALANCE (CUENTAS ANUALES)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!BALANCE (CUENTAS ANUALES)@
+#eriteltyTulos Cuenta de resultados desglosada por cuenta
+@tulos/yleinen:E!CUENTA DE RESULTADOS (CUENTAS ANUALES)@
+#-eriteltyTulos
+@tulos/yleinen!CUENTA DE RESULTADOS (CUENTAS ANUALES)@
+#toiminnanalat -toiminnanalatE Desglose por área de actividad
+@tulos/yleinen:K!ÁREAS DE ACTIVIDAD (CUENTAS ANUALES)@
+#toiminnanalatE -toiminnanalat Desglose por área de actividad, detallado por cuenta
+@tulos/yleinen:KE!ÁREAS DE ACTIVIDAD (CUENTAS ANUALES)@
+<h2>Criterios contables aplicados en las cuentas anuales</h2>
+#MIKRO
+<p>Las cuentas anuales se han formulado conforme a las disposiciones para microempresas del Decreto sobre la información que debe presentarse en las cuentas anuales de las pequeñas y microempresas (PMA).</p>
+#PIEN
+<p>Las cuentas anuales se han formulado conforme a las disposiciones para pequeñas empresas del Decreto sobre la información que debe presentarse en las cuentas anuales de las pequeñas y microempresas (PMA).</p>
+#ISO
+<b>La asociación debe presentar la memoria completa y elaborar el informe del órgano de administración</b>
+<p>La memoria debe incluir al menos
+<ol><li>información sobre la presentación de las cuentas anuales</li>
+<li>los criterios contables aplicados</li>
+<li>notas a la cuenta de resultados</li>
+<li>notas al balance</li>
+<li>notas sobre la valoración a valor razonable</li>
+<li>información sobre el impuesto sobre beneficios</li>
+<li>garantías, pasivos contingentes y acuerdos fuera de balance</li>
+<li>información sobre los honorarios de los auditores</li>
+<li>operaciones con partes vinculadas</li>
+<li>información sobre el personal y los miembros de los órganos de gobierno</li>
+<li>participaciones en otras empresas</li>
+<li>información relativa a una entidad contable que forma parte de un grupo</li></ol>
+<p>Además, se dará como nota la información sobre las reservas restringidas</p>
+## Notas
+#laatimisperuste Criterios contables alternativos aplicados en las cuentas anuales
+<p>Existencias (el orden de consumo difiere del orden de adquisición)</p>
+<p>Derechos intangibles capitalizados en el balance (el coste de adquisición no se amortiza en 10 años)</p>
+<p>Gastos de desarrollo, fondo de comercio u otros gastos plurianuales (no se llevan a gastos ni se amortizan en 10 años)</p>
+<p>Una obligación de ejecución que requiere un largo periodo de producción (si el ingreso se reconoce según el grado de avance)</p>
+<p>Instrumentos financieros e inversiones inmobiliarias (si se valoran a valor razonable)</p>
+<p>Tipo de cambio (si no se ha usado el tipo de cambio de la fecha del balance)</p>
+<p>Activos incluidos en el inmovilizado (el coste de adquisición incluye partidas distintas de los gastos variables derivados de la adquisición y la fabricación)</p>
+<p>Amortización según plan de maquinaria, equipos y construcciones (difiere de la amortización máxima permitida a efectos fiscales)</p>
+<p>Adquisiciones en arrendamiento financiero reconocidas en el balance</p>
+#kvstand Normas internacionales de contabilidad aplicadas en la formulación
+<p>Las cuentas anuales se han formulado conforme a .... (normas internacionales de información financiera)</p>
+#maksuperuste -PIEN -ISO Cuentas anuales con criterio de caja
+<p>Las cuentas anuales se han formulado con criterio de caja.<p>
+<p>Este método afecta al resultado y a la situación financiera del ejercicio de la siguiente forma: ... / Este método no tiene un efecto significativo en el resultado y la situación financiera del ejercicio.</p>
+<p>Los saldos de proveedores no reconocidos en el balance ascienden a XX € y los de clientes a XX €.</p>
+<p>Variaciones de existencias:</p>
+<p>Variaciones del inmovilizado:</p>
+<p>Importe de los intereses de las deudas según el criterio de devengo:</p>
+<p>Importe del pasivo por salario de vacaciones según el criterio de devengo:</p>
+#poik -ISO Partidas excepcionales
+<h2>Partidas excepcionales</h2>
+<p>Información sobre el importe de los ingresos y gastos excepcionales, si las partidas son significativas.</p>
+#jalkeen Hechos significativos posteriores al cierre del ejercicio
+<h2>Hechos significativos posteriores al cierre del ejercicio </h2>
+<p> Información sobre los hechos significativos y su relevancia económica </p>
+#sidotut Reservas restringidas
+<h2>Reservas restringidas</h2>
+<p>Reservas restringidas, el uso de los activos que cubren el capital, los ingresos, gastos, activos y pasivos de la reserva; el capital de la reserva y sus variaciones.</p>
+#kaypa -MIKRO Valoración a valor razonable
+<h2>Valoración a valor razonable</h2>
+<ol>
+<li>Las hipótesis clave en que se basan los modelos y métodos de valoración</li>
+<li>El valor razonable agregado de cada categoría de instrumento financiero y de otras clases de activo</li>
+<li>El importe de la variación de valor reconocida en la cuenta de resultados y en la reserva por valor razonable</li>
+<li>Información sobre el alcance del uso de cada categoría de contrato de derivados</li>
+<li>La naturaleza de cada categoría y las condiciones significativas que pueden afectar al importe, el momento y la certeza de los flujos de efectivo futuros</li>
+<li>Variaciones del valor razonable durante el ejercicio</li>
+</ol>
+#johdannaiset Derivados financieros
+<h2>Derivados financieros</h2>
+<p>Para cada categoría de derivado, el valor razonable de los derivados, así como información sobre el alcance y la naturaleza de su uso</p>
+#pitkalaina Préstamos con vencimiento superior a cinco años
+<h2>Préstamos a largo plazo</h2>
+<p>El importe total de los pasivos a largo plazo con vencimiento superior a cinco años</p>
+#vastuut Garantías reales prestadas
+<h2>Garantías reales prestadas</h2>
+<p>Garantías reales, desglosadas por importes de prendas de efectivo, hipotecas de vehículos, hipotecas mobiliarias de empresa, hipotecas inmobiliarias y cualquier
+otro tipo de garantía real</p>
+#sitoumukset Compromisos fuera de balance
+<h2>Compromisos fuera de balance</h2>
+<p>El importe total de los compromisos fuera de balance es de XXX euros.</p>
+<p>El importe total presentado arriba incluye ...... Además .... </p>
+#elake Pasivo por pensiones no transferido a la entidad aseguradora
+<h2>Pasivos por pensiones</h2>
+<p>Pasivo por pensiones que no se ha transferido a una entidad de pensiones</p>
+#emoyritys Información sobre la sociedad dominante
+<h2>Información sobre la sociedad dominante</h2>
+<p>El nombre y el domicilio de la sociedad dominante, e información sobre el grupo en cuyas cuentas anuales consolidadas se integra de forma más inmediata la entidad</p>
+#lahilainat Préstamos y compromisos con miembros de los órganos de gobierno
+<h2>Préstamos concedidos a miembros de los órganos de gobierno y compromisos otorgados por su cuenta</h2>
+<p>Respecto del director general, los miembros y suplentes del consejo de administración y los miembros de órganos equivalentes, desglosado por órgano de gobierno</p>
+<ol>
+<li>el importe total de los préstamos monetarios concedidos, su disminución y aumento, y el interés principal y demás condiciones</li>
+<li>el importe total y el contenido principal de las garantías y los pasivos contingentes</li>
+<li>los compromisos por pensiones derivados de estas funciones</li>
+</ol>
+#intressi -MIKRO Operaciones con partes vinculadas
+<h2>Operaciones con partes vinculadas</h2>
+<p>Personas jurídicas que mantienen con la entidad una relación de control o de participación; y el director general, los miembros y suplentes del consejo de administración y los miembros de órganos equivalentes</p>
+<ol>
+<li>una descripción de la operación</li>
+<li>el importe de la operación</li>
+<li>la naturaleza de la relación</li>
+<li>otra información sobre la operación necesaria para evaluar la situación financiera</li>
+</ol>
+#HENKILOSTO
+<h2>Número de empleados</h2>
+@henkilosto@
+#muut -MIKRO Otra información necesaria para la imagen fiel
+<h2>Otra información</h2>
+<p>Información necesaria para dar una imagen fiel. </p>
+##Contabilidad
+#sahko Contabilidad y archivo electrónicos
+<h2>Material contable</h2>
+<p>La contabilidad se ha llevado con el programa AutoBook. Las cuentas anuales, los detalles del balance, el plan contable, los libros mayor y diario y los justificantes en formato PDF se han archivado en un archivo electrónico en formato HTML.
+</p>
+#-sahko
+<h2>Material contable</h2>
+<p>Descripción del material contable y de cómo se conserva</p>
+#
+<h2>Firmas</h2>
+<p> En __________________, a XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Auditoría
+#tilintarkastus -toiminnantarkastus Nota del auditor
+<h2>Nota del auditor</h2>
+<p>Hoy se ha emitido un informe sobre la auditoría realizada</p>
+<p>____________________  a ___ de _________ de 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Nota del auditor de gestión
+<h2>Nota del auditor de gestión</h2>
+<p>Hoy se ha emitido un informe sobre la auditoría de gestión realizada</p>
+<p>____________________  a ___ de _________ de 20XX </p>
+<p>
+<p>
+
+[vi]
+## Báo cáo
+#pmaTaseE -I Bảng cân đối kế toán chi tiết theo tài khoản
+@tase/yleinen:E!BẢNG CÂN ĐỐI KẾ TOÁN (BÁO CÁO TÀI CHÍNH)@
+#-pmaTaseE -ISO
+@tase/PMA!BẢNG CÂN ĐỐI KẾ TOÁN (BÁO CÁO TÀI CHÍNH)@
+#isoTaseE -P -M Bảng cân đối kế toán chi tiết theo tài khoản
+@tase/yleinen:E!BẢNG CÂN ĐỐI KẾ TOÁN (BÁO CÁO TÀI CHÍNH)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!BẢNG CÂN ĐỐI KẾ TOÁN (BÁO CÁO TÀI CHÍNH)@
+#eriteltyTulos Báo cáo kết quả hoạt động chi tiết theo tài khoản
+@tulos/yleinen:E!BÁO CÁO KẾT QUẢ HOẠT ĐỘNG (BÁO CÁO TÀI CHÍNH)@
+#-eriteltyTulos
+@tulos/yleinen!BÁO CÁO KẾT QUẢ HOẠT ĐỘNG (BÁO CÁO TÀI CHÍNH)@
+#toiminnanalat -toiminnanalatE Chi tiết theo lĩnh vực hoạt động
+@tulos/yleinen:K!LĨNH VỰC HOẠT ĐỘNG (BÁO CÁO TÀI CHÍNH)@
+#toiminnanalatE -toiminnanalat Chi tiết theo lĩnh vực hoạt động, chi tiết theo tài khoản
+@tulos/yleinen:KE!LĨNH VỰC HOẠT ĐỘNG (BÁO CÁO TÀI CHÍNH)@
+<h2>Các chính sách kế toán áp dụng trong báo cáo tài chính</h2>
+#MIKRO
+<p>Báo cáo tài chính được lập theo các quy định dành cho doanh nghiệp siêu nhỏ của Nghị định về thông tin trình bày trong báo cáo tài chính của doanh nghiệp nhỏ và siêu nhỏ (PMA).</p>
+#PIEN
+<p>Báo cáo tài chính được lập theo các quy định dành cho doanh nghiệp nhỏ của Nghị định về thông tin trình bày trong báo cáo tài chính của doanh nghiệp nhỏ và siêu nhỏ (PMA).</p>
+#ISO
+<b>Hiệp hội phải trình bày đầy đủ thuyết minh và lập báo cáo của Hội đồng quản trị</b>
+<p>Thuyết minh phải bao gồm ít nhất
+<ol><li>thông tin về việc trình bày báo cáo tài chính</li>
+<li>các chính sách kế toán áp dụng</li>
+<li>thuyết minh báo cáo kết quả hoạt động</li>
+<li>thuyết minh bảng cân đối kế toán</li>
+<li>thuyết minh về định giá theo giá trị hợp lý</li>
+<li>thông tin về thuế thu nhập</li>
+<li>tài sản bảo đảm, nợ tiềm tàng và các thỏa thuận ngoài bảng cân đối</li>
+<li>thông tin về phí kiểm toán</li>
+<li>giao dịch với bên liên quan</li>
+<li>thông tin về nhân sự và thành viên các cơ quan quản lý</li>
+<li>phần vốn tại đơn vị khác</li>
+<li>thông tin về đơn vị kế toán thuộc tập đoàn</li></ol>
+<p>Ngoài ra, thông tin về các quỹ hạn chế phải được trình bày trong thuyết minh</p>
+## Thuyết minh
+#laatimisperuste Các chính sách kế toán tùy chọn áp dụng trong báo cáo tài chính
+<p>Hàng tồn kho (thứ tự sử dụng khác với thứ tự mua vào)</p>
+<p>Quyền vô hình được vốn hóa trên bảng cân đối (nguyên giá không được khấu hao trong vòng 10 năm)</p>
+<p>Chi phí phát triển, lợi thế thương mại hoặc chi phí dài hạn khác (không được ghi nhận vào chi phí hoặc khấu hao trong vòng 10 năm)</p>
+<p>Nghĩa vụ thực hiện có thời gian sản xuất dài (nếu doanh thu được ghi nhận theo tiến độ hoàn thành)</p>
+<p>Công cụ tài chính và bất động sản đầu tư (nếu được định giá theo giá trị hợp lý)</p>
+<p>Tỷ giá (nếu không dùng tỷ giá tại ngày lập bảng cân đối)</p>
+<p>Tài sản thuộc tài sản dài hạn (nguyên giá bao gồm các khoản ngoài chi phí biến đổi phát sinh từ việc mua và sản xuất)</p>
+<p>Khấu hao theo kế hoạch đối với máy móc, thiết bị và nhà cửa (khác với mức khấu hao tối đa được phép về thuế)</p>
+<p>Tài sản thuê tài chính được ghi nhận trên bảng cân đối</p>
+#kvstand Chuẩn mực kế toán quốc tế áp dụng khi lập báo cáo
+<p>Báo cáo tài chính được lập theo .... (chuẩn mực báo cáo tài chính quốc tế)</p>
+#maksuperuste -PIEN -ISO Báo cáo tài chính theo cơ sở tiền
+<p>Báo cáo tài chính được lập theo cơ sở tiền.<p>
+<p>Phương pháp này ảnh hưởng đến kết quả và tình hình tài chính của năm tài chính như sau: ... / Phương pháp này không có ảnh hưởng trọng yếu đến kết quả và tình hình tài chính của năm tài chính.</p>
+<p>Phải trả người bán chưa ghi nhận trên bảng cân đối là XX € và phải thu khách hàng là XX €.</p>
+<p>Biến động hàng tồn kho:</p>
+<p>Biến động tài sản dài hạn:</p>
+<p>Số tiền lãi trên nợ phải trả theo cơ sở dồn tích:</p>
+<p>Số nợ tiền lương nghỉ phép theo cơ sở dồn tích:</p>
+#poik -ISO Các khoản bất thường
+<h2>Các khoản bất thường</h2>
+<p>Thông tin về số tiền thu nhập và chi phí bất thường, nếu các khoản này trọng yếu.</p>
+#jalkeen Sự kiện trọng yếu sau năm tài chính
+<h2>Sự kiện trọng yếu sau năm tài chính </h2>
+<p> Thông tin về các sự kiện trọng yếu và ảnh hưởng tài chính của chúng </p>
+#sidotut Các quỹ hạn chế
+<h2>Các quỹ hạn chế</h2>
+<p>Các quỹ hạn chế, việc sử dụng tài sản tương ứng với vốn, thu nhập, chi phí, tài sản và nợ phải trả của quỹ; vốn của quỹ và các biến động.</p>
+#kaypa -MIKRO Định giá theo giá trị hợp lý
+<h2>Định giá theo giá trị hợp lý</h2>
+<ol>
+<li>Các giả định chính làm cơ sở cho mô hình và phương pháp định giá</li>
+<li>Tổng giá trị hợp lý của từng loại công cụ tài chính và từng nhóm tài sản khác</li>
+<li>Số tiền thay đổi giá trị được ghi nhận vào báo cáo kết quả hoạt động và quỹ giá trị hợp lý</li>
+<li>Thông tin về mức độ sử dụng từng loại hợp đồng phái sinh</li>
+<li>Bản chất của từng loại và các điều khoản trọng yếu có thể ảnh hưởng đến số tiền, thời điểm và độ chắc chắn của dòng tiền tương lai</li>
+<li>Thay đổi giá trị hợp lý trong năm tài chính</li>
+</ol>
+#johdannaiset Công cụ tài chính phái sinh
+<h2>Công cụ tài chính phái sinh</h2>
+<p>Với từng loại công cụ phái sinh, giá trị hợp lý của các công cụ phái sinh cũng như thông tin về mức độ và bản chất của việc sử dụng</p>
+#pitkalaina Khoản vay đáo hạn sau hơn năm năm
+<h2>Khoản vay dài hạn</h2>
+<p>Tổng số nợ dài hạn đáo hạn sau hơn năm năm</p>
+#vastuut Tài sản bảo đảm đã cung cấp
+<h2>Tài sản bảo đảm đã cung cấp</h2>
+<p>Tài sản bảo đảm, chi tiết theo số tiền cầm cố tiền mặt, thế chấp phương tiện, thế chấp doanh nghiệp, thế chấp bất động sản và mọi
+loại tài sản bảo đảm khác</p>
+#sitoumukset Cam kết ngoài bảng cân đối
+<h2>Cam kết ngoài bảng cân đối</h2>
+<p>Tổng số tiền cam kết ngoài bảng cân đối là XXX euro.</p>
+<p>Tổng số tiền trên bao gồm ...... Ngoài ra .... </p>
+#elake Nợ hưu trí chưa chuyển cho tổ chức bảo hiểm
+<h2>Nợ hưu trí</h2>
+<p>Nợ hưu trí chưa được chuyển cho tổ chức hưu trí</p>
+#emoyritys Thông tin về đơn vị mẹ
+<h2>Thông tin về đơn vị mẹ</h2>
+<p>Tên và nơi đăng ký trụ sở của đơn vị mẹ, và thông tin về tập đoàn mà báo cáo tài chính hợp nhất trực tiếp nhất có bao gồm đơn vị</p>
+#lahilainat Khoản vay và cam kết với thành viên các cơ quan quản lý
+<h2>Khoản cho thành viên các cơ quan quản lý vay và cam kết thay mặt họ</h2>
+<p>Đối với giám đốc điều hành, thành viên và thành viên dự khuyết của hội đồng quản trị và thành viên các cơ quan tương đương, trình bày theo từng cơ quan quản lý</p>
+<ol>
+<li>tổng số tiền cho vay, mức giảm và tăng của số tiền, lãi suất chính và các điều khoản khác</li>
+<li>tổng số tiền và nội dung chính của tài sản bảo đảm và nợ tiềm tàng</li>
+<li>cam kết hưu trí phát sinh từ các nhiệm vụ này</li>
+</ol>
+#intressi -MIKRO Giao dịch với bên liên quan
+<h2>Giao dịch với bên liên quan</h2>
+<p>Pháp nhân có quan hệ kiểm soát hoặc có quan hệ liên kết với đơn vị; và giám đốc điều hành, thành viên và thành viên dự khuyết của hội đồng quản trị và thành viên các cơ quan tương đương</p>
+<ol>
+<li>mô tả giao dịch</li>
+<li>giá trị giao dịch</li>
+<li>bản chất của mối quan hệ</li>
+<li>thông tin khác về giao dịch cần thiết để đánh giá tình hình tài chính</li>
+</ol>
+#HENKILOSTO
+<h2>Số lượng nhân viên</h2>
+@henkilosto@
+#muut -MIKRO Thông tin khác cần thiết để phản ánh trung thực và hợp lý
+<h2>Thông tin khác</h2>
+<p>Thông tin cần thiết để phản ánh trung thực và hợp lý. </p>
+##Kế toán
+#sahko Ghi sổ và lưu trữ điện tử
+<h2>Tài liệu kế toán</h2>
+<p>Việc ghi sổ được thực hiện bằng phần mềm AutoBook. Báo cáo tài chính, chi tiết bảng cân đối, hệ thống tài khoản, sổ cái, sổ nhật ký và chứng từ dạng PDF đã được lưu trong kho lưu trữ điện tử định dạng HTML.
+</p>
+#-sahko
+<h2>Tài liệu kế toán</h2>
+<p>Mô tả tài liệu kế toán và cách lưu giữ</p>
+#
+<h2>Chữ ký</h2>
+<p> Tại __________________, ngày XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Kiểm toán
+#tilintarkastus -toiminnantarkastus Ghi chú của kiểm toán viên
+<h2>Ghi chú của kiểm toán viên</h2>
+<p>Báo cáo về cuộc kiểm toán đã thực hiện được phát hành hôm nay</p>
+<p>____________________  ngày ___ tháng _________ năm 20XX </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Ghi chú của người kiểm tra hoạt động
+<h2>Ghi chú của người kiểm tra hoạt động</h2>
+<p>Báo cáo về cuộc kiểm tra hoạt động đã thực hiện được phát hành hôm nay</p>
+<p>____________________  ngày ___ tháng _________ năm 20XX </p>
+<p>
+<p>
+[uk]
+## Звіти
+#pmaTaseE -I Баланс по рахунках
+@tase/yleinen:E!БАЛАНС (ФІНАНСОВИЙ ЗВІТ)@
+#-pmaTaseE -ISO
+@tase/PMA!БАЛАНС (ФІНАНСОВИЙ ЗВІТ)@
+#isoTaseE -P -M Баланс по рахунках
+@tase/yleinen:E!БАЛАНС (ФІНАНСОВИЙ ЗВІТ)@
+#-isoTaseE -PIEN -MIKRO
+@tase/yleinen!БАЛАНС (ФІНАНСОВИЙ ЗВІТ)@
+#eriteltyTulos Звіт про доходи за конкретним рахунком
+@tulos/yleinen:E!ЗВІТ ПРО ПРИБУТКИ (ФІНАНСОВИЙ ЗВІТ)@
+#-eriteltyTulos
+@tulos/yleinen!ЗВІТ ПРО ПРИБУТКИ (ФІНАНСОВИЙ ЗВІТ)@
+#toiminnanalat -toiminnanalatE Розбивка сфер діяльності
+@tulos/yleinen:K!ДІЯЛЬНІСТЬ (ФІНАНСОВА ЗВІТНІСТЬ)@
+#toiminnanalatE -toiminnanalat Розбивка напрямків діяльності за рахунками
+@tulos/yleinen:KE!ДІЯЛЬНІСТЬ (ФІНАНСОВА ЗВІТНІСТЬ)@
+<h2>Основа для складання фінансової звітності</h2>
+#MIKRO
+<p>Під час підготовки фінансової звітності дотримувались положень мікробізнесу Положення про інформацію, подану у фінансовій звітності малих та мікрокомпаній (PMA).</p>
+#PIEN
+<p>Під час підготовки фінансової звітності дотримувались положень малого бізнесу Положення про інформацію, подану у фінансовій звітності малих та мікропідприємств (МПМ).</p>
+#ISO
+<b>Асоціація повинна надати повну додаткову інформацію та підготувати звіт про діяльність</b>
+<p>Додатки містять принаймні
+<ol><li>інформація щодо подання фінансової звітності</li>
+<li>основа для складання фінансової звітності</li>
+<li>додав інформацію про звіт про доходи</li>
+<li>додається інформація про баланс</li>
+<li>додаткова інформація про маркування</li>до справедливої вартості
+<li>інформація про податки на прибуток</li>
+<li>Застава, зобов’язання щодо зобов’язань і позабалансові угоди</li>
+<li>інформація про гонорари аудиторів</li>
+<li>транзакції пов’язаних сторін</li>
+<li>інформація про персонал і членів установ</li>
+<li>холдинги в інших компаніях</li>
+<li>інформація щодо бухгалтера групи</li></ol>
+<p>Крім того, необхідно надати інформацію про пов’язані кошти</p>як додаток
+## Додатки
+#laatimisperuste У фінансовій звітності використовуються додаткові критерії підготовки
+<p>Інвентар (порядок використання відрізняється від порядку придбання)</p>
+<p>Активовані нематеріальні права в балансі (вартість придбання не списується через 10 років)</p>
+<p>Витрати на розвиток, гудвіл або інші довгострокові витрати (не зареєстровані як витрати або списані через 10 років)</p>
+<p>Процес, що потребує тривалого часу виробництва (якщо дохід реєструється відповідно до ступеня виробництва)</p>
+<p>Фінансовий інструмент та інвестиційна нерухомість (якщо оцінюється за справедливою вартістю)</p>
+<p>Курс обміну (якщо курс обміну на дату закриття не використовувався)</p>
+<p>Товари, що належать до постійних активів (вартість придбання включає більше, ніж змінні витрати в результаті придбання та виробництва)</p>
+<p>Запланована амортизація машин і обладнання та будівель (відрізняється від максимальної амортизації, дозволеної в оподаткуванні)</p>
+<p>Важливість придбання фінансового лізингу в балансі</p>
+#kvstand При підготовці використовувалися міжнародні стандарти бухгалтерського обліку
+<p>Завантаження відбулося після .... (міжнародні стандарти бухгалтерського обліку)</p>
+#maksuperuste -PIEN -ISO Фінансовий звіт на основі винагороди
+<p>Фінансову звітність було підготовлено на платіжній основі.<p>
+<p>Процедура впливає на результат і фінансовий стан фінансового року таким чином, що ... / Процедура не має істотного впливу на результат і фінансовий стан фінансового року.</p>
+<p>Незареєстрована торгова кредиторська заборгованість становить XX євро, а торгова дебіторська заборгованість – XX євро.</p>
+<p>Зміни в інвентарі:</p>
+<p>Зміни в постійних еквівалентах:</p>
+<p>AСума відсотків на позиковий капітал на основі нарахування: </p>
+<p>AСума заборгованості по відпустці на основі облікового запису: </p>
+#poik -ISO Виняткові лоти
+<h2>Надзвичайні лоти</h2>
+<p>Тут інформація про суму надзвичайних доходів і витрат, якщо статті є суттєвими.</p>
+#jalkeen Важливі події після фінансового року
+<h2>Останні операції після звітного періоду </h2>
+<p> Ось інформація про важливі події та їх фінансове значення </p>
+#sidotut Облігаційні кошти
+<h2>Прив’язані кошти</h2>
+<p>Зв’язані кошти, використання коштів як застави, доходи, витрати, активи та пасиви; капітал фонду та його зміни.</p>
+#kaypa -MIKRO Оцінка за справедливою вартістю
+<h2>Token до вартості </h2>
+<ol>
+<li>Ключові припущення моделей і процедур оцінки</li>
+<li>Загальна справедлива вартість кожного фінансового інструменту та іншого типу активу</li>
+<li>Сума, введена зі зміни вартості у звіт про прибутки та збитки та фонд справедливої вартості</li>
+<li>Інформація про ступінь їх використання для кожного типу похідних контрактів</li>
+<li>Характер кожного типу та суттєві умови, які можуть вплинути на суму, час і надійність грошових потоків</li>
+<li>Зміни поточних грошей протягом звітного періоду</li>
+</ol>
+#johdannaiset Похідні фінансові інструменти
+<h2>Похідні фінансові інструменти</h2>
+<p>Для кожного типу похідних інструментів, справедлива вартість похідних інструментів, а також інформація про обсяг і характер використання</p>
+#pitkalaina Позики підлягають погашенню через п'ять років
+<h2>Довгострокові позики</h2>
+<p>Загальна сума довгострокового боргу зі строком погашення понад п'ять років</p>
+#vastuut Речове забезпечення
+<h2>Захищено безпеку </h2>
+<p>ECЗастави нерухомого майна з поділом на грошові застави, іпотечні кредити на транспортні засоби, іпотечні кредити на бізнес, іпотечні кредити на нерухоме майно та інше
+до сум відповідно до чинного закону про безпеку майна</p>
+#sitoumukset Позабалансові зобов'язання
+<h2>Позабалансові зобов'язання</h2>
+<p>Загальна сума позабалансових зобов'язань становить XXX євро.</p>
+<p>Зазначена вище сума включає ...... Крім того ....</p>
+#elake Пенсійне зобов'язання, яке не було передано страховій компанії
+<h2>Пенсійні зобов'язання</h2>
+<p>Пенсійне зобов'язання, яке не було передано пенсійній установі</p>
+#emoyritys Інформація про головну компанію
+<h2>Інформація про материнську компанію</h2>
+<p>Назва та зареєстрований офіс материнської компанії та інформація про групу, яка готує консолідовану фінансову звітність, до якої компанія безпосередньо належить</p>
+#lahilainat Позики та зобов'язання від імені членів адміністративних органів
+<h2>Позики членам адміністративних органів та зобов’язання, надані від їх імені</h2>
+<p>Про генерального директора, членів правління та заступників членів, а також осіб, які належать до відповідних установ, як додаткову інформацію про установу</p>
+<ol>
+<li>загальна сума грошової позики, зменшення та збільшення суми, основний процент та інші умови</li>
+<li>загальна сума та основний зміст гарантій та зобов’язань щодо відповідальності</li>
+<li>пенсійні зобов'язання з цих позицій</li>
+</ol>
+#intressi -MIKRO Операції із заінтересованими особами
+<h2>Операції із зацікавленими сторонами</h2>
+<p>Юридичні особи, які мають контрольні або партнерські відносини з компанією; та генеральний директор, член правління та заступник члена та члени відповідних установ</p>
+<ol>
+<li>опис транзакції</li>
+<li>вартість транзакції</li>
+<li>характер інтересу</li>
+<li>інша інформація про операцію, необхідна для оцінки фінансового стану</li>
+</ol>
+#HENKILOSTO
+<h2>Чисельність </h2>
+@henkilosto@
+#muut -MIKRO Відповідна та необхідна інформація звіту про роботу для достатньої картини
+<h2>Oінша інформація</h2>
+<p>Інформація, необхідна для надання правильного та достатнього зображення. </p>
+##Kirjanpito
+#sahko Електронний облік та архівація
+<h2>Aобліковий матеріал</h2>
+<p>Бухгалтерія організована за допомогою програмного забезпечення AutoBook. Фінансові звіти, розбивки балансів, план рахунків, бухгалтерські книги та журнали, а також ваучери у форматі pdf були заархівовані як електронний архів у форматі html.
+</p>
+#-sahko
+<h2>Aобліковий матеріал</h2>
+<p>Дослідження облікових матеріалів та їх зберігання</p>
+#
+<h2>Aпідписи</h2>
+<p> в __________________ XX.XX.20XX</p>
+<p>
+<table width=100%><tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr>
+<tr><td>N.N.</td><td>N.N.</td><td>N.N.</td></tr></table>
+<p>
+<p>
+<p>
+##Tilintarkastus
+#tilintarkastus -toiminnantarkastus Ревізійний запис
+<h2>Aмаркер аудиту</h2>
+<p>A звіт про проведений аудит був виданий сьогодні</p>
+<p>__________________ ___. _________місяць _________ </p>
+<p>
+<p>
+#toiminnantarkastus -tilintarkastus Знак перевірки продуктивності
+<h2>Аудиторський слід діяльності </h2>
+Сьогодні видано <p>A звіт </p> про проведену експлуатаційну перевірку
+<p>__________________ ___. _________місяць _________ </p>
+<p>
+<p>

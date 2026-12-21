@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AutoBook Assistant</title>
+  <style>
+    :root {
+      /* Unified with the AutoBook desktop client: cool navy/charcoal system,
+         Lucide line-icon aesthetic. Brand navy #123d35, charcoal text #123d35. */
+      --panel: #ffffff;
+      --line: #c9d4ce;
+      --text: #123d35;
+      --muted: #6b7280;
+      --accent: #123d35;
+      --accent-hover: #1a5045;
+      --shadow: 0 14px 34px rgba(17,24,39,0.30), 0 0 0 1px rgba(18,61,53,0.25);
+      --warning: #b0453d;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      overflow: hidden;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans", sans-serif;
+      color: var(--text);
+    }
+    body { user-select: none; }
+    .panel {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: var(--panel);
+      /* Selvä reuna: paneeli erottuu taustasta (vaalea sisältö vaalealla pohjalla sulautui) */
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .header {
+      padding: 12px 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      -webkit-app-region: drag;
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom: 1px solid var(--accent);
+    }
+    .header-title {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .credits {
+      display: none;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22);
+      white-space: nowrap;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      -webkit-app-region: no-drag;
+    }
+    .close, .minimize {
+      -webkit-app-region: no-drag;
+      cursor: pointer;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .close:hover, .minimize:hover { background: rgba(255,255,255,0.22); }
+    .minimize.active { background: rgba(255,255,255,0.32); }
+    /* Saved conversations list (shown in the chat area) */
+    .conv-head {
+      font-size: 13px;
+      font-weight: 600;
+      color: #3a4350;
+      padding: 0 2px 4px 2px;
+    }
+    .conv-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .conv-item:hover { border-color: #b8c2cf; }
+    .conv-item.current { border-color: #4a7bd0; }
+    .conv-main { flex: 1; min-width: 0; }
+    .conv-title {
+      font-size: 13px;
+      color: #1f2630;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .conv-date { font-size: 11px; color: var(--muted); }
+    .conv-del {
+      border: none;
+      background: transparent;
+      color: #8a93a0;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .conv-del:hover { color: #c0392b; }
+    .conv-empty { font-size: 12px; color: var(--muted); text-align: center; padding: 16px 0; }
+    .disclaimer {
+      margin: 8px 14px 0 14px;
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: #f3f5f8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .body {
+      /* Hieman vihertävä pohja: valkoiset kortit ja syöte erottuvat */
+      background: #f1f6f3;
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      box-shadow: 0 4px 10px rgba(30,50,88,0.28);
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .user-info {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-height: 30px;
+    }
+    /* Attachment chip: a compact strip above the input, shown only when an
+       attachment/screenshot is present (JS toggles display). */
+    .preview {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #eef1f5;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 8px;
+      max-width: 100%;
+    }
+    .preview.dragover { border-color: var(--accent); background: #e3ebf6; }
+    .preview-hint {
+      color: #4a625d;
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .preview img {
+      max-height: 46px;
+      max-width: 68px;
+      border-radius: 6px;
+      display: block;
+    }
+    .remove-file {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid #f2b5b5;
+      background: #fff;
+      color: var(--warning);
+      font-weight: 700;
+      line-height: 22px;
+      text-align: center;
+      cursor: pointer;
+    }
+    /* Round icon buttons (attach + / screenshot) that live in the controls row. */
+    .icon-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 12px;
+      flex: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: #eef2f8; }
+    .file-input { display: none; }
+    .log {
+      background: #eceef1;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 10px;
+      flex: 1;
+      overflow: auto;
+      font-size: 14px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    /* WhatsApp-style chat bubbles: user on the right, assistant on the left. */
+    .log .empty { margin: auto; color: #8a909a; }
+    /* Chat text is selectable/copyable (the window frame stays drag/no-select). */
+    .log, .bubble { -webkit-user-select: text; user-select: text; }
+    .log.dragover { outline: 2px dashed var(--accent); outline-offset: -3px; }
+    .bubble {
+      max-width: 78%;
+      padding: 7px 11px;
+      border-radius: 12px;
+      word-break: break-word;
+      white-space: pre-wrap;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    }
+    .bubble .who { font-size: 11px; font-weight: 700; opacity: 0.65; margin-bottom: 2px; }
+    /* Ohjeet ensin: hakutulokset ennen tekoälyä */
+    .bubble.docs { align-self: stretch; max-width: 100%; background: #ffffff; color: #111b21; border: 1px solid var(--line); white-space: normal; }
+    .docs-hit { padding: 6px 0; border-top: 1px solid #edf0f4; }
+    .docs-hit:first-of-type { border-top: none; }
+    .docs-title { color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .docs-snippet { font-size: 12.5px; color: #4b5563; margin-top: 2px; }
+    .docs-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+    .docs-actions button { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12.5px; cursor: pointer; }
+    .docs-actions button.secondary { background: #fff; color: var(--accent); }
+    .docs-actions button:disabled { opacity: 0.45; cursor: default; }
+    .docs-note { font-size: 11.5px; color: #6b7280; }
+    .sources { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; white-space: normal; }
+    /* Chat / Help topics tabs */
+    .tabs { display: flex; border-bottom: 1px solid var(--line); background: #f7f8fa; }
+    .tab { flex: 1; border: none; background: transparent; padding: 8px 0; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+    .help-view { display: none; flex: 1; flex-direction: column; gap: 8px; overflow: hidden; }
+    body.help-tab .help-view { display: flex; }
+    body.help-tab .log, body.help-tab .composer { display: none; }
+    .help-filter { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font: inherit; font-size: 13px; user-select: text; }
+    .help-list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+    /* Ohjesivu luetaan paneelin sisällä; Takaisin palaa listaan */
+    .help-reader { display: none; flex: 1; flex-direction: column; gap: 6px; min-height: 0; }
+    body.help-reading .help-reader { display: flex; }
+    body.help-reading .help-filter, body.help-reading .help-list { display: none; }
+    .help-reader-bar { display: flex; align-items: center; gap: 8px; }
+    .help-back { border: 1px solid var(--accent); background: #fff; color: var(--accent); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .help-back:hover { background: #eef2f8; }
+    .help-reader-title { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #helpFrame { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .help-cat { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .help-cat-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .help-cat-head .count { font-weight: 400; font-size: 11.5px; color: var(--muted); }
+    .help-cat.current { border-color: var(--accent); }
+    .help-topics { display: none; padding: 0 6px 6px 6px; }
+    .help-cat.open .help-topics { display: block; }
+    .help-topic { padding: 6px 8px; border-radius: 6px; font-size: 13px; color: var(--accent); cursor: pointer; }
+    .help-topic:hover { background: #eef2f8; }
+    .help-topic.current { background: #e6f0ec; font-weight: 600; }
+    .help-here { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #e6f0ec; font-size: 13px; }
+    .help-here button { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .source-chip { font-size: 11.5px; color: var(--accent); border: 1px solid #cfd8e6; border-radius: 999px; padding: 1px 8px; cursor: pointer; background: #f5f8fc; }
+    .bubble.user {
+      align-self: flex-end;
+      background: #d6f5cf;
+      color: #10231a;
+      border-bottom-right-radius: 3px;
+    }
+    .bubble.ai {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #111b21;
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 3px;
+    }
+    /* "Assistant is typing" placeholder shown while a request is in flight,
+       so a slow answer doesn't look like a frozen app. */
+    .bubble.typing { display: flex; flex-direction: column; gap: 4px; }
+    .typing-dots { display: flex; gap: 4px; padding: 4px 2px; }
+    .typing-dots span {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.3;
+      animation: typing-bounce 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes typing-bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-hint { font-size: 11px; opacity: 0.6; }
+    .send-btn:disabled { opacity: 0.5; cursor: default; }
+    .bubble.system {
+      align-self: center;
+      background: #e2e7ee;
+      color: #5b6472;
+      font-size: 12px;
+      text-align: center;
+      max-width: 92%;
+      box-shadow: none;
+    }
+    /* WhatsApp-style composer: text field on its own row, then a controls row
+       with attach(+)/screenshot on the left and send on the right. */
+    .composer {
+      border-top: 1px solid var(--line);
+      background: #f7f8fa;
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .composer .status { min-height: 16px; }
+    .prompt {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.5;
+      user-select: text;
+      background: #fff;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls .send-btn {
+      margin-left: auto;
+      padding: 9px 20px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="header">
+      <div class="header-title">
+        <span id="assistantTitle">AutoBook Assistant</span>
+        <span class="badge">BETA</span>
+        <span class="credits" id="credits"></span>
+      </div>
+      <div class="header-actions">
+        <div class="minimize" id="historyBtn">&#9776;</div>
+        <div class="minimize" id="newChatBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg></div>
+        <div class="minimize" id="minimize" title="Minimize">&#8211;</div>
+        <div class="close" id="close">X</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="tabChat"></button>
+      <button class="tab" id="tabHelp"></button>
+    </div>
+    <div class="body">
+      <div class="log" id="log"></div>
+      <div class="help-view" id="helpView">
+        <input id="helpFilter" class="help-filter" />
+        <div class="help-list" id="helpList"></div>
+        <div class="help-reader" id="helpReader">
+          <div class="help-reader-bar">
+            <button class="help-back" id="helpBack" type="button"></button>
+            <span class="help-reader-title" id="helpReaderTitle"></span>
+          </div>
+          <iframe id="helpFrame" title=""></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="composer">
+      <div class="status" id="status"></div>
+      <div class="preview" id="preview">
+        <button class="remove-file" id="removeFile">×</button>
+      </div>
+      <input id="prompt" class="prompt" />
+      <div class="controls">
+        <button class="icon-btn" id="addFile" title="+">＋</button>
+        <button class="icon-btn" id="capture"></button>
+        <button class="btn send-btn" id="send"></button>
+        <input class="file-input" id="fileInput" type="file" accept="image/*,application/pdf,.txt,.csv,.tsv,.md,.log,.xlsx,.xlsm" />
+      </div>
+    </div>
+  </div>
+  <script>
+    const I18N = {
+      fi: {
+        title: 'AutoBook Assistant',
+        disclaimer: 'Tekoälyn tuottama sisältö on vain viitteellistä. Tarkista tiedot ennen toimenpiteitä.',
+        capture: 'Ota kuvakaappaus',
+        ready: 'Valmis',
+        requestRunning: 'Pyyntö käynnissä...',
+        completed: 'Valmis',
+        fileReady: 'Liite valmis',
+        textReady: 'Asiakirja valmis',
+        removed: 'Liite poistettu',
+        captureUnavailable: 'Kuvakaappausta ei ole käytettävissä',
+        captureFailed: 'Kuvakaappaus epäonnistui',
+        loginRequired: 'Kirjaudu ensin AutoBookiin',
+        loginRequiredBody: 'Kirjautumistunnus puuttuu tai on vanhentunut. Kirjaudu uudelleen AutoBook-asiakkaassa.',
+        invalidToken: 'Kirjautuminen vanhentui',
+        invalidTokenBody: 'Nykyinen tunniste ei ole enää voimassa. Kirjaudu uudelleen AutoBook-asiakkaassa.',
+        quotaError: 'AI-kiintiö on täynnä',
+        quotaErrorBody: 'Pyynnön käsittely epäonnistui. Tarkista palvelimen vastaus tai kasvata kiintiötä.',
+        unsupportedFile: 'Tiedostotyyppiä ei tueta',
+        unsupportedFileBody: 'Valitse kuva, PDF tai tekstipohjainen tiedosto.',
+        fileTooLarge: 'Tiedosto on liian suuri (%1 tavua)',
+        emptyLog: 'Odottaa syötettä...',
+        emptyPreview: 'Ei liitettä\nVoit myös pudottaa tiedoston tähän',
+        promptPlaceholder: 'Kirjoita kysymys tästä...',
+        send: 'Lähetä',
+        close: 'Sulje',
+        userLabel: 'Sinä',
+        assistantLabel: 'AI-assistentti',
+        systemLabel: 'Järjestelmä',
+        noCompany: 'Yritystä ei ole valittu',
+        greeting: 'Hei %1, miten voin auttaa? Voit kysyä AutoBookista, kirjanpidosta tai verotuksesta.',
+        companyPrefix: 'Yritys: %1',
+        welcomeStatus: 'Tervetuloa, %1',
+      },
+      sv: {
+        title: 'AutoBook Assistant',
+        disclaimer: 'AI-genererat innehåll är endast vägledande. Kontrollera uppgifterna innan du agerar.',
+        capture: 'Ta skärmbild',
+        ready: 'Redo',
+        requestRunning: 'Begäran körs...',
+        completed: 'Klar',
+        fileReady: 'Bilagan är klar',
+        textReady: 'Dokumentet är klart',
+        removed: 'Bilagan togs bort',
+        captureUnavailable: 'Skärmbild är inte tillgänglig',
+        captureFailed: 'Skärmbilden misslyckades',
+        loginRequired: 'Logga in i AutoBook först',
+        loginRequiredBody: 'Inloggningstoken saknas eller har gått ut. Logga in igen i AutoBook-klienten.',
+        invalidToken: 'Inloggningen har gått ut',
+        invalidTokenBody: 'Den aktuella token är inte längre giltig. Logga in igen i AutoBook-klienten.',
+        quotaError: 'AI-kvoten är full',
+        quotaErrorBody: 'Begäran misslyckades. Kontrollera serversvaret eller höj kvoten.',
+        unsupportedFile: 'Filtypen stöds inte',
+        unsupportedFileBody: 'Välj en bild, PDF eller textbaserad fil.',
+        fileTooLarge: 'Filen är för stor (%1 byte)',
+        emptyLog: 'Väntar på inmatning...',
+        emptyPreview: 'Ingen bilaga\nDu kan också släppa en fil här',
+        promptPlaceholder: 'Skriv din fråga här...',
+        send: 'Skicka',
+        close: 'Stäng',
+        userLabel: 'Du',
+        assistantLabel: 'AI-assistent',
+        systemLabel: 'System',
+        noCompany: 'Ingen bokföring vald',
+        greeting: 'Hej %1, hur kan jag hjälpa? Du kan fråga om AutoBook, bokföring eller skatt.',
+        companyPrefix: 'Företag: %1',
+        welcomeStatus: 'Välkommen, %1',
+      },
+      en: {
+        title: 'AutoBook Assistant',
+        disclaimer: 'AI-generated content is for reference only. Verify key details before acting.',
+        capture: 'Capture screen',
+        ready: 'Ready',
+        requestRunning: 'Request in progress...',
+        completed: 'Done',
+        fileReady: 'Attachment ready',
+        textReady: 'Document ready',
+        removed: 'Attachment removed',
+        captureUnavailable: 'Screen capture is not available',
+        captureFailed: 'Screen capture failed',
+        loginRequired: 'Sign in to AutoBook first',
+        loginRequiredBody: 'The login token is missing or expired. Sign in again in the AutoBook client.',
+        invalidToken: 'Login expired',
+        invalidTokenBody: 'The current token is no longer valid. Sign in again in the AutoBook client.',
+        quotaError: 'AI quota is full',
+        quotaErrorBody: 'The request failed. Check the server response or increase the quota.',
+        unsupportedFile: 'Unsupported file type',
+        unsupportedFileBody: 'Choose an image, PDF, or text-based file.',
+        fileTooLarge: 'File is too large (%1 bytes)',
+        emptyLog: 'Waiting for input...',
+        emptyPreview: 'No attachment\nYou can also drop a file here',
+        promptPlaceholder: 'Type your question here...',
+        send: 'Send',
+        close: 'Close',
+        userLabel: 'You',
+        assistantLabel: 'AI Assistant',
+        systemLabel: 'System',
+        noCompany: 'No company selected',
+        greeting: 'Hello %1, how can I help? You can ask about AutoBook, accounting, or taxes.',
+        companyPrefix: 'Company: %1',
+        welcomeStatus: 'Welcome, %1',
+      },
+      zh: {
+        title: 'AutoBook 助手',
+        disclaimer: 'AI 生成内容仅供参考，请在实际操作前核对关键信息。',
+        capture: '截图',
+        ready: '就绪',
+        requestRunning: '请求处理中...',
+        completed: '完成',
+        fileReady: '附件已就绪',
+        textReady: '文档已就绪',
+        removed: '附件已移除',
+        captureUnavailable: '当前无法截图',
+        captureFailed: '截图失败',
+        loginRequired: '请先登录 AutoBook',
+        loginRequiredBody: '登录令牌缺失或已过期，请在 AutoBook 客户端重新登录。',
+        invalidToken: '登录已失效',
+        invalidTokenBody: '当前令牌已失效，请在 AutoBook 客户端重新登录。',
+        quotaError: 'AI 配额已满',
+        quotaErrorBody: '请求失败，请检查服务器返回内容或提高配额。',
+        unsupportedFile: '不支持的文件类型',
+        unsupportedFileBody: '请选择图片、PDF 或文本类文件。',
+        fileTooLarge: '文件过大（%1 字节）',
+        emptyLog: '等待输入...',
+        emptyPreview: '暂无附件\n也可以把文件拖到这里',
+        promptPlaceholder: '请输入你的问题...',
+        send: '发送',
+        close: '关闭',
+        userLabel: '你',
+        assistantLabel: 'AI 助手',
+        systemLabel: '系统',
+        noCompany: '未选择账套',
+        greeting: '你好，%1。我可以帮助你处理 AutoBook、会计或税务相关问题。',
+        companyPrefix: '公司：%1',
+        welcomeStatus: '欢迎，%1',
+      },
+      tr: {
+        title: 'AutoBook Asistan',
+        disclaimer: 'Yapay zekâ içeriği yalnızca bilgi amaçlıdır. İşlem yapmadan önce doğrulayın.',
+        capture: 'Ekran Görüntüsü Al',
+        ready: 'Hazır',
+        requestRunning: 'İstek işleniyor...',
+        completed: 'Tamamlandı',
+        fileReady: 'Ek hazır',
+        textReady: 'Belge hazır',
+        removed: 'Ek kaldırıldı',
+        captureUnavailable: 'Ekran görüntüsü kullanılamıyor',
+        captureFailed: 'Ekran görüntüsü alınamadı',
+        loginRequired: 'Önce AutoBook\'a giriş yapın',
+        loginRequiredBody: 'Giriş belirteci eksik veya süresi dolmuş. AutoBook istemcisinde yeniden giriş yapın.',
+        invalidToken: 'Oturum süresi doldu',
+        invalidTokenBody: 'Geçerli belirteç artık geçerli değil. AutoBook istemcisinde yeniden giriş yapın.',
+        quotaError: 'AI kotası doldu',
+        quotaErrorBody: 'İstek başarısız oldu. Sunucu yanıtını kontrol edin veya kotayı artırın.',
+        unsupportedFile: 'Desteklenmeyen dosya türü',
+        unsupportedFileBody: 'Lütfen bir resim, PDF veya metin tabanlı dosya seçin.',
+        fileTooLarge: 'Dosya çok büyük (%1 bayt)',
+        emptyLog: 'Girdi bekleniyor...',
+        emptyPreview: 'Ek yok\nBir dosyayı buraya da bırakabilirsiniz',
+        promptPlaceholder: 'Sorunuzu buraya yazın...',
+        send: 'Gönder',
+        close: 'Kapat',
+        userLabel: 'Siz',
+        assistantLabel: 'AI Asistan',
+        systemLabel: 'Sistem',
+        noCompany: 'Şirket seçilmedi',
+        greeting: 'Merhaba %1, nasıl yardımcı olabilirim? AutoBook, muhasebe veya vergi hakkında sorabilirsiniz.',
+        companyPrefix: 'Şirket: %1',
+        welcomeStatus: 'Hoş geldiniz, %1',
+      },
+      ru: {
+        title: 'AutoBook Ассистент',
+        disclaimer: 'Контент, созданный ИИ, — только для справки. Проверяйте данные перед действиями.',
+        capture: 'Сделать снимок экрана',
+        ready: 'Готово',
+        requestRunning: 'Запрос выполняется...',
+        completed: 'Готово',
+        fileReady: 'Вложение готово',
+        textReady: 'Документ готов',
+        removed: 'Вложение удалено',
+        captureUnavailable: 'Снимок экрана недоступен',
+        captureFailed: 'Не удалось сделать снимок экрана',
+        loginRequired: 'Сначала войдите в AutoBook',
+        loginRequiredBody: 'Токен входа отсутствует или устарел. Войдите снова в клиент AutoBook.',
+        invalidToken: 'Сеанс истёк',
+        invalidTokenBody: 'Текущий токен больше не действителен. Войдите снова в клиент AutoBook.',
+        quotaError: 'Квота AI исчерпана',
+        quotaErrorBody: 'Запрос не выполнен. Проверьте ответ сервера или увеличьте квоту.',
+        unsupportedFile: 'Неподдерживаемый тип файла',
+        unsupportedFileBody: 'Выберите изображение, PDF или текстовый файл.',
+        fileTooLarge: 'Файл слишком большой (%1 байт)',
+        emptyLog: 'Ожидание ввода...',
+        emptyPreview: 'Нет вложения\nВы также можете перетащить файл сюда',
+        promptPlaceholder: 'Введите ваш вопрос здесь...',
+        send: 'Отправить',
+        close: 'Закрыть',
+        userLabel: 'Вы',
+        assistantLabel: 'AI-ассистент',
+        systemLabel: 'Система',
+        noCompany: 'Компания не выбрана',
+        greeting: 'Здравствуйте, %1! Чем я могу помочь? Вы можете спрашивать об AutoBook, бухгалтерии или налогах.',
+        companyPrefix: 'Компания: %1',
+        welcomeStatus: 'Добро пожаловать, %1',
+      },
+      et: {
+        title: 'AutoBook Assistent',
+        disclaimer: 'Tehisintellekti loodud sisu on vaid viiteline. Kontrolli andmeid enne tegutsemist.',
+        capture: 'Tee ekraanipilt',
+        ready: 'Valmis',
+        requestRunning: 'Päring on käimas...',
+        completed: 'Valmis',
+        fileReady: 'Manus on valmis',
+        textReady: 'Dokument on valmis',
+        removed: 'Manus eemaldatud',
+        captureUnavailable: 'Ekraanipilt pole saadaval',
+        captureFailed: 'Ekraanipilt ebaõnnestus',
+        loginRequired: 'Logi esmalt AutoBooki sisse',
+        loginRequiredBody: 'Sisselogimise luba puudub või on aegunud. Logi AutoBooki kliendis uuesti sisse.',
+        invalidToken: 'Sisselogimine aegus',
+        invalidTokenBody: 'Praegune luba ei ole enam kehtiv. Logi AutoBooki kliendis uuesti sisse.',
+        quotaError: 'AI kvoot on täis',
+        quotaErrorBody: 'Päring ebaõnnestus. Kontrollige serveri vastust või suurendage kvooti.',
+        unsupportedFile: 'Failitüüp pole toetatud',
+        unsupportedFileBody: 'Valige pilt, PDF või tekstipõhine fail.',
+        fileTooLarge: 'Fail on liiga suur (%1 baiti)',
+        emptyLog: 'Ootab sisendit...',
+        emptyPreview: 'Manust pole\nVõite ka faili siia lohistada',
+        promptPlaceholder: 'Kirjutage oma küsimus siia...',
+        send: 'Saada',
+        close: 'Sulge',
+        userLabel: 'Sina',
+        assistantLabel: 'AI-assistent',
+        systemLabel: 'Süsteem',
+        noCompany: 'Ettevõtet pole valitud',
+        greeting: 'Tere, %1! Kuidas saan aidata? Võite küsida AutoBooki, raamatupidamise või maksude kohta.',
+        companyPrefix: 'Ettevõte: %1',
+        welcomeStatus: 'Tere tulemast, %1',
+      },
+      fa: {
+        title: 'دستیار AutoBook',
+        disclaimer: 'محتوای تولید‌شده توسط هوش مصنوعی فقط جنبه مرجع دارد. پیش از اقدام، اطلاعات را بررسی کنید.',
+        capture: 'گرفتن تصویر صفحه',
+        ready: 'آماده',
+        requestRunning: 'درخواست در حال پردازش...',
+        completed: 'انجام شد',
+        fileReady: 'پیوست آماده است',
+        textReady: 'سند آماده است',
+        removed: 'پیوست حذف شد',
+        captureUnavailable: 'گرفتن تصویر صفحه در دسترس نیست',
+        captureFailed: 'گرفتن تصویر صفحه ناموفق بود',
+        loginRequired: 'ابتدا وارد AutoBook شوید',
+        loginRequiredBody: 'توکن ورود موجود نیست یا منقضی شده است. دوباره در برنامه AutoBook وارد شوید.',
+        invalidToken: 'ورود منقضی شد',
+        invalidTokenBody: 'توکن فعلی دیگر معتبر نیست. دوباره در برنامه AutoBook وارد شوید.',
+        quotaError: 'سهمیه هوش مصنوعی پر شده است',
+        quotaErrorBody: 'درخواست ناموفق بود. پاسخ سرور را بررسی کنید یا سهمیه را افزایش دهید.',
+        unsupportedFile: 'نوع فایل پشتیبانی نمی‌شود',
+        unsupportedFileBody: 'یک تصویر، PDF یا فایل متنی انتخاب کنید.',
+        fileTooLarge: 'فایل بیش‌ازحد بزرگ است (%1 بایت)',
+        emptyLog: 'در انتظار ورودی...',
+        emptyPreview: 'بدون پیوست\nهمچنین می‌توانید فایلی را اینجا رها کنید',
+        promptPlaceholder: 'سؤال خود را اینجا بنویسید...',
+        send: 'ارسال',
+        close: 'بستن',
+        userLabel: 'شما',
+        assistantLabel: 'دستیار هوش مصنوعی',
+        systemLabel: 'سیستم',
+        noCompany: 'شرکتی انتخاب نشده است',
+        greeting: 'سلام %1، چطور می‌توانم کمک کنم؟ می‌توانید درباره AutoBook، حسابداری یا مالیات بپرسید.',
+        companyPrefix: 'شرکت: %1',
+        welcomeStatus: 'خوش آمدید، %1',
+      },
+      th: {
+        title: 'ผู้ช่วย AutoBook',
+        disclaimer: 'เนื้อหาที่สร้างโดย AI ใช้เพื่อการอ้างอิงเท่านั้น โปรดตรวจสอบข้อมูลก่อนดำเนินการ',
+        capture: 'จับภาพหน้าจอ',
+        ready: 'พร้อม',
+        requestRunning: 'กำลังดำเนินการตามคำขอ...',
+        completed: 'เสร็จสิ้น',
+        fileReady: 'ไฟล์แนบพร้อมแล้ว',
+        textReady: 'เอกสารพร้อมแล้ว',
+        removed: 'ลบไฟล์แนบแล้ว',
+        captureUnavailable: 'ไม่สามารถจับภาพหน้าจอได้',
+        captureFailed: 'จับภาพหน้าจอไม่สำเร็จ',
+        loginRequired: 'กรุณาเข้าสู่ระบบ AutoBook ก่อน',
+        loginRequiredBody: 'โทเค็นเข้าสู่ระบบหายไปหรือหมดอายุ กรุณาเข้าสู่ระบบอีกครั้งในไคลเอนต์ AutoBook',
+        invalidToken: 'เซสชันหมดอายุ',
+        invalidTokenBody: 'โทเค็นปัจจุบันไม่ถูกต้องแล้ว กรุณาเข้าสู่ระบบอีกครั้งในไคลเอนต์ AutoBook',
+        quotaError: 'โควต้า AI เต็ม',
+        quotaErrorBody: 'คำขอล้มเหลว โปรดตรวจสอบการตอบกลับของเซิร์ฟเวอร์หรือเพิ่มโควต้า',
+        unsupportedFile: 'ไม่รองรับประเภทไฟล์นี้',
+        unsupportedFileBody: 'โปรดเลือกรูปภาพ PDF หรือไฟล์ข้อความ',
+        fileTooLarge: 'ไฟล์ใหญ่เกินไป (%1 ไบต์)',
+        emptyLog: 'กำลังรอข้อมูล...',
+        emptyPreview: 'ไม่มีไฟล์แนบ\nคุณสามารถลากไฟล์มาวางที่นี่ได้เช่นกัน',
+        promptPlaceholder: 'พิมพ์คำถามของคุณที่นี่...',
+        send: 'ส่ง',
+        close: 'ปิด',
+        userLabel: 'คุณ',
+        assistantLabel: 'ผู้ช่วย AI',
+        systemLabel: 'ระบบ',
+        noCompany: 'ยังไม่ได้เลือกบริษัท',
+        greeting: 'สวัสดี %1 มีอะไรให้ช่วยไหม คุณสามารถถามเกี่ยวกับ AutoBook การบัญชี หรือภาษีได้',
+        companyPrefix: 'บริษัท: %1',
+        welcomeStatus: 'ยินดีต้อนรับ %1',
+      },
+      uk: {
+        title: 'Помічник AutoBook',
+        disclaimer: 'Вміст, створений ШІ, має довідковий характер. Перевірте інформацію перед діями.',
+        capture: 'Знімок екрана',
+        ready: 'Готово',
+        requestRunning: 'Обробка запиту...',
+        completed: 'Завершено',
+        fileReady: 'Вкладення готове',
+        textReady: 'Документ готовий',
+        removed: 'Вкладення видалено',
+        captureUnavailable: 'Знімок екрана недоступний',
+        captureFailed: 'Не вдалося зробити знімок екрана',
+        loginRequired: 'Спочатку увійдіть в AutoBook',
+        loginRequiredBody: 'Токен входу відсутній або прострочений. Увійдіть у клієнті AutoBook знову.',
+        invalidToken: 'Сеанс завершився',
+        invalidTokenBody: 'Поточний токен недійсний. Увійдіть у клієнті AutoBook знову.',
+        quotaError: 'Ліміт ШІ вичерпано',
+        quotaErrorBody: 'Запит не виконано. Перевірте відповідь сервера або ліміт використання.',
+        unsupportedFile: 'Непідтримуваний тип файлу',
+        unsupportedFileBody: 'Виберіть зображення, PDF або текстовий файл',
+        fileTooLarge: 'Файл завеликий (%1 байтів)',
+        emptyLog: 'Очікування даних...',
+        emptyPreview: 'Немає вкладень\nМожна перетягнути файл сюди',
+        promptPlaceholder: 'Введіть запитання тут...',
+        send: 'Надіслати',
+        close: 'Закрити',
+        userLabel: 'Ви',
+        assistantLabel: 'ШІ-помічник',
+        systemLabel: 'Система',
+        noCompany: 'Підприємство не вибрано',
+        greeting: 'Вітаю, %1! Чим можу допомогти? Запитуйте про AutoBook, облік або податки.',
+        companyPrefix: 'Підприємство: %1',
+        welcomeStatus: 'Ласкаво просимо, %1',
+      },
+      vi: {
+        title: 'Trợ lý AutoBook',
+        disclaimer: 'Nội dung do AI tạo chỉ mang tính tham khảo, vui lòng kiểm tra thông tin trước khi thực hiện.',
+        capture: 'Chụp màn hình',
+        ready: 'Sẵn sàng',
+        requestRunning: 'Đang xử lý yêu cầu...',
+        completed: 'Hoàn tất',
+        fileReady: 'Tệp đính kèm đã sẵn sàng',
+        textReady: 'Tài liệu đã sẵn sàng',
+        removed: 'Đã xóa tệp đính kèm',
+        captureUnavailable: 'Không thể chụp màn hình',
+        captureFailed: 'Chụp màn hình thất bại',
+        loginRequired: 'Vui lòng đăng nhập AutoBook trước',
+        loginRequiredBody: 'Mã đăng nhập bị thiếu hoặc đã hết hạn. Vui lòng đăng nhập lại trong máy khách AutoBook.',
+        invalidToken: 'Phiên đã hết hạn',
+        invalidTokenBody: 'Mã hiện tại không còn hợp lệ. Vui lòng đăng nhập lại trong máy khách AutoBook.',
+        quotaError: 'Đã hết hạn mức AI',
+        quotaErrorBody: 'Yêu cầu thất bại. Hãy kiểm tra phản hồi của máy chủ hoặc hạn mức sử dụng.',
+        unsupportedFile: 'Loại tệp không được hỗ trợ',
+        unsupportedFileBody: 'Vui lòng chọn hình ảnh, PDF hoặc tệp văn bản',
+        fileTooLarge: 'Tệp quá lớn (%1 byte)',
+        emptyLog: 'Đang chờ dữ liệu...',
+        emptyPreview: 'Không có tệp đính kèm\nBạn cũng có thể kéo thả tệp vào đây',
+        promptPlaceholder: 'Nhập câu hỏi của bạn ở đây...',
+        send: 'Gửi',
+        close: 'Đóng',
+        userLabel: 'Bạn',
+        assistantLabel: 'Trợ lý AI',
+        systemLabel: 'Hệ thống',
+        noCompany: 'Chưa chọn công ty',
+        greeting: 'Xin chào %1, tôi có thể giúp gì? Bạn có thể hỏi về AutoBook, kế toán hoặc thuế.',
+        companyPrefix: 'Công ty: %1',
+        welcomeStatus: 'Chào mừng, %1',
+      },
+    };
+
+    let currentLanguage = 'fi';
+    let fileUploadLimit = 200 * 1024;
+    let history = [];
+    let lastGreetingKey = '';
+    let baseStatus = '';
+    let requestPending = false;
+    let slowHintTimer = null;
+    let transientStatusActive = false;
+    let transientStatusTimer = null;
+
+    const closeButton = document.getElementById('close');
+    const captureButton = document.getElementById('capture');
+    const sendButton = document.getElementById('send');
+    const statusEl = document.getElementById('status');
+    const preview = document.getElementById('preview');
+    const addFile = document.getElementById('addFile');
+    const removeFile = document.getElementById('removeFile');
+    const fileInput = document.getElementById('fileInput');
+    const log = document.getElementById('log');
+    const promptInput = document.getElementById('prompt');
+    const creditsEl = document.getElementById('credits');
+
+    function creditsText(n) {
+      const L = { zh: '额度', en: 'Credits', fi: 'Kreditit', sv: 'Krediter',
+                  ru: 'Кредиты', et: 'Krediidid', tr: 'Kredi', fa: 'اعتبار', th: 'เครดิต',
+                  es: 'Créditos', vi: 'Tín dụng', uk: 'Кредити' };
+      return (L[lang()] || L.en) + ' ' + n;
+    }
+    function setCredits(n) {
+      if (!creditsEl) return;
+      if (typeof n === 'number' && n >= 0) {
+        creditsEl.textContent = creditsText(n);
+        creditsEl.style.display = '';
+      }
+    }
+    async function refreshCredits() {
+      if (!window.assistant || !window.assistant.getCredits) return;
+      try {
+        const c = await window.assistant.getCredits();
+        if (c && c.ok && c.enabled) setCredits(c.credits);
+      } catch (_) {}
+    }
+    window.__assistantAttachment = null;
+    window.__assistantTextAttachment = null;
+
+    function lang() {
+      return I18N[currentLanguage] ? currentLanguage : 'fi';
+    }
+
+    function t(key, ...args) {
+      let text = (I18N[lang()] && I18N[lang()][key]) || I18N.fi[key] || key;
+      args.forEach((value, index) => {
+        text = text.replace(`%${index + 1}`, value);
+      });
+      return text;
+    }
+
+    function normalizeLanguage(language) {
+      const value = String(language || '').trim().toLowerCase();
+      if (value.startsWith('zh')) return 'zh';
+      if (value.startsWith('en')) return 'en';
+      if (value.startsWith('sv')) return 'sv';
+      if (value.startsWith('tr')) return 'tr';
+      if (value.startsWith('ru')) return 'ru';
+      if (value.startsWith('et')) return 'et';
+      if (value.startsWith('fa')) return 'fa';
+      if (value.startsWith('th')) return 'th';
+      if (value.startsWith('es')) return 'es';
+      if (value.startsWith('vi')) return 'vi';
+      if (value.startsWith('uk')) return 'uk';
+      return 'fi';
+    }
+
+    function applyLanguage(language) {
+      currentLanguage = normalizeLanguage(language);
+      document.documentElement.lang = currentLanguage;
+      document.title = t('title');
+      document.getElementById('assistantTitle').textContent = t('title');
+      captureButton.textContent = t('capture');
+      sendButton.textContent = t('send');
+      closeButton.title = t('close');
+      const hb = document.getElementById('historyBtn');
+      const nb = document.getElementById('newChatBtn');
+      if (hb) hb.title = ct('history');
+      if (nb) nb.title = ct('newChat');
+      promptInput.placeholder = t('promptPlaceholder');
+      applyHelpLanguage();
+      showBaseStatus();
+      renderHistory();
+      refreshUserInfo();
+    }
+
+    function arrayBufferToBase64(buffer) {
+      let binary = '';
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return window.btoa(binary);
+    }
+
+    function setStatus(message) {
+      statusEl.textContent = message;
+    }
+
+    function showBaseStatus() {
+      setStatus(baseStatus || t('ready'));
+    }
+
+    function setBaseStatus(message) {
+      baseStatus = message || '';
+      if (!transientStatusActive) {
+        showBaseStatus();
+      }
+    }
+
+    function beginTransientStatus(message) {
+      if (transientStatusTimer) {
+        clearTimeout(transientStatusTimer);
+        transientStatusTimer = null;
+      }
+      transientStatusActive = true;
+      setStatus(message);
+    }
+
+    function endTransientStatus(message, delayMs = 2400) {
+      if (transientStatusTimer) {
+        clearTimeout(transientStatusTimer);
+      }
+      transientStatusActive = true;
+      setStatus(message);
+      transientStatusTimer = setTimeout(() => {
+        transientStatusTimer = null;
+        transientStatusActive = false;
+        showBaseStatus();
+      }, delayMs);
+    }
+
+    // The LLM emits **bold** markdown. Show emphasis as "double quotes" instead
+    // of raw asterisks (which look messy in the chat). If the model already put
+    // quotes inside the bold span, collapse them so we don't double up.
+    function formatBubbleText(raw) {
+      let text = String(raw == null ? '' : raw);
+      text = text.replace(/\*\*([\s\S]*?)\*\*/g, (_m, inner) =>
+        '"' + inner.replace(/^["']+|["']+$/g, '') + '"');
+      text = text.replace(/\*\*/g, '"'); // any leftover unpaired markers
+      return text;
+    }
+
+    // ---- Saved conversations ----
+    const CONV_TEXT = {
+      history: { zh: '历史对话', en: 'Conversations', fi: 'Keskustelut', sv: 'Konversationer', ru: 'Беседы', et: 'Vestlused', tr: 'Sohbetler', fa: 'گفتگوها', th: 'บทสนทนา', es: 'Conversaciones', vi: 'Cuộc trò chuyện', uk: "Розмови" },
+      newChat: { zh: '新对话', en: 'New conversation', fi: 'Uusi keskustelu', sv: 'Ny konversation', ru: 'Новая беседа', et: 'Uus vestlus', tr: 'Yeni sohbet', fa: 'گفتگوی جدید', th: 'บทสนทนาใหม่', es: 'Nueva conversación', vi: 'Cuộc trò chuyện mới', uk: "Нова розмова" },
+      empty: { zh: '还没有保存的对话', en: 'No saved conversations yet', fi: 'Ei tallennettuja keskusteluja', sv: 'Inga sparade konversationer ännu', ru: 'Сохранённых бесед пока нет', et: 'Salvestatud vestlusi pole veel', tr: 'Henüz kayıtlı sohbet yok', fa: 'هنوز گفتگوی ذخیره‌شده‌ای وجود ندارد', th: 'ยังไม่มีบทสนทนาที่บันทึกไว้', es: 'Aún no hay conversaciones guardadas', vi: 'Chưa có cuộc trò chuyện nào được lưu', uk: "Збережених розмов ще немає" },
+      noBook: { zh: '打开云端账套后才能保存对话', en: 'Open a cloud book to save conversations', fi: 'Avaa pilvikirjanpito tallentaaksesi keskusteluja', sv: 'Öppna en molnbokföring för att spara konversationer', ru: 'Откройте облачную бухгалтерию, чтобы сохранять беседы', et: 'Vestluste salvestamiseks ava pilveraamatupidamine', tr: 'Sohbetleri kaydetmek için bir bulut defteri açın', fa: 'برای ذخیره گفتگوها یک دفتر ابری باز کنید', th: 'เปิดสมุดบัญชีบนคลาวด์เพื่อบันทึกบทสนทนา', es: 'Abra una contabilidad en la nube para guardar conversaciones', vi: 'Mở sổ sách trên đám mây để lưu cuộc trò chuyện', uk: "Відкрийте хмарну книгу обліку, щоб зберігати розмови" },
+      loadFailed: { zh: '加载失败，请稍后再试', en: 'Could not load, please try again', fi: 'Lataus epäonnistui, yritä uudelleen', sv: 'Kunde inte läsa in, försök igen', ru: 'Не удалось загрузить, попробуйте ещё раз', et: 'Laadimine ebaõnnestus, proovi uuesti', tr: 'Yüklenemedi, lütfen tekrar deneyin', fa: 'بارگیری نشد، دوباره تلاش کنید', th: 'โหลดไม่สำเร็จ โปรดลองอีกครั้ง', es: 'No se pudo cargar, inténtelo de nuevo', vi: 'Không tải được, vui lòng thử lại', uk: "Не вдалося завантажити. Спробуйте ще раз" },
+      remove: { zh: '删除', en: 'Delete', fi: 'Poista', sv: 'Ta bort', ru: 'Удалить', et: 'Kustuta', tr: 'Sil', fa: 'حذف', th: 'ลบ', es: 'Eliminar', vi: 'Xóa', uk: "Видалити" },
+      confirmRemove: { zh: '删除这个对话？', en: 'Delete this conversation?', fi: 'Poistetaanko tämä keskustelu?', sv: 'Ta bort den här konversationen?', ru: 'Удалить эту беседу?', et: 'Kas kustutada see vestlus?', tr: 'Bu sohbet silinsin mi?', fa: 'این گفتگو حذف شود؟', th: 'ลบบทสนทนานี้หรือไม่', es: '¿Eliminar esta conversación?', vi: 'Xóa cuộc trò chuyện này?', uk: "Видалити цю розмову?" }
+    };
+    function ct(key) {
+      const m = CONV_TEXT[key] || {};
+      return m[lang()] || m.en || key;
+    }
+    let showingConversations = false;
+    let conversationList = null;   // null = loading, {error} or {items, current}
+
+    function formatConvDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      try {
+        return d.toLocaleString(currentLanguage, { dateStyle: 'short', timeStyle: 'short' });
+      } catch (_) {
+        return d.toISOString().slice(0, 16).replace('T', ' ');
+      }
+    }
+
+    function renderConversations() {
+      log.innerHTML = '';
+      const head = document.createElement('div');
+      head.className = 'conv-head';
+      head.textContent = ct('history');
+      log.appendChild(head);
+      if (!conversationList) {
+        const wait = document.createElement('div');
+        wait.className = 'conv-empty';
+        wait.textContent = t('requestRunning');
+        log.appendChild(wait);
+        return;
+      }
+      if (conversationList.error || !conversationList.items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'conv-empty';
+        empty.textContent = conversationList.error ? ct(conversationList.error) : ct('empty');
+        log.appendChild(empty);
+        return;
+      }
+      conversationList.items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'conv-item' + (item.id === conversationList.current ? ' current' : '');
+        const main = document.createElement('div');
+        main.className = 'conv-main';
+        const title = document.createElement('div');
+        title.className = 'conv-title';
+        title.textContent = item.title || '…';
+        const date = document.createElement('div');
+        date.className = 'conv-date';
+        date.textContent = formatConvDate(item.updated_at);
+        main.appendChild(title);
+        main.appendChild(date);
+        const del = document.createElement('button');
+        del.className = 'conv-del';
+        del.title = ct('remove');
+        del.textContent = '×';
+        del.addEventListener('click', (event) => {
+          event.stopPropagation();
+          deleteConversation(item.id);
+        });
+        row.addEventListener('click', () => openConversation(item.id));
+        row.appendChild(main);
+        row.appendChild(del);
+        log.appendChild(row);
+      });
+    }
+
+    function setConversationsView(show) {
+      showingConversations = show;
+      const btn = document.getElementById('historyBtn');
+      if (btn) btn.classList.toggle('active', show);
+      renderHistory();
+    }
+
+    async function showConversations() {
+      if (showingConversations) {
+        setConversationsView(false);
+        return;
+      }
+      conversationList = null;
+      setConversationsView(true);
+      try {
+        const res = await window.assistant.listConversations();
+        if (res && res.ok) {
+          conversationList = { items: res.conversations || [], current: res.current };
+        } else {
+          conversationList = { error: res && res.error === 'no_book' ? 'noBook' : 'loadFailed' };
+        }
+      } catch (_) {
+        conversationList = { error: 'loadFailed' };
+      }
+      if (showingConversations) renderHistory();
+    }
+
+    async function openConversation(id) {
+      if (requestPending) return;
+      let res = null;
+      try {
+        res = await window.assistant.openConversation(id);
+      } catch (_) {}
+      if (!res || !res.ok) {
+        endTransientStatus(ct('loadFailed'));
+        return;
+      }
+      history = (res.messages || [])
+        .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
+        .map((m) => ({ role: m.role === 'user' ? 'You' : 'Assistant', text: m.content || '', ts: Date.parse(m.at) || Date.now() }));
+      setConversationsView(false);
+    }
+
+    async function deleteConversation(id) {
+      if (!window.confirm(ct('confirmRemove'))) return;
+      let res = null;
+      try {
+        res = await window.assistant.deleteConversation(id);
+      } catch (_) {}
+      if (!res || !res.ok) {
+        endTransientStatus(ct('loadFailed'));
+        return;
+      }
+      if (res.wasCurrent) history = [];
+      if (conversationList && conversationList.items) {
+        conversationList.items = conversationList.items.filter((x) => x.id !== id);
+        if (res.wasCurrent) conversationList.current = 'new';
+      }
+      renderHistory();
+    }
+
+    async function startNewConversation() {
+      if (requestPending) return;
+      try {
+        await window.assistant.newConversation();
+      } catch (_) {}
+      history = [];
+      setConversationsView(false);
+      promptInput.focus();
+    }
+
+    function renderHistory() {
+      if (showingConversations) {
+        renderConversations();
+        return;
+      }
+      log.innerHTML = '';
+
+      // Disclaimer is the first, always-present message (initial default output).
+      const disc = document.createElement('div');
+      disc.className = 'bubble system';
+      disc.textContent = t('disclaimer');
+      log.appendChild(disc);
+
+      history.forEach((item) => {
+        if (item.role === 'Docs') {
+          log.appendChild(renderDocsCard(item));
+          return;
+        }
+        const isUser = item.role === 'You';
+        const isSystem = item.role === 'System';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble ' + (isSystem ? 'system' : isUser ? 'user' : 'ai');
+
+        if (!isSystem) {
+          let label = item.role;
+          if (label === 'You') label = t('userLabel');
+          else if (label === 'Assistant') label = t('assistantLabel');
+          const who = document.createElement('div');
+          who.className = 'who';
+          who.textContent = label;
+          bubble.appendChild(who);
+        }
+
+        const body = document.createElement('div');
+        body.textContent = formatBubbleText(item.text); // ** -> "quotes"; textContent is XSS-safe
+        bubble.appendChild(body);
+        appendSources(bubble, item);
+
+        log.appendChild(bubble);
+      });
+
+      if (requestPending) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble ai typing';
+        const who = document.createElement('div');
+        who.className = 'who';
+        who.textContent = t('assistantLabel');
+        bubble.appendChild(who);
+        const dots = document.createElement('div');
+        dots.className = 'typing-dots';
+        dots.innerHTML = '<span></span><span></span><span></span>';
+        bubble.appendChild(dots);
+        const hint = document.createElement('div');
+        hint.className = 'typing-hint';
+        hint.id = 'typingHint';
+        bubble.appendChild(hint);
+        log.appendChild(bubble);
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // Toggle the in-flight state: typing bubble, disabled send button, and a
+    // reassurance line if the answer takes unusually long.
+    function setPending(pending) {
+      requestPending = pending;
+      sendButton.disabled = pending;
+      if (slowHintTimer) {
+        clearTimeout(slowHintTimer);
+        slowHintTimer = null;
+      }
+      renderHistory();
+      if (pending) {
+        slowHintTimer = setTimeout(() => {
+          slowHintTimer = null;
+          const hint = document.getElementById('typingHint');
+          if (!hint) return;
+          const L = { zh: '仍在处理，请稍候…', en: 'Still working, please wait…',
+                      fi: 'Käsitellään yhä, odota hetki…', sv: 'Arbetar fortfarande, vänta…',
+                      ru: 'Всё ещё обрабатывается, подождите…', et: 'Töötlen endiselt, palun oota…',
+                      tr: 'Hâlâ işleniyor, lütfen bekleyin…',
+                      fa: 'هنوز در حال پردازش است، لطفاً صبر کنید…',
+                      th: 'ยังคงดำเนินการอยู่ โปรดรอสักครู่…',
+                      es: 'Todavía procesando, espera un momento…',
+                      vi: 'Vẫn đang xử lý, vui lòng chờ…' };
+          hint.textContent = L[lang()] || L.en;
+          log.scrollTop = log.scrollHeight;
+        }, 15000);
+      }
+    }
+
+    // ---- Ohjeet ensin -------------------------------------------------------
+    // Kysymys haetaan ensin ohjesivuilta (maksuton). Tekoäly vasta "Kysy
+    // tekoälyltä" -painikkeesta; ilman osumia kysytään suoraan.
+    const DOCS_TEXT = {
+      label:    { zh: '相关说明', en: 'Related help', fi: 'Aiheeseen liittyvät ohjeet', sv: 'Relaterad hjälp', es: 'Ayuda relacionada', et: 'Seotud juhendid', ru: 'Похожие справки', th: 'คู่มือที่เกี่ยวข้อง', tr: 'İlgili yardım', fa: 'راهنمای مرتبط', vi: 'Hướng dẫn liên quan' },
+      intro:    { zh: '先看看这些说明，可能已经有答案：', en: 'These help pages may already answer it:', fi: 'Nämä ohjeet saattavat jo vastata kysymykseen:', sv: 'De här hjälpsidorna kanske redan svarar på frågan:', es: 'Estas páginas de ayuda quizá ya lo respondan:', et: 'Need juhendid võivad juba vastuse anda:', ru: 'Возможно, ответ уже есть в этих справках:', th: 'คู่มือเหล่านี้อาจมีคำตอบอยู่แล้ว:', tr: 'Bu yardım sayfaları soruyu zaten yanıtlıyor olabilir:', fa: 'شاید این راهنماها پاسخ را داشته باشند:', vi: 'Các hướng dẫn này có thể đã có câu trả lời:' },
+      askAi:    { zh: '问 AI', en: 'Ask AI', fi: 'Kysy tekoälyltä', sv: 'Fråga AI', es: 'Preguntar a la IA', et: 'Küsi tehisintellektilt', ru: 'Спросить ИИ', th: 'ถาม AI', tr: 'Yapay zekâya sor', fa: 'از هوش مصنوعی بپرس', vi: 'Hỏi AI' },
+      askNote:  { zh: '看说明不花钱，问 AI 才会计次', en: 'Reading help is free; only asking AI counts', fi: 'Ohjeiden lukeminen on maksutonta; vain tekoälyn kysyminen lasketaan', sv: 'Hjälpen är gratis; bara AI-frågor räknas', es: 'Leer la ayuda es gratis; solo cuenta preguntar a la IA', et: 'Juhendite lugemine on tasuta; arvestatakse ainult AI küsimusi', ru: 'Справка бесплатна; учитываются только вопросы ИИ', th: 'อ่านคู่มือฟรี นับเฉพาะการถาม AI', tr: 'Yardımı okumak ücretsizdir; yalnızca yapay zekâ soruları sayılır', fa: 'خواندن راهنما رایگان است؛ فقط پرسش از هوش مصنوعی شمرده می‌شود', vi: 'Đọc hướng dẫn miễn phí; chỉ hỏi AI mới bị tính' },
+      useBook:  { zh: '结合我的账套数据回答', en: 'Answer using my book data', fi: 'Vastaa kirjanpitoni tietojen pohjalta', sv: 'Svara utifrån min bokföring', es: 'Responder con los datos de mi contabilidad', et: 'Vasta minu raamatupidamise andmete põhjal', ru: 'Ответить по данным моей бухгалтерии', th: 'ตอบโดยใช้ข้อมูลสมุดบัญชีของฉัน', tr: 'Defterimin verileriyle yanıtla', fa: 'با داده‌های دفتر من پاسخ بده', vi: 'Trả lời dựa trên dữ liệu sổ của tôi' },
+      cached:   { zh: '（已有答案，未计次）', en: '(saved answer, not counted)', fi: '(tallennettu vastaus, ei laskettu)', sv: '(sparat svar, räknas inte)', es: '(respuesta guardada, no cuenta)', et: '(salvestatud vastus, ei arvestata)', ru: '(сохранённый ответ, не учитывается)', th: '(คำตอบที่บันทึกไว้ ไม่นับ)', tr: '(kayıtlı yanıt, sayılmaz)', fa: '(پاسخ ذخیره‌شده، شمرده نمی‌شود)', vi: '(câu trả lời đã lưu, không tính)' },
+      sources:  { zh: '详见：', en: 'See:', fi: 'Katso:', sv: 'Se:', es: 'Ver:', et: 'Vaata:', ru: 'См.:', uk: 'Див.:', th: 'ดู:', tr: 'Bkz.:', fa: 'ببینید:', vi: 'Xem:' },
+      trialSources: { zh: '试用版只显示相关的帮助页。', en: 'The trial version shows only the related help pages.', fi: 'Kokeiluversio näyttää vain aiheeseen liittyvät ohjesivut.', sv: 'Provversionen visar bara relaterade hjälpsidor.', es: 'La versión de prueba solo muestra las páginas de ayuda relacionadas.', et: 'Prooviversioon näitab ainult seotud abilehti.', ru: 'В пробной версии показываются только связанные страницы справки.', uk: 'Пробна версія показує лише пов’язані сторінки довідки.', th: 'รุ่นทดลองแสดงเฉพาะหน้าช่วยเหลือที่เกี่ยวข้อง', tr: 'Deneme sürümü yalnızca ilgili yardım sayfalarını gösterir.', fa: 'نسخه آزمایشی فقط صفحات راهنمای مرتبط را نشان می‌دهد.', vi: 'Bản dùng thử chỉ hiển thị các trang trợ giúp liên quan.' },
+      noSources: { zh: '没有找到相关的帮助页。', en: 'No related help pages were found.', fi: 'Aiheeseen liittyviä ohjesivuja ei löytynyt.', sv: 'Inga relaterade hjälpsidor hittades.', es: 'No se encontraron páginas de ayuda relacionadas.', et: 'Seotud abilehti ei leitud.', ru: 'Связанные страницы справки не найдены.', uk: 'Пов’язаних сторінок довідки не знайдено.', th: 'ไม่พบหน้าช่วยเหลือที่เกี่ยวข้อง', tr: 'İlgili yardım sayfası bulunamadı.', fa: 'صفحه راهنمای مرتبطی پیدا نشد.', vi: 'Không tìm thấy trang trợ giúp liên quan.' }
+    };
+    function dt(key) { const m = DOCS_TEXT[key] || {}; return m[lang()] || m.en || key; }
+
+    // Ohjesivu avautuu Ohjeaiheet-välilehdelle paneelin sisään (ei erillistä ikkunaa)
+    async function openHelpPage(src, title) {
+      if (!src || !src.page || !window.assistant) return;
+      let url = '';
+      try {
+        if (window.assistant.helpUrl) url = String(await window.assistant.helpUrl({ page: src.page }) || '');
+      } catch (_) {}
+      if (!url) {
+        if (window.assistant.openHelp)
+          window.assistant.openHelp({ page: src.page, lang: src.lang || '' }).catch(() => {});
+        return;
+      }
+      if (activeTab !== 'help') await setTab('help');
+      document.getElementById('helpReaderTitle').textContent = title || '';
+      document.getElementById('helpFrame').src = url;
+      document.body.classList.add('help-reading');
+    }
+    function closeHelpPage() {
+      document.body.classList.remove('help-reading');
+      document.getElementById('helpFrame').src = 'about:blank';
+    }
+
+    function appendSources(bubble, item) {
+      if (!Array.isArray(item.sources) || !item.sources.length) return;
+      const row = document.createElement('div');
+      row.className = 'sources';
+      const lbl = document.createElement('span');
+      lbl.className = 'docs-note';
+      lbl.textContent = dt('sources');
+      row.appendChild(lbl);
+      item.sources.forEach((src) => {
+        if (!src || !src.page) return;
+        const chip = document.createElement('span');
+        chip.className = 'source-chip';
+        chip.textContent = src.title || src.page;
+        chip.addEventListener('click', () => openHelpPage(src));
+        row.appendChild(chip);
+      });
+      if (item.cached) {
+        const c = document.createElement('span');
+        c.className = 'docs-note';
+        c.textContent = dt('cached');
+        row.appendChild(c);
+      }
+      bubble.appendChild(row);
+      if (item.question && !item.bookAsked) {
+        const acts = document.createElement('div');
+        acts.className = 'docs-actions';
+        const b = document.createElement('button');
+        b.className = 'secondary';
+        b.textContent = dt('useBook');
+        b.disabled = requestPending;
+        b.addEventListener('click', () => { item.bookAsked = true; askFull(item.question); });
+        acts.appendChild(b);
+        bubble.appendChild(acts);
+      }
+    }
+
+    function renderDocsCard(item) {
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble docs';
+      const who = document.createElement('div');
+      who.className = 'who';
+      who.textContent = dt('label');
+      bubble.appendChild(who);
+      const intro = document.createElement('div');
+      intro.className = 'docs-note';
+      intro.textContent = dt('intro');
+      bubble.appendChild(intro);
+      item.results.slice(0, 3).forEach((r) => {
+        const hit = document.createElement('div');
+        hit.className = 'docs-hit';
+        const title = document.createElement('div');
+        title.className = 'docs-title';
+        title.textContent = r.title || r.page;
+        title.addEventListener('click', () => openHelpPage(r));
+        hit.appendChild(title);
+        if (r.snippet) {
+          const sn = document.createElement('div');
+          sn.className = 'docs-snippet';
+          sn.textContent = r.snippet;
+          hit.appendChild(sn);
+        }
+        bubble.appendChild(hit);
+      });
+      if (!item.asked) {
+        const acts = document.createElement('div');
+        acts.className = 'docs-actions';
+        const ask = document.createElement('button');
+        ask.textContent = dt('askAi');
+        ask.disabled = requestPending;
+        ask.addEventListener('click', () => askFromDocs(item));
+        acts.appendChild(ask);
+        const note = document.createElement('span');
+        note.className = 'docs-note';
+        note.textContent = dt('askNote');
+        acts.appendChild(note);
+        bubble.appendChild(acts);
+      }
+      return bubble;
+    }
+
+    async function askFromDocs(item) {
+      if (requestPending) return;
+      item.asked = true;
+      beginTransientStatus(t('requestRunning'));
+      setPending(true);
+      let r = null;
+      try {
+        if (window.assistant && window.assistant.docsAnswer)
+          r = await window.assistant.docsAnswer({ question: item.question });
+      } catch (_) {
+        r = null;
+      } finally {
+        setPending(false);
+      }
+      // Ohjekysymysten raja täynnä: kerrotaan odotusaika eikä siirrytä
+      // maksulliseen tekoälykysymykseen huomaamatta
+      if (r && r.status === 429 && /docs_answer_rate_limited/.test(r.body || '')) {
+        let sek = 0;
+        try { const b = JSON.parse(r.body || '{}'); sek = Number(b.retryAfterSeconds || (b.detail && b.detail.retryAfterSeconds) || 0); } catch (_) {}
+        const min = Math.max(1, Math.ceil(sek / 60));
+        const R = { zh: '帮助问答次数太多，请 %1 分钟后再试。', en: 'Too many help questions. Please try again in %1 min.',
+          fi: 'Liian monta ohjekysymystä. Yritä uudelleen %1 min kuluttua.', sv: 'För många hjälpfrågor. Försök igen om %1 min.',
+          es: 'Demasiadas preguntas de ayuda. Inténtelo de nuevo en %1 min.', et: 'Liiga palju abiküsimusi. Proovi uuesti %1 min pärast.',
+          ru: 'Слишком много вопросов к справке. Повторите через %1 мин.', uk: 'Забагато запитань до довідки. Спробуйте через %1 хв.',
+          tr: 'Çok fazla yardım sorusu. %1 dk sonra tekrar deneyin.', fa: 'تعداد پرسش‌های راهنما زیاد است. %1 دقیقه دیگر دوباره امتحان کنید.',
+          th: 'ถามคำถามช่วยเหลือมากเกินไป โปรดลองอีกครั้งใน %1 นาที', vi: 'Quá nhiều câu hỏi trợ giúp. Vui lòng thử lại sau %1 phút.' };
+        addHistory('System', (R[lang()] || R.en).replace('%1', String(min)));
+        endTransientStatus('', 2000);
+        return;
+      }
+      // Kokeilu / paikallinen kirjanpito: ei tekoälyn vastausta, vain ohjesivut
+      if (r && r.ok && r.aiDisabled && !r.answer) {
+        const lahteet = Array.isArray(r.sources) ? r.sources : [];
+        history.push({ role: 'Assistant', ts: Date.now(), question: item.question,
+                       text: lahteet.length ? dt('trialSources') : dt('noSources'),
+                       sources: lahteet });
+        renderHistory();
+        endTransientStatus(t('completed'));
+        return;
+      }
+      if (r && r.ok && r.covered !== false && r.answer) {
+        history.push({ role: 'Assistant', text: r.answer, ts: Date.now(),
+                       sources: Array.isArray(r.sources) ? r.sources : [],
+                       cached: !!r.cached, question: item.question });
+        renderHistory();
+        endTransientStatus(t('completed'));
+        return;
+      }
+      // Ohjeet eivät kattaneet kysymystä (tai haku epäonnistui): tavallinen kysymys
+      await askFull(item.question);
+    }
+
+    // ---- Ohjeaiheet-välilehti ------------------------------------------------
+    // Ohjesivut aiheittain. Käännökset järjestyksessä HELP_LANGS; puuttuva kieli
+    // -> englanti -> suomi. Sivu avautuu ohjeikkunaan käyttöliittymän kielellä.
+    const HELP_LANGS = ['fi', 'sv', 'en', 'zh', 'tr', 'ru', 'et', 'fa', 'th', 'es', 'vi', 'uk'];
+    const HELP_TEXT = {
+      tabChat: 'Keskustelu|Chatt|Chat|对话|Sohbet|Чат|Vestlus|گفتگو|แชท|Chat|Trò chuyện|Чат',
+      tabHelp: 'Ohjeaiheet|Hjälpämnen|Help topics|帮助主题|Yardım konuları|Разделы справки|Abiteemad|موضوعات راهنما|หัวข้อช่วยเหลือ|Temas de ayuda|Chủ đề trợ giúp|Розділи довідки',
+      back: '← Takaisin|← Tillbaka|← Back|← 返回|← Geri|← Назад|← Tagasi|← بازگشت|← กลับ|← Volver|← Quay lại|← Назад',
+      filter: 'Suodata aiheita...|Filtrera ämnen...|Filter topics...|筛选主题...|Konuları filtrele...|Фильтр разделов...|Filtreeri teemasid...|فیلتر موضوعات...|กรองหัวข้อ...|Filtrar temas...|Lọc chủ đề...|Фільтр розділів...',
+      here: 'Ohje nykyiseen näkymään|Hjälp för aktuell vy|Help for the current view|当前页面的帮助|Geçerli görünüm için yardım|Справка по текущему экрану|Praeguse vaate juhend|راهنمای صفحه فعلی|ความช่วยเหลือสำหรับหน้านี้|Ayuda de la vista actual|Trợ giúp cho màn hình hiện tại|Довідка для поточного екрана',
+      open: 'Avaa|Öppna|Open|打开|Aç|Открыть|Ava|باز کردن|เปิด|Abrir|Mở|Відкрити',
+      noMatch: 'Ei osumia|Inga träffar|No matching topics|没有匹配的主题|Eşleşen konu yok|Ничего не найдено|Vasteid pole|موردی یافت نشد|ไม่พบหัวข้อที่ตรงกัน|No hay temas coincidentes|Không có chủ đề phù hợp|Нічого не знайдено'
+    };
+    const HELP_TOPICS = [
+      { id: 'aloittaminen', title: 'Aloittaminen|Kom igång|Getting started|入门|Başlarken|Начало работы|Alustamine|شروع کار|เริ่มต้นใช้งาน|Primeros pasos|Bắt đầu|Початок роботи', topics: [
+        ['aloittaminen/uusi', 'Uuden kirjanpidon aloittaminen|Starta en ny bokföring|Creating a new book|新建账套|Yeni defter oluşturma|Создание новой бухгалтерии|Uue raamatupidamise loomine|ایجاد دفتر جدید|การสร้างสมุดบัญชีใหม่|Crear una nueva contabilidad|Tạo sổ sách mới|Створення нової бухгалтерії'],
+        ['aloittaminen/pilvi', 'Kirjanpidon siirto pilveen|Flytta bokföringen till molnet|Moving a book to the cloud|将账套迁移到云端|Defteri buluta taşıma|Перенос бухгалтерии в облако|Raamatupidamise viimine pilve|انتقال دفتر به ابر|การย้ายสมุดบัญชีไปยังคลาวด์|Trasladar la contabilidad a la nube|Chuyển sổ sách lên đám mây|Перенесення бухгалтерії в хмару'],
+        ['aloittaminen/kitupiikki', 'Tuonti Kitupiikistä|Import från Kitupiikki|Importing from Kitupiikki|从 Kitupiikki 导入|Kitupiikki\'den içe aktarma|Импорт из Kitupiikki|Import Kitupiikist|وارد کردن از Kitupiikki|การนำเข้าจาก Kitupiikki|Importar desde Kitupiikki|Nhập từ Kitupiikki|Імпорт з Kitupiikki'],
+        ['toimisto/alustaminen', 'Asiakkaan kirjanpidon alustaminen (tilitoimisto)|Initiera en kunds bokföring (byrå)|Setting up a client\'s book (accounting office)|为客户初始化账套（会计事务所）|Müşteri defterini kurma (muhasebe bürosu)|Настройка бухгалтерии клиента (бухгалтерская фирма)|Kliendi raamatupidamise seadistamine (raamatupidamisbüroo)|راه‌اندازی دفتر مشتری (دفتر حسابداری)|การตั้งค่าสมุดบัญชีของลูกค้า (สำนักงานบัญชี)|Configurar la contabilidad de un cliente (asesoría)|Thiết lập sổ sách cho khách hàng (văn phòng kế toán)|Налаштування бухгалтерії клієнта (бухгалтерська фірма)'],
+        ['asetukset/tilinavaus', 'Tilinavaus|Ingående balans|Opening balances|期初余额|Açılış bakiyeleri|Начальные остатки|Algsaldod|مانده‌های افتتاحیه|ยอดยกมา|Saldos de apertura|Số dư đầu kỳ|Початкові залишки'],
+        ['asetukset/tilinavaus/procountor', 'Tilinavaus Procountorista|Ingående balans från Procountor|Opening balances from Procountor|从 Procountor 导入期初余额|Procountor\'dan açılış bakiyeleri|Начальные остатки из Procountor|Algsaldod Procountorist|مانده‌های افتتاحیه از Procountor|ยอดยกมาจาก Procountor|Saldos de apertura desde Procountor|Số dư đầu kỳ từ Procountor|Початкові залишки з Procountor']
+      ] },
+      { id: 'kirjaus', title: 'Kirjaaminen|Bokföring|Bookkeeping|记账|Kayıt|Проводки|Kirjendamine|ثبت اسناد|การบันทึกบัญชี|Contabilización|Ghi sổ|Проведення', topics: [
+        ['kirjaus/tiliote', 'Tiliotteen kirjaaminen|Bokföra kontoutdrag|Bank statements|银行对账单记账|Banka ekstreleri|Банковские выписки|Pangaväljavõtted|صورت‌حساب بانکی|รายการเดินบัญชีธนาคาร|Extractos bancarios|Sao kê ngân hàng|Банківські виписки'],
+        ['kirjaus/tuonti', 'Tositteiden tuonti|Import av verifikat|Importing documents|导入凭证|Belgeleri içe aktarma|Импорт документов|Dokumentide import|وارد کردن اسناد|การนำเข้าเอกสาร|Importar documentos|Nhập chứng từ|Імпорт документів'],
+        ['kirjaus/alv', 'Arvonlisävero kirjauksissa|Moms i bokföringen|VAT in entries|记账中的增值税|Kayıtlarda KDV|НДС в проводках|Käibemaks kirjetes|مالیات بر ارزش افزوده در ثبت‌ها|ภาษีมูลค่าเพิ่มในการบันทึก|IVA en los asientos|Thuế GTGT trong bút toán|ПДВ у проведеннях'],
+        ['kirjaus/jaksotus', 'Jaksotus|Periodisering|Accruals|跨期分摊|Tahakkuklar|Начисления по периодам|Perioodistamine|تخصیص دوره‌ای|การตั้งค้างรับค้างจ่าย|Periodificación|Phân bổ theo kỳ|Нарахування за періодами'],
+        ['kirjaus/muut', 'Muut tositteet|Övriga verifikat|Other vouchers|其他凭证|Diğer belgeler|Прочие документы|Muud dokumendid|سایر اسناد|เอกสารอื่น ๆ|Otros comprobantes|Chứng từ khác|Інші документи']
+      ] },
+      { id: 'laskutus', title: 'Laskutus|Fakturering|Invoicing|开票|Faturalama|Выставление счетов|Arveldus|صدور فاکتور|การออกใบแจ้งหนี้|Facturación|Lập hóa đơn|Виставлення рахунків', topics: [
+        ['laskutus/rekisteri', 'Asiakkaat ja toimittajat|Kunder och leverantörer|Customers and suppliers|客户与供应商|Müşteriler ve tedarikçiler|Клиенты и поставщики|Kliendid ja tarnijad|مشتریان و تأمین‌کنندگان|ลูกค้าและผู้ขาย|Clientes y proveedores|Khách hàng và nhà cung cấp|Клієнти та постачальники'],
+        ['laskutus/tuotteet', 'Tuotteet|Produkter|Products|产品|Ürünler|Товары|Tooted|محصولات|สินค้า|Productos|Sản phẩm|Товари'],
+        ['laskutus/vakioviitteet', 'Vakioviitteet|Standardreferenser|Standard references|固定参考号|Sabit referanslar|Постоянные референсы|Püsiviitenumbrid|شماره‌های مرجع ثابت|เลขอ้างอิงประจำ|Referencias fijas|Số tham chiếu cố định|Постійні референси'],
+        ['asetukset/verkkolasku', 'Verkkolaskut|E-fakturor|E-invoices|电子发票|E-faturalar|Электронные счета|E-arved|فاکتورهای الکترونیکی|ใบแจ้งหนี้อิเล็กทรอนิกส์|Facturas electrónicas|Hóa đơn điện tử|Електронні рахунки'],
+        ['asetukset/bannerit', 'Laskujen bannerit|Fakturabanderoller|Invoice banners|发票横幅|Fatura afişleri|Баннеры счетов|Arvete bännerid|بنرهای فاکتور|แบนเนอร์ใบแจ้งหนี้|Banners de facturas|Biểu ngữ hóa đơn|Банери рахунків']
+      ] },
+      { id: 'alv', title: 'Arvonlisävero|Moms|VAT|增值税|KDV|НДС|Käibemaks|مالیات بر ارزش افزوده|ภาษีมูลค่าเพิ่ม|IVA|Thuế GTGT|ПДВ', topics: [
+        ['alv/ilmoitus', 'Arvonlisäveroilmoitus|Momsdeklaration|VAT return|增值税申报|KDV beyannamesi|Декларация по НДС|Käibedeklaratsioon|اظهارنامه مالیات بر ارزش افزوده|แบบแสดงรายการภาษีมูลค่าเพิ่ม|Declaración de IVA|Tờ khai thuế GTGT|Декларація з ПДВ'],
+        ['alv/maksuperusteinen', 'Maksuperusteinen arvonlisävero|Kontantmetoden för moms|Cash-based VAT|收付实现制增值税|Nakit esaslı KDV|НДС кассовым методом|Kassapõhine käibemaks|مالیات بر ارزش افزوده نقدی|ภาษีมูลค่าเพิ่มตามเกณฑ์เงินสด|IVA de caja|Thuế GTGT theo phương pháp thực thu|ПДВ касовим методом'],
+        ['alv/varmenne', 'Verohallinnon varmenne|Skatteförvaltningens certifikat|Tax Administration certificate|税务局证书|Vergi idaresi sertifikası|Сертификат налоговой службы|Maksuhalduri sertifikaat|گواهی اداره مالیات|ใบรับรองของกรมสรรพากร|Certificado de la Administración Tributaria|Chứng thư của cơ quan thuế|Сертифікат податкової служби']
+      ] },
+      { id: 'tilikaudet', title: 'Tilikaudet ja tilinpäätös|Räkenskapsperioder och bokslut|Financial years and closing|会计年度与年终结账|Mali yıllar ve kapanış|Финансовые годы и закрытие|Majandusaastad ja aruanne|سال‌های مالی و بستن حساب‌ها|ปีบัญชีและการปิดบัญชี|Ejercicios y cierre|Năm tài chính và khóa sổ|Фінансові роки та закриття', topics: [
+        ['tilikaudet/muokkaa', 'Tilikauden muokkaaminen|Redigera räkenskapsperiod|Editing a financial year|编辑会计年度|Mali yılı düzenleme|Изменение финансового года|Majandusaasta muutmine|ویرایش سال مالی|การแก้ไขปีบัญชี|Editar el ejercicio|Chỉnh sửa năm tài chính|Редагування фінансового року'],
+        ['tilikaudet/budjetti', 'Budjetti|Budget|Budget|预算|Bütçe|Бюджет|Eelarve|بودجه|งบประมาณ|Presupuesto|Ngân sách|Бюджет'],
+        ['tilikaudet/arkisto', 'Arkisto|Arkiv|Archive|归档|Arşiv|Архив|Arhiiv|بایگانی|การเก็บถาวร|Archivo|Lưu trữ|Архів'],
+        ['tilikaudet/aineisto', 'Kirjanpitoaineisto|Bokföringsmaterial|Accounting material export|会计资料导出|Muhasebe belgelerinin dışa aktarımı|Выгрузка бухгалтерских материалов|Raamatupidamise materjal|خروجی مدارک حسابداری|การส่งออกเอกสารบัญชี|Exportar documentación contable|Xuất tài liệu kế toán|Вивантаження бухгалтерських матеріалів'],
+        ['tilikaudet/tilinpaatos', 'Tilinpäätös|Bokslut|Financial statements|年度财务报表|Mali tablolar|Финансовая отчётность|Majandusaasta aruanne|صورت‌های مالی|งบการเงิน|Cuentas anuales|Báo cáo tài chính|Фінансова звітність'],
+        ['tilikaudet/tilinpaatos/jaksotukset', 'Tilinpäätöksen jaksotukset|Periodiseringar i bokslutet|Year-end accruals|年终跨期调整|Yıl sonu tahakkukları|Начисления на конец года|Aastalõpu perioodistused|تعدیلات پایان سال|รายการปรับปรุงสิ้นปี|Periodificaciones de cierre|Phân bổ cuối năm|Нарахування на кінець року'],
+        ['tilikaudet/tilinpaatos/poistot', 'Poistot|Avskrivningar|Depreciation|折旧|Amortismanlar|Амортизация|Kulum|استهلاک|ค่าเสื่อมราคา|Amortizaciones|Khấu hao|Амортизація'],
+        ['tilikaudet/tilinpaatos/liitetiedot', 'Liitetiedot|Noter|Notes to the financial statements|报表附注|Dipnotlar|Примечания к отчётности|Lisad|یادداشت‌های صورت‌های مالی|หมายเหตุประกอบงบการเงิน|Memoria|Thuyết minh báo cáo tài chính|Примітки до звітності'],
+        ['tilikaudet/tilinpaatos/tulovero', 'Tulovero|Inkomstskatt|Income tax|所得税|Gelir vergisi|Налог на прибыль|Tulumaks|مالیات بر درآمد|ภาษีเงินได้|Impuesto sobre la renta|Thuế thu nhập|Податок на прибуток'],
+        ['tilikaudet/tilinpaatos/tuloveroilmoitus', 'Tuloveroilmoitus|Inkomstdeklaration|Income tax return|所得税申报|Gelir vergisi beyannamesi|Декларация по налогу на прибыль|Tulumaksudeklaratsioon|اظهارنامه مالیات بر درآمد|แบบแสดงรายการภาษีเงินได้|Declaración del impuesto sobre la renta|Tờ khai thuế thu nhập|Декларація з податку на прибуток']
+      ] },
+      { id: 'raportit', title: 'Raportit|Rapporter|Reports|报表|Raporlar|Отчёты|Aruanded|گزارش‌ها|รายงาน|Informes|Báo cáo|Звіти', topics: [
+        ['raportit/taseerittely/selvittely', 'Tase-erien selvittely|Utredning av balansposter|Reconciling balance sheet items|资产负债表项目核对|Bilanço kalemlerinin mutabakatı|Сверка статей баланса|Bilansikirjete selgitamine|تطبیق اقلام ترازنامه|การกระทบยอดรายการงบดุล|Conciliación de partidas del balance|Đối chiếu khoản mục bảng cân đối|Звірка статей балансу'],
+        ['asetukset/raportit', 'Raporttien asetukset|Rapportinställningar|Report settings|报表设置|Rapor ayarları|Настройки отчётов|Aruannete seaded|تنظیمات گزارش‌ها|การตั้งค่ารายงาน|Configuración de informes|Cài đặt báo cáo|Налаштування звітів']
+      ] },
+      { id: 'asetukset', title: 'Asetukset|Inställningar|Settings|设置|Ayarlar|Настройки|Seaded|تنظیمات|การตั้งค่า|Configuración|Cài đặt|Налаштування', topics: [
+        ['asetukset/tililuettelo', 'Tilikartta|Kontoplan|Chart of accounts|会计科目表|Hesap planı|План счетов|Kontoplaan|سرفصل حساب‌ها|ผังบัญชี|Plan de cuentas|Hệ thống tài khoản|План рахунків'],
+        ['asetukset/kohdennukset', 'Kohdennukset|Kostnadsställen och projekt|Cost centres and projects|成本中心与项目|Maliyet merkezleri ve projeler|Центры затрат и проекты|Kulukohad ja projektid|مراکز هزینه و پروژه‌ها|ศูนย์ต้นทุนและโครงการ|Centros de coste y proyectos|Trung tâm chi phí và dự án|Центри витрат і проєкти'],
+        ['asetukset/maksutavat', 'Maksutavat|Betalningssätt|Payment methods|付款方式|Ödeme yöntemleri|Способы оплаты|Makseviisid|روش‌های پرداخت|วิธีการชำระเงิน|Métodos de pago|Phương thức thanh toán|Способи оплати'],
+        ['asetukset/kierto', 'Kierto ja hyväksyntä|Cirkulation och godkännande|Approval circulation|审批流转|Onay döngüsü|Согласование документов|Ringlus ja kinnitamine|گردش تأیید|การหมุนเวียนอนุมัติ|Circulación de aprobación|Luân chuyển phê duyệt|Погодження документів'],
+        ['asetukset/tilinpaatos', 'Tilinpäätöksen asetukset|Bokslutsinställningar|Financial statement settings|财务报表设置|Mali tablo ayarları|Настройки финансовой отчётности|Aastaaruande seaded|تنظیمات صورت‌های مالی|การตั้งค่างบการเงิน|Configuración de cuentas anuales|Cài đặt báo cáo tài chính|Налаштування фінансової звітності']
+      ] }
+    ];
+    function helpLabel(packed, language) {
+      const parts = String(packed).split('|');
+      const at = (code) => parts[HELP_LANGS.indexOf(code)] || '';
+      return at(language || currentLanguage) || at('en') || at('fi');
+    }
+    function ht(key) { return helpLabel(HELP_TEXT[key] || key); }
+
+    let activeTab = 'chat';
+    let currentHelpPage = '';
+    const openHelpCats = new Set();
+
+    // Sama sivu tai sen ala-/yläsivu (esim. "laskutus/ryhmat" ~ "laskutus")
+    function helpPageMatches(topicPage, page) {
+      if (!page) return false;
+      return topicPage === page || page.startsWith(topicPage + '/') || topicPage.startsWith(page + '/');
+    }
+
+    function renderHelpTopics() {
+      const list = document.getElementById('helpList');
+      list.innerHTML = '';
+      const query = document.getElementById('helpFilter').value.trim().toLowerCase();
+
+      if (currentHelpPage && !query) {
+        const here = document.createElement('div');
+        here.className = 'help-here';
+        const label = document.createElement('span');
+        label.textContent = ht('here');
+        const btn = document.createElement('button');
+        btn.textContent = ht('open');
+        btn.addEventListener('click', () => openHelpPage({ page: currentHelpPage }, ht('here')));
+        here.appendChild(label);
+        here.appendChild(btn);
+        list.appendChild(here);
+      }
+
+      let shown = 0;
+      HELP_TOPICS.forEach((cat) => {
+        // Suodatus osuu nykyiseen kieleen, englantiin, suomeen ja sivun polkuun
+        const topics = cat.topics.filter(([page, packed]) => !query
+          || [helpLabel(packed), helpLabel(packed, 'en'), helpLabel(packed, 'fi'), page]
+               .some((s) => s.toLowerCase().includes(query)));
+        if (!topics.length) return;
+        shown += topics.length;
+        const isCurrent = cat.id === currentHelpPage.split('/')[0]
+          || cat.topics.some(([page]) => helpPageMatches(page, currentHelpPage));
+
+        const box = document.createElement('div');
+        box.className = 'help-cat' + (isCurrent ? ' current' : '')
+          + (query || openHelpCats.has(cat.id) ? ' open' : '');
+        const head = document.createElement('div');
+        head.className = 'help-cat-head';
+        const name = document.createElement('span');
+        name.textContent = helpLabel(cat.title);
+        const count = document.createElement('span');
+        count.className = 'count';
+        count.textContent = String(topics.length);
+        head.appendChild(name);
+        head.appendChild(count);
+        head.addEventListener('click', () => {
+          if (openHelpCats.has(cat.id)) openHelpCats.delete(cat.id);
+          else openHelpCats.add(cat.id);
+          box.classList.toggle('open', openHelpCats.has(cat.id));
+        });
+        box.appendChild(head);
+
+        const items = document.createElement('div');
+        items.className = 'help-topics';
+        topics.forEach(([page, packed]) => {
+          const row = document.createElement('div');
+          row.className = 'help-topic' + (helpPageMatches(page, currentHelpPage) ? ' current' : '');
+          row.textContent = helpLabel(packed);
+          row.title = page;
+          row.addEventListener('click', () => openHelpPage({ page }, row.textContent));
+          items.appendChild(row);
+        });
+        box.appendChild(items);
+        list.appendChild(box);
+      });
+
+      if (!shown) {
+        const empty = document.createElement('div');
+        empty.className = 'conv-empty';
+        empty.textContent = ht('noMatch');
+        list.appendChild(empty);
+      }
+    }
+
+    async function setTab(tab) {
+      activeTab = tab;
+      document.body.classList.toggle('help-tab', tab === 'help');
+      document.getElementById('tabChat').classList.toggle('active', tab === 'chat');
+      document.getElementById('tabHelp').classList.toggle('active', tab === 'help');
+      if (tab !== 'help') {
+        promptInput.focus();
+        return;
+      }
+      let page = '';
+      try {
+        if (window.assistant && window.assistant.getPage) page = String(await window.assistant.getPage() || '');
+      } catch (_) {}
+      currentHelpPage = page.replace(/^\/+|\/+$/g, '');
+      // Nykyisen näkymän aihe auki valmiiksi
+      const cat = HELP_TOPICS.find((c) => c.id === currentHelpPage.split('/')[0]
+        || c.topics.some(([p]) => helpPageMatches(p, currentHelpPage)));
+      if (cat) openHelpCats.add(cat.id);
+      renderHelpTopics();
+    }
+
+    function applyHelpLanguage() {
+      document.getElementById('tabChat').textContent = ht('tabChat');
+      document.getElementById('tabHelp').textContent = ht('tabHelp');
+      document.getElementById('helpFilter').placeholder = ht('filter');
+      document.getElementById('helpBack').textContent = ht('back');
+      if (activeTab === 'help') renderHelpTopics();
+    }
+
+    function addHistory(role, text) {
+      history.push({ role, text, ts: Date.now() });
+      if (history.length > 200) {
+        history = history.slice(-200);
+      }
+      renderHistory();
+    }
+
+    function resetPreview(message) {
+      preview.innerHTML = '';
+      preview.style.display = 'none';
+      window.__assistantAttachment = null;
+      window.__assistantTextAttachment = null;
+      if (typeof message === 'string') {
+        endTransientStatus(message);
+      }
+    }
+
+    function createTextPreview(name, text) {
+      preview.innerHTML = '';
+      const info = document.createElement('div');
+      info.className = 'preview-hint';
+      info.textContent = `${name}: ${text}`;
+      preview.appendChild(info);
+      preview.appendChild(removeFile);
+      preview.style.display = 'flex';
+    }
+
+    function handleImageOrPdf(file, isPdf, dataUrl) {
+      preview.innerHTML = '';
+      if (isPdf) {
+        const info = document.createElement('div');
+        info.className = 'preview-hint';
+        info.textContent = `PDF: ${file.name}`;
+        preview.appendChild(info);
+      } else {
+        const img = new Image();
+        img.src = dataUrl;
+        preview.appendChild(img);
+      }
+      window.__assistantAttachment = {
+        type: isPdf ? 'pdf' : 'image',
+        name: file.name,
+        dataUrl
+      };
+      window.__assistantTextAttachment = null;
+      preview.appendChild(removeFile);
+      preview.style.display = 'flex';
+      endTransientStatus(t('fileReady'));
+    }
+
+    function handleTextAttachment(file, content, encoding) {
+      window.__assistantTextAttachment = {
+        name: file.name,
+        mime_type: file.type || 'application/octet-stream',
+        encoding,
+        content,
+        size: file.size
+      };
+      window.__assistantAttachment = null;
+      removeFile.style.display = 'flex';
+      const snippet = content.length > 200 ? `${content.slice(0, 200)}...` : content;
+      createTextPreview(file.name, snippet);
+      endTransientStatus(t('textReady'));
+    }
+
+    function showLoginError() {
+      setBaseStatus(t('loginRequired'));
+      log.textContent = t('loginRequiredBody');
+    }
+
+    function showInvalidTokenError() {
+      setBaseStatus(t('invalidToken'));
+      log.textContent = t('invalidTokenBody');
+    }
+
+    function showQuotaError(message) {
+      endTransientStatus(t('quotaError'), 3200);
+      log.textContent = message || t('quotaErrorBody');
+    }
+
+    async function refreshUserInfo() {
+      if (!window.assistant || !window.assistant.getUser) {
+        lastGreetingKey = '';
+        return;
+      }
+
+      try {
+        const info = await window.assistant.getUser();
+        if (info && info.ok) {
+          const email = info.email || '-';
+          const company = info.company || '';
+          const welcomeTarget = company || info.name || info.email || 'AutoBook';
+
+          setBaseStatus(t('welcomeStatus', welcomeTarget));
+
+          const greetingKey = `${email}|${company}`;
+          if (welcomeTarget && greetingKey !== lastGreetingKey) {
+            lastGreetingKey = greetingKey;
+            addHistory('Assistant', t('greeting', welcomeTarget));
+          }
+          return;
+        }
+      } catch (_) {
+      }
+
+      lastGreetingKey = '';
+    }
+
+    async function refreshTokenStatus() {
+      if (!window.assistant || !window.assistant.validateToken) {
+        return;
+      }
+
+      try {
+        const result = await window.assistant.validateToken();
+        if (result && result.ok) {
+          return;
+        }
+        if (result && result.error === 'invalid_token') {
+          showInvalidTokenError();
+          return;
+        }
+      } catch (_) {
+      }
+
+      showLoginError();
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      if (fileUploadLimit && file.size > fileUploadLimit) {
+        endTransientStatus(t('fileTooLarge', fileUploadLimit), 3200);
+        return;
+      }
+
+      const isImage = file.type.startsWith('image/');
+      const isPdf = file.type === 'application/pdf';
+      const textFileExt = /\.(txt|csv|tsv|md|log)$/i;
+      const spreadsheetExt = /\.(xls|xlsx|xlsm)$/i;
+      const isTextFile = file.type.startsWith('text/') || textFileExt.test(file.name);
+      const isSpreadsheet = spreadsheetExt.test(file.name);
+
+      if (isImage || isPdf) {
+        const reader = new FileReader();
+        reader.onload = () => handleImageOrPdf(file, isPdf, reader.result);
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      if (isTextFile || isSpreadsheet) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (isTextFile) {
+            handleTextAttachment(file, reader.result, 'utf-8');
+          } else {
+            handleTextAttachment(file, arrayBufferToBase64(reader.result), 'base64');
+          }
+        };
+        if (isTextFile) {
+          reader.readAsText(file, 'utf-8');
+        } else {
+          reader.readAsArrayBuffer(file);
+        }
+        return;
+      }
+
+      endTransientStatus(t('unsupportedFile'));
+      log.textContent = t('unsupportedFileBody');
+    }
+
+    async function sendMessage() {
+      // Ignore Enter/clicks while an answer is pending (avoids double charges).
+      if (requestPending) return;
+      const value = promptInput.value.trim();
+      if (!value) return;
+
+      if (showingConversations) setConversationsView(false);
+      addHistory('You', value);
+      promptInput.value = '';
+
+      // Ohjeet ensin (ei liitteellisille kysymyksille: ne koskevat käyttäjän omaa aineistoa)
+      const hasAttachment = !!(window.__assistantAttachment || window.__assistantTextAttachment);
+      if (!hasAttachment && window.assistant && window.assistant.searchDocs) {
+        beginTransientStatus(t('requestRunning'));
+        let found = null;
+        try { found = await window.assistant.searchDocs(value); } catch (_) { found = null; }
+        const results = found && Array.isArray(found.results) ? found.results.filter((r) => r && r.page) : [];
+        if (results.length) {
+          history.push({ role: 'Docs', question: value, results, ts: Date.now() });
+          renderHistory();
+          endTransientStatus('', 10);
+          return;
+        }
+      }
+      await askFull(value);
+    }
+
+    async function askFull(value) {
+      if (requestPending) return;
+      beginTransientStatus(t('requestRunning'));
+
+      let response = null;
+      setPending(true);
+      try {
+        if (window.assistant && window.assistant.ask) {
+          response = await window.assistant.ask({
+            prompt: value,
+            attachment: window.__assistantAttachment || null,
+            text_attachment: window.__assistantTextAttachment || null
+          });
+        }
+      } catch (err) {
+        response = { ok: false, error: 'ai_failed', message: err && err.message ? err.message : '' };
+      } finally {
+        setPending(false);
+      }
+
+      if (response && response.ok && response.answer) {
+        history.push({ role: 'Assistant', text: response.answer, ts: Date.now(),
+                       sources: Array.isArray(response.sources) ? response.sources : [] });
+        renderHistory();
+        if (typeof response.credits === 'number') setCredits(response.credits);
+        if (Array.isArray(response.downloads) && response.downloads.length > 0) {
+          for (const desc of response.downloads) {
+            if (desc && desc.type === 'download') {
+              window.assistant.downloadFile(desc).catch(() => {});
+            }
+          }
+        }
+        endTransientStatus(t('completed'));
+        return;
+      }
+
+      if (response && response.ok === false) {
+        if (response.error === 'no_token') {
+          showLoginError();
+          return;
+        }
+        if (response.status === 401) {
+          showInvalidTokenError();
+          return;
+        }
+        if (response.status === 402 || (response.status === 429 && /ai_quota_exceeded/.test(response.body || ''))) {
+          let code = '';
+          try { const b = JSON.parse(response.body || '{}'); code = b.code || b.errorCode || (b.detail && (b.detail.code || b.detail.errorCode)) || b.error || ''; } catch (_) {}
+          if (response.status === 429) code = 'ai_quota_exceeded';
+          const M = {
+            no_book: { zh: '请先在 AutoBook 中打开一个云端账套，再使用 AI 助手。', en: 'Open a cloud book in AutoBook first to use the AI assistant.', fi: 'Avaa ensin pilvikirjanpito AutoBookissa käyttääksesi AI-avustajaa.', sv: 'Öppna först en molnbokföring i AutoBook för att använda AI-assistenten.', es: 'Abra primero una contabilidad en la nube en AutoBook para usar el asistente de IA.', et: 'AI-assistendi kasutamiseks ava esmalt AutoBookis pilveraamatupidamine.', ru: 'Сначала откройте облачную бухгалтерию в AutoBook, чтобы использовать ИИ-помощника.', tr: 'AI asistanını kullanmak için önce AutoBook\'ta bir bulut defteri açın.', fa: 'برای استفاده از دستیار هوش مصنوعی، ابتدا یک دفتر ابری را در AutoBook باز کنید.', th: 'โปรดเปิดสมุดบัญชีบนคลาวด์ใน AutoBook ก่อนใช้ผู้ช่วย AI' },
+            ai_subscription_required: { zh: 'AI 助手包含在账套订阅里，需要有效的正式订阅（试用期不能用）。订阅已到期或暂停时不能用，请在「我的订单」中续订。', en: 'The AI assistant is included in the book subscription and needs an active paid subscription (not available during the trial). It is unavailable when the subscription has expired or is paused. Renew under "My orders".', fi: 'AI-avustaja sisältyy kirjanpidon tilaukseen ja vaatii voimassa olevan maksullisen tilauksen (ei kokeilujakson aikana). Se ei ole käytössä, jos tilaus on päättynyt tai keskeytetty. Uusi tilaus kohdasta "Tilaukseni".', sv: 'AI-assistenten ingår i bokföringens prenumeration och kräver en aktiv betald prenumeration (inte under provperioden). Den är inte tillgänglig om prenumerationen har gått ut eller pausats. Förnya under "Mina beställningar".', es: 'El asistente de IA está incluido en la suscripción de la contabilidad y requiere una suscripción de pago activa (no durante la prueba). No está disponible si la suscripción ha caducado o está en pausa. Renueve en "Mis pedidos".', et: 'AI-assistent sisaldub raamatupidamise tellimuses ja vajab kehtivat tasulist tellimust (mitte prooviperioodil). See ei ole saadaval, kui tellimus on lõppenud või peatatud. Uuenda jaotises "Minu tellimused".', ru: 'ИИ-помощник входит в подписку на учёт и требует действующей платной подписки (недоступно в пробный период). Он недоступен, если подписка истекла или приостановлена. Продлите её в разделе «Мои заказы».', uk: 'ШІ-помічник входить до підписки на облік і потребує чинної платної підписки (недоступно в пробний період). Він недоступний, якщо підписка закінчилася або призупинена. Поновіть її в розділі «Мої замовлення».', tr: 'AI asistanı defter aboneliğine dahildir ve geçerli bir ücretli abonelik gerektirir (deneme süresinde kullanılamaz). Abonelik sona erdiyse veya duraklatıldıysa kullanılamaz. "Siparişlerim" bölümünden yenileyin.', fa: 'دستیار هوش مصنوعی جزو اشتراک دفتر است و به اشتراک پولی فعال نیاز دارد (در دوره آزمایشی در دسترس نیست). اگر اشتراک منقضی یا متوقف شده باشد در دسترس نیست. از بخش «سفارش‌های من» تمدید کنید.', th: 'ผู้ช่วย AI รวมอยู่ในการสมัครสมาชิกสมุดบัญชีและต้องมีการสมัครแบบชำระเงินที่ยังใช้งานได้ (ใช้ไม่ได้ในช่วงทดลองใช้) ใช้ไม่ได้หากการสมัครหมดอายุหรือหยุดชั่วคราว โปรดต่ออายุที่ "คำสั่งซื้อของฉัน"', vi: 'Trợ lý AI nằm trong gói đăng ký sổ kế toán và cần gói đăng ký trả phí còn hiệu lực (không dùng được trong thời gian dùng thử). Không dùng được khi gói đã hết hạn hoặc tạm dừng. Gia hạn tại "Đơn hàng của tôi".' },
+            subscription_inactive: { zh: '账套订阅已失效，请在「我的订单」中续费。', en: 'The book subscription is not active. Renew under "My orders".', fi: 'Kirjanpidon tilaus ei ole voimassa. Uusi se kohdasta "Tilaukseni".', sv: 'Bokföringens prenumeration är inte aktiv. Förnya under "Mina beställningar".', es: 'La suscripción de la contabilidad no está activa. Renuévela en "Mis pedidos".', et: 'Raamatupidamise tellimus ei ole kehtiv. Uuenda jaotises "Minu tellimused".', ru: 'Подписка на бухгалтерию неактивна. Продлите её в разделе «Мои заказы».', tr: 'Defter aboneliği etkin değil. "Siparişlerim" bölümünden yenileyin.', fa: 'اشتراک دفتر فعال نیست. از بخش «سفارش‌های من» تمدید کنید.', th: 'การสมัครสมาชิกสมุดบัญชีไม่มีผล โปรดต่ออายุที่ "คำสั่งซื้อของฉัน"' },
+            subscription_paused: { zh: '账套订阅已暂停，暂停期间不能使用 AI 助手。', en: 'The book subscription is paused; the AI assistant is unavailable while paused.', fi: 'Kirjanpidon tilaus on keskeytetty; AI-avustaja ei ole käytössä keskeytyksen aikana.', sv: 'Bokföringens prenumeration är pausad; AI-assistenten kan inte användas under pausen.', es: 'La suscripción de la contabilidad está en pausa; el asistente de IA no está disponible durante la pausa.', et: 'Raamatupidamise tellimus on peatatud; AI-assistent pole peatamise ajal kasutatav.', ru: 'Подписка на бухгалтерию приостановлена; ИИ-помощник во время паузы недоступен.', tr: 'Defter aboneliği duraklatıldı; duraklatma sırasında AI asistanı kullanılamaz.', fa: 'اشتراک دفتر متوقف شده است؛ در این مدت دستیار هوش مصنوعی در دسترس نیست.', th: 'การสมัครสมาชิกสมุดบัญชีถูกหยุดชั่วคราว ระหว่างนี้ใช้ผู้ช่วย AI ไม่ได้' },
+            ai_trial: { zh: '试用期不能使用 AI 问答，帮助文档可以免费查看。', en: 'AI questions are not available during the trial. Help pages are free to read.', fi: 'Tekoälykysymykset eivät ole käytössä kokeilujakson aikana. Ohjesivuja voi lukea maksutta.', sv: 'AI-frågor är inte tillgängliga under provperioden. Hjälpsidorna kan läsas fritt.', es: 'Las preguntas a la IA no están disponibles durante la prueba. Las páginas de ayuda se pueden leer gratis.', et: 'Prooviperioodil tehisintellekti küsimused ei ole saadaval. Abilehti saab lugeda tasuta.', ru: 'Вопросы к ИИ недоступны в пробный период. Страницы справки можно читать бесплатно.', uk: 'Запитання до ШІ недоступні під час пробного періоду. Сторінки довідки можна читати безкоштовно.', tr: 'Deneme süresinde AI soruları kullanılamaz. Yardım sayfaları ücretsiz okunabilir.', fa: 'پرسش از هوش مصنوعی در دوره آزمایشی در دسترس نیست. صفحات راهنما را رایگان می‌توانید بخوانید.', th: 'ไม่สามารถถาม AI ได้ในช่วงทดลองใช้ อ่านหน้าช่วยเหลือได้ฟรี', vi: 'Không thể hỏi AI trong thời gian dùng thử. Các trang trợ giúp được đọc miễn phí.' },
+            ai_quota_exceeded: { zh: '本月 AI 助手次数已用完，下月 1 日恢复。', en: 'This month\'s AI assistant quota is used up; it resets on the 1st of next month.', fi: 'Tämän kuun AI-avustajan kysymyskiintiö on käytetty; se nollautuu ensi kuun 1. päivänä.', sv: 'Månadens AI-kvot är förbrukad; den nollställs den 1:a nästa månad.', es: 'Se ha agotado la cuota mensual del asistente de IA; se restablece el día 1 del próximo mes.', et: 'Selle kuu AI-assistendi limiit on täis; see lähtestub järgmise kuu 1. kuupäeval.', ru: 'Месячный лимит ИИ-помощника исчерпан; он обновится 1-го числа следующего месяца.', tr: 'Bu ayın AI asistanı kotası doldu; gelecek ayın 1\'inde sıfırlanır.', fa: 'سهمیه این ماه دستیار هوش مصنوعی تمام شد؛ از اول ماه بعد دوباره فعال می‌شود.', th: 'โควตาผู้ช่วย AI ของเดือนนี้หมดแล้ว จะรีเซ็ตในวันที่ 1 ของเดือนหน้า' , uk: 'Ліміт ШІ-помічника на цей місяць вичерпано; він оновиться 1-го числа наступного місяця.', vi: 'Hạn mức trợ lý AI của tháng này đã hết; sẽ đặt lại vào ngày 1 tháng sau.' }
+          };
+          if (code === 'ai_subscription_required' && response.noBook) code = 'no_book';
+          const viesti = M[code] || M.ai_subscription_required;
+          endTransientStatus('', 2000);
+          addHistory('System', viesti[lang()] || viesti.en);
+          return;
+        }        if (response.error === 'file_too_large') {
+          endTransientStatus(t('fileTooLarge', fileUploadLimit), 3200);
+          log.textContent = response.message || t('unsupportedFileBody');
+          return;
+        }
+        showQuotaError(response.body || response.message);
+        return;
+      }
+
+      showQuotaError();
+    }
+
+    closeButton.addEventListener('click', () => window.assistant.quit());
+    const minimizeButton = document.getElementById('minimize');
+    if (minimizeButton) minimizeButton.addEventListener('click', () => window.assistant.hide());
+    const historyButton = document.getElementById('historyBtn');
+    const newChatButton = document.getElementById('newChatBtn');
+    // Keskusteluhistoria ja uusi keskustelu kuuluvat Keskustelu-välilehteen
+    if (historyButton) historyButton.addEventListener('click', () => { if (activeTab !== 'chat') setTab('chat'); showConversations(); });
+    if (newChatButton) newChatButton.addEventListener('click', () => { if (activeTab !== 'chat') setTab('chat'); startNewConversation(); });
+    document.getElementById('tabChat').addEventListener('click', () => setTab('chat'));
+    // Ohjeaiheet-välilehden painallus palauttaa aina aihelistaan
+    document.getElementById('tabHelp').addEventListener('click', () => { closeHelpPage(); setTab('help'); });
+    document.getElementById('helpBack').addEventListener('click', closeHelpPage);
+    document.getElementById('helpFilter').addEventListener('input', renderHelpTopics);
+    captureButton.addEventListener('click', async () => {
+      if (!window.assistant || !window.assistant.captureWindow) {
+        endTransientStatus(t('captureUnavailable'));
+        return;
+      }
+
+      beginTransientStatus(t('requestRunning'));
+      const result = await window.assistant.captureWindow();
+      if (!result || !result.ok) {
+        endTransientStatus(t('captureFailed'));
+        log.textContent = `${t('captureFailed')}: ${(result && result.error) || ''}`.trim();
+        return;
+      }
+      handleImageOrPdf({ name: result.name, type: 'image/png' }, false, result.dataUrl);
+    });
+    sendButton.addEventListener('click', sendMessage);
+    promptInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+    addFile.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (event) => {
+      const files = event.target.files;
+      if (files && files.length) {
+        handleFile(files[0]);
+      }
+      fileInput.value = '';
+    });
+    removeFile.addEventListener('click', () => resetPreview(t('removed')));
+
+    // Drop files onto the chat area (the attachment chip is hidden when empty).
+    log.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      log.classList.add('dragover');
+    });
+    log.addEventListener('dragleave', () => {
+      log.classList.remove('dragover');
+    });
+    log.addEventListener('drop', (event) => {
+      event.preventDefault();
+      log.classList.remove('dragover');
+      const files = event.dataTransfer.files;
+      if (files && files.length) {
+        handleFile(files[0]);
+      }
+    });
+
+    async function bootstrap() {
+      resetPreview();
+      renderHistory();
+
+      if (window.assistant && window.assistant.getFileLimit) {
+        try {
+          const limit = await window.assistant.getFileLimit();
+          const parsed = Number(limit);
+          if (!Number.isNaN(parsed) && parsed > 0) {
+            fileUploadLimit = parsed;
+          }
+        } catch (_) {
+        }
+      }
+
+      if (window.assistant && window.assistant.getLanguage) {
+        try {
+          applyLanguage(await window.assistant.getLanguage());
+        } catch (_) {
+          applyLanguage('fi');
+        }
+      } else {
+        applyLanguage('fi');
+      }
+
+      if (window.assistant && window.assistant.onLanguageChange) {
+        window.assistant.onLanguageChange((language) => {
+          applyLanguage(language);
+        });
+      }
+
+      await refreshUserInfo();
+      await refreshTokenStatus();
+      refreshCredits();
+      setInterval(refreshUserInfo, 3000);
+      setInterval(refreshTokenStatus, 30000);
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/avustaja">
+        <file>silta.js</file>
+        <!-- Kopiot: autobook-assistant/src/renderer (pidä samoina) -->
+        <file>bubble.html</file>
+        <file>panel.html</file>
+    </qresource>
+</RCC>

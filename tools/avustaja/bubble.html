@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bubble</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; background: transparent; }
+    .bubble {
+      width: 56px; height: 56px; border-radius: 50%;
+      /* Navy orb to match the AutoBook client brand (#1e3258). */
+      background: radial-gradient(circle at 30% 30%, #35528a, #1e3258);
+      box-shadow: 0 8px 18px rgba(17,24,39,0.32);
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans", sans-serif;
+      color: white; font-weight: bold;
+      cursor: move;
+    }
+    .bubble span { pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="bubble" id="bubble"><span>AI</span></div>
+  <script>
+    const bubble = document.getElementById('bubble');
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+
+    bubble.addEventListener('mousedown', (event) => {
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startY = event.clientY;
+      window.assistant.dragStart({ x: event.clientX, y: event.clientY });
+    });
+
+    window.addEventListener('mousemove', (event) => {
+      if (!dragging) return;
+      const dx = Math.abs(event.clientX - startX);
+      const dy = Math.abs(event.clientY - startY);
+      if (dx > 2 || dy > 2) {
+        moved = true;
+      }
+      window.assistant.dragMove({ screenX: event.screenX, screenY: event.screenY });
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false;
+      window.assistant.dragEnd();
+      if (!moved) {
+        window.assistant.toggle();
+      }
+    });
+  </script>
+</body>
+</html>

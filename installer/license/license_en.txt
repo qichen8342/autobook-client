@@ -1,0 +1,42 @@
+﻿AutoBook - Software License (GNU GPL v3)
+AutoBook is free and open-source software. You may use, copy, distribute, and modify it free of charge under the terms of the GNU General Public License, version 3 (GPL v3), published by the Free Software Foundation.
+The full license text is included with this software (COPYING.txt) and is also available at gnu.org/licenses/gpl-3.0.html.
+What this means for you:
+- You may run this software for any purpose.
+- You may study and modify its source code.
+- You may redistribute copies or modified versions, provided you keep them under the same GPL v3 license and clearly mark any changes you make.
+Trademarks. The GPL v3 does not grant rights to the names or trademarks of AutoBook Oy or Kitsas Oy. Nothing in this notice adds restrictions to the GPL v3; in case of conflict, the GPL v3 prevails.
+No warranty. This program is distributed WITHOUT ANY WARRANTY, to the extent permitted by applicable law - without even the implied warranty of merchantability or fitness for a particular purpose. See the GNU General Public License for details.
+If you use the connected AutoBook cloud service, that use is separately governed by the following Disclaimer:
+----------------------------------------
+Disclaimer
+1. Nature of the Service
+AutoBook provides the service as agreed in the applicable service agreement. We take commercially reasonable measures to maintain the security, accuracy, and availability of the service, but we do not guarantee that the service will be free of interruptions or errors under all circumstances, or that it will fully meet every specific need of the customer.
+2. AI-Generated Content
+AutoBook uses artificial intelligence and automation technologies to assist with receipt/voucher recognition, account-code matching, generation of accounting entries, and the preparation of tax, payroll, and other filing materials.
+Unless otherwise agreed in writing between the parties, records, calculation results, and filing content generated automatically by the system are drafts for the customer's review. They may contain errors due to incomplete source material, recognition inaccuracies, regulatory changes, or other causes, and must not be treated as final accounting records or submitted to the relevant authorities without review and approval.
+3. Customer Responsibilities
+The customer must ensure that the material provided to AutoBook is true, accurate, complete, and kept up to date, and is responsible for reviewing the relevant accounting records, financial statements, and filing content before final confirmation or submission.
+The customer's statutory bookkeeping, financial reporting, tax, and filing obligations are not transferred by using AutoBook. For annual financial statements, tax filings, payroll filings, and other important matters, it is recommended that the customer, or a professional with the appropriate qualifications and experience, review the material.
+This clause does not exclude or limit any liability AutoBook may have for its own breach of contract, failure to exercise reasonable care, or violation of applicable law.
+4. Professional Services
+AutoBook's general technical support, customer service responses, and system-generated content do not constitute legal, tax, or professional accounting advice tailored to the customer's specific circumstances.
+Customers who require a professional to handle, review, or advise on individual accounting matters should separately select AutoBook's "outsourced bookkeeping" service or another applicable professional service. The specific scope, liability, and customer obligations for such professional services are governed by the corresponding service agreement.
+5. Data Protection and Storage
+AutoBook uses Google Cloud and other disclosed service providers to process customer data, and applies appropriate technical and organizational measures to protect personal data.
+The specific storage and processing locations of customer data depend on the cloud services actually used, regional configuration, backup arrangements, and authorized sub-processors. AutoBook processes personal data in accordance with applicable EU data protection law, including the General Data Protection Regulation (GDPR).
+For details on the purposes of processing, legal basis, retention periods, sub-processors, data storage and cross-border transfer arrangements, security measures, and data subject rights, please refer to AutoBook's Privacy Notice and the applicable Data Processing Agreement.
+6. Limitation of Liability
+To the maximum extent permitted by applicable law, AutoBook shall not be liable for loss of profit, business interruption, loss of goodwill, loss of anticipated savings, or other indirect, incidental, or consequential losses.
+Except for liability that applicable law prohibits from being limited, AutoBook's aggregate liability for the same event or series of related events is capped at the total service fees actually paid by the customer for the affected service during the twelve (12) months preceding the event giving rise to liability.
+The above limitation of liability does not apply to:
+- AutoBook's intentional acts or gross negligence;
+- damage to life or personal injury;
+- liability arising from breach of confidentiality obligations that may not be limited by law;
+- liability that may not be limited under applicable data protection law;
+- any other liability that may not be excluded or limited by law.
+No limitation of liability affects any rights the customer has under mandatory statutory provisions.
+7. Scope of Application
+This disclaimer forms part of AutoBook's Terms of Service. In the event of any conflict between this disclaimer and a separate written service agreement between the parties, the written service agreement shall prevail, except where applicable law mandates otherwise.
+----------------------------------------
+By clicking "I accept the agreement" you confirm you have read and understood the above. Since this software is free and open source, declining simply closes this installer without installing the program - the source code remains available to you under GPL v3 through other means.

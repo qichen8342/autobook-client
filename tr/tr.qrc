@@ -1,0 +1,29 @@
+<RCC>
+    <qresource prefix="/tr">
+        <file>tulkki.json</file>
+        <file>kitsas_fi.qm</file>
+        <file>kitsas_sv.qm</file>
+        <file>kitsas_en.qm</file>
+        <file>kitsas_zh_CN.qm</file>
+        <file>kitsas_ru.qm</file>
+        <file>kitsas_et.qm</file>
+        <file>kitsas_tr.qm</file>
+        <file>kitsas_fa.qm</file>
+        <file>kitsas_ar.qm</file>
+        <file>kitsas_th.qm</file>
+        <file>kitsas_es.qm</file>
+        <file>kitsas_vi.qm</file>
+        <file>kitsas_uk.qm</file>
+        <file>qtbase_fi.qm</file>
+        <file>qtbase_sv.qm</file>
+        <file>qtbase_zh_CN.qm</file>
+        <file>qtbase_ru.qm</file>
+        <file>qtbase_et.qm</file>
+        <file>qtbase_tr.qm</file>
+        <file>qtbase_fa.qm</file>
+        <file>qtbase_ar.qm</file>
+        <file>qtbase_es.qm</file>
+        <file>qtbase_th.qm</file>
+        <file>qtbase_uk.qm</file>
+    </qresource>
+</RCC>

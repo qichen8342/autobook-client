@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TervetuloDlg</class>
+ <widget class="QDialog" name="TervetuloDlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1180</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>0</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Kirjaudu</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="../pic/pic.qrc">
+    <normaloff>:/pic/autobook-desktop-window-icon.png</normaloff>:/pic/autobook-desktop-window-icon.png</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog#TervetuloDlg { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #34568c, stop:1 #131d33); }</string>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="leftMargin">
+    <number>44</number>
+   </property>
+   <property name="topMargin">
+    <number>34</number>
+   </property>
+   <property name="rightMargin">
+    <number>44</number>
+   </property>
+   <property name="bottomMargin">
+    <number>34</number>
+   </property>
+   <property name="spacing">
+    <number>18</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="topRow">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="brandName">
+       <property name="styleSheet">
+        <string notr="true">color: #0f4b46; font-size: 24pt; font-weight: 800; letter-spacing: 0.5px; background: transparent;</string>
+       </property>
+       <property name="text">
+        <string notr="true">AutoBook</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="topMid">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>10</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QComboBox" name="kieliCombo">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>170</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>22</width>
+         <height>15</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QComboBox { border: 1px solid rgba(255,255,255,0.28); border-radius: 12px; padding: 5px 10px; background: rgba(20,28,46,0.52); color: #ffffff; }
+QComboBox:hover { border: 1px solid rgba(255,255,255,0.65); }
+QComboBox::drop-down { border: none; width: 20px; }
+QComboBox QAbstractItemView { background: #26282b; color: #e6e8ec; selection-background-color: #34568c; border: none; outline: 0; }</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="minimoiNappi">
+       <property name="minimumSize">
+        <size>
+         <width>36</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>36</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#minimoiNappi { background: transparent; color: rgba(255,255,255,0.68); border: none; border-radius: 6px; font-size: 14pt; font-weight: 700; }
+QPushButton#minimoiNappi:hover { color: #ffffff; background: rgba(255,255,255,0.12); }</string>
+       </property>
+       <property name="text">
+        <string notr="true">−</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="poistuNappi">
+       <property name="minimumSize">
+        <size>
+         <width>36</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>36</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#poistuNappi { background: transparent; color: rgba(255,255,255,0.68); border: none; border-radius: 6px; font-size: 12pt; font-weight: 700; }
+QPushButton#poistuNappi:hover { color: #ffffff; background: rgba(220,60,60,0.55); }</string>
+       </property>
+       <property name="text">
+        <string notr="true">✕</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="cardTopSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeType">
+      <enum>QSizePolicy::Expanding</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="cardCenterRow">
+     <item>
+      <spacer name="cardCenterLeftSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Expanding</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+    <widget class="QFrame" name="unifiedCard">
+     <property name="maximumSize">
+      <size>
+       <width>1180</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#unifiedCard { background: rgba(255,255,255,0.55); border-radius: 28px; }</string>
+     </property>
+     <layout class="QHBoxLayout" name="midRow">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <property name="spacing">
+       <number>0</number>
+      </property>
+     <item>
+      <widget class="QFrame" name="heroPanel">
+       <property name="styleSheet">
+        <string notr="true">QFrame#heroPanel QLabel { background: transparent; }</string>
+       </property>
+       <layout class="QVBoxLayout" name="taglineCol">
+        <property name="leftMargin">
+         <number>40</number>
+        </property>
+        <property name="topMargin">
+         <number>8</number>
+        </property>
+        <property name="rightMargin">
+         <number>40</number>
+        </property>
+        <property name="bottomMargin">
+         <number>38</number>
+        </property>
+        <property name="spacing">
+         <number>14</number>
+        </property>
+        <item>
+         <spacer name="heroTopSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+         <property name="sizeType">
+           <enum>QSizePolicy::Minimum</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="brandTagline">
+          <property name="styleSheet">
+           <string notr="true">color: #44657d; font-size: 10pt; font-weight: 700; letter-spacing: 2px;</string>
+          </property>
+          <property name="text">
+           <string notr="true">AI POWERED BOOKKEEPING</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="brandQuote">
+          <property name="maximumSize">
+           <size>
+            <width>620</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">color: #103945; font-size: 30pt; font-weight: 800; line-height: 132%;</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string notr="true">AI-powered accounting workflow, just for you.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="heroText">
+          <property name="maximumSize">
+           <size>
+            <width>600</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">color: #304a58; font-size: 13pt; line-height: 145%;</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string notr="true">Auto-categorized, auto-reconciled, and ready for review. Keep the final decision in your hands while AI handles the repetitive accounting work.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="featureRow">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="featureOne">
+            <property name="styleSheet">
+             <string notr="true">QFrame#featureOne, QFrame#featureTwo { background: rgba(255,255,255,0.56); border-radius: 16px; }</string>
+            </property>
+            <layout class="QVBoxLayout" name="featureOneLayout">
+             <property name="leftMargin">
+              <number>18</number>
+             </property>
+             <property name="topMargin">
+              <number>16</number>
+             </property>
+             <property name="rightMargin">
+              <number>18</number>
+             </property>
+             <property name="bottomMargin">
+              <number>16</number>
+             </property>
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="featureOneTitle">
+               <property name="styleSheet">
+                <string notr="true">color: #103945; font-size: 12pt; font-weight: 700;</string>
+               </property>
+               <property name="text">
+                <string notr="true">Review before posting</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="featureOneText">
+               <property name="styleSheet">
+                <string notr="true">color: #556977; font-size: 10pt; line-height: 135%;</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="text">
+                <string notr="true">See classifications, matches, and suggestions before anything is finalized.</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="featureTwo">
+            <property name="styleSheet">
+             <string notr="true">QFrame#featureOne, QFrame#featureTwo { background: rgba(255,255,255,0.56); border-radius: 16px; }</string>
+            </property>
+            <layout class="QVBoxLayout" name="featureTwoLayout">
+             <property name="leftMargin">
+              <number>18</number>
+             </property>
+             <property name="topMargin">
+              <number>16</number>
+             </property>
+             <property name="rightMargin">
+              <number>18</number>
+             </property>
+             <property name="bottomMargin">
+              <number>16</number>
+             </property>
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="featureTwoTitle">
+               <property name="styleSheet">
+                <string notr="true">color: #103945; font-size: 12pt; font-weight: 700;</string>
+               </property>
+               <property name="text">
+                <string notr="true">Less manual routine</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="featureTwoText">
+               <property name="styleSheet">
+                <string notr="true">color: #556977; font-size: 10pt; line-height: 135%;</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="text">
+                <string notr="true">Reduce repetitive bookkeeping steps and keep focus on the exceptions that matter.</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="heroBottomSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>12</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="cardDivider">
+       <property name="minimumSize">
+        <size>
+         <width>1</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>1</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">background: rgba(16,57,69,0.10);</string>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::VLine</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="loginCard">
+       <property name="minimumSize">
+        <size>
+         <width>430</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>470</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QFrame#loginCard QLineEdit { border: 1px solid #d8dce2; border-radius: 10px; padding: 9px 12px; background: #ffffff; }</string>
+       </property>
+       <layout class="QVBoxLayout" name="cardLayout">
+        <property name="leftMargin">
+         <number>34</number>
+        </property>
+        <property name="topMargin">
+         <number>36</number>
+        </property>
+        <property name="rightMargin">
+         <number>34</number>
+        </property>
+        <property name="bottomMargin">
+         <number>34</number>
+        </property>
+        <property name="spacing">
+         <number>14</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="loginEyebrow">
+          <property name="styleSheet">
+           <string notr="true">color: #6a7b88; font-size: 10pt; font-weight: 700; letter-spacing: 1.5px;</string>
+          </property>
+          <property name="text">
+           <string notr="true">SECURE SIGN IN</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="titleLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #16212c; font-size: 24pt; font-weight: 800;</string>
+          </property>
+          <property name="text">
+           <string>Tervetuloa</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="subtitleLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #3a4652; font-size: 11pt; line-height: 140%;</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string>Kirjaudu Google-tililläsi jatkaaksesi</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="palvelinvirheLabel">
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="googleButton">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>58</height>
+           </size>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton#googleButton { background-color: #114b47; color: #ffffff; border: none; border-radius: 14px; font-size: 12pt; font-weight: 800; }
+QPushButton#googleButton:hover { background-color: #0d3d3a; }
+QPushButton#googleButton:disabled { background-color: #c3c8cf; }</string>
+          </property>
+          <property name="text">
+           <string notr="true">Login with Google Account</string>
+          </property>
+          <property name="default">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="loginProgressBar">
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>100</number>
+          </property>
+          <property name="value">
+           <number>0</number>
+          </property>
+          <property name="textVisible">
+           <bool>false</bool>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QProgressBar#loginProgressBar { border: none; border-radius: 3px; background: rgba(16,57,69,0.12); max-height: 6px; min-height: 6px; }
+QProgressBar#loginProgressBar::chunk { background-color: #114b47; border-radius: 3px; }</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="loginHint">
+          <property name="styleSheet">
+           <string notr="true">color: #4f5b66; font-size: 9.5pt; line-height: 140%;</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+          <property name="text">
+           <string notr="true">Use your Google account to open your workspace and continue with synchronized bookkeeping data.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="cardBottomSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Expanding</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="muistaCheck">
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>Muista minut</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lisenssiLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #8d98a3; font-size: 8pt;</string>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="openExternalLinks">
+           <bool>true</bool>
+          </property>
+          <property name="textFormat">
+           <enum>Qt::RichText</enum>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="emailOtsikko">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Sähköposti</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="emailEdit">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="salaOtsikko">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Salasana</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="salaEdit">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <property name="echoMode">
+           <enum>QLineEdit::Password</enum>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="loginButton">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Kirjaudu</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="salaLabel">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Salasana</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="salasanaButton">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Unohdin salasanan</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="valikkoonCheck">
+          <property name="visible">
+           <bool>false</bool>
+          </property>
+          <property name="text">
+           <string>Lisää aloitusvalikkoon</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     </layout>
+    </widget>
+     </item>
+     <item>
+      <spacer name="cardCenterRightSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Expanding</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="cardBottomOuterSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeType">
+      <enum>QSizePolicy::Expanding</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="bottomRow">
+     <item>
+      <spacer name="bottomRowSpacerLeft">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>10</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="versioLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgba(255,255,255,0.55); font-size: 8pt;</string>
+       </property>
+       <property name="text">
+        <string>Versio</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="bottomRowSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>10</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../pic/pic.qrc"/>
+ </resources>
+</ui>

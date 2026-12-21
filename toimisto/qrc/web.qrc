@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>loading.html</file>
+        <file>autobook.png</file>
+    </qresource>
+</RCC>

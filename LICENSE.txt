@@ -1,0 +1,58 @@
+AutoBook - Open Source & Copyright Notice
+==========================================
+
+1. Origin of the software
+--------------------------
+The AutoBook client is local software that runs together with the AutoBook
+cloud-based AI financial system. It has been developed by modifying, extending
+and customising Kitsas, the open-source accounting software created by Arto
+Hyvattinen and Kitsas Oy. The multilingual chart of accounts and entry names
+have been translated and compiled from the Finnish standard chart of accounts;
+in the event of any ambiguity or conflict between the translation and the
+original Finnish text, the Finnish original shall prevail. Related translation
+clarifications and consulting services are provided only to subscribers.
+
+2. Copyright
+------------
+The copyright of the original software and original code belongs to its
+original authors. AutoBook Oy holds the copyright, as provided by law, to the
+new features, modifications, system integration and other original code it
+has independently developed.
+
+3. GNU GPLv3
+------------
+This software is released under the GNU General Public License Version 3
+(GPLv3). You may run, copy, modify and redistribute this software under the
+terms of the GPLv3.
+
+4. Modification and redistribution
+-----------------------------------
+When copying, modifying or redistributing this software or its modified
+versions, you must retain the relevant copyright and licence notices, provide
+the corresponding source code or an effective way for recipients to obtain it
+as required by the GPLv3, and clearly indicate the modifications you have
+made.
+
+5. Trademarks
+-------------
+The GPLv3 does not grant rights to the names or trademarks of AutoBook Oy
+or Kitsas Oy. This version is not released, endorsed or supported by
+Kitsas Oy. Nothing in this notice adds restrictions to, or overrides, the
+GPLv3; in case of conflict, the GPLv3 prevails.
+
+6. Full licence
+----------------
+For the complete rights and obligations regarding the use, copying,
+modification and redistribution of this software, see the full GNU General
+Public License Version 3 text, included with this software.
+
+7. Disclaimer
+-------------
+Account classifications, matching results, accounting suggestions and other
+output generated using large language model technology are for reference only
+and do not constitute accounting, tax or legal advice; the accuracy and legal
+compliance of any final bookkeeping, filing or tax payment remain the user's
+own responsibility. To the maximum extent permitted by law, AutoBook Oy
+accepts no liability for loss caused by network interruption, cloud service
+unavailability, synchronisation delay or data loss; users are advised to back
+up their local data regularly.

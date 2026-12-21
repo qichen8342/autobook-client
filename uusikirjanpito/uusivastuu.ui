@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Uusivastuu</class>
+ <widget class="QWidget" name="Uusivastuu">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>556</width>
+    <height>439</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="label">
+     <property name="text">
+      <string notr="true">&lt;p&gt;You are responsible for the accuracy and legal compliance of your bookkeeping, filings and tax payments. AI-generated classifications, matches and entry suggestions are drafts for your review and do not constitute accounting, tax or legal advice.&lt;/p&gt;&lt;p&gt;&lt;b&gt;The software is provided without warranty&lt;/b&gt;, to the extent permitted by law. This does not limit AutoBook Oy's liability for its own breach of contract or law, nor your rights under mandatory law. Back up your data regularly.&lt;/p&gt;</string>
+     </property>
+     <property name="textFormat">
+      <enum>Qt::TextFormat::RichText</enum>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Orientation::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>193</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

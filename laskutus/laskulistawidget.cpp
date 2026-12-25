@@ -23,6 +23,7 @@
 
 #include "db/kirjanpito.h"
 #include "lisaikkuna.h"
+#include "kirjaus/kirjaussivu.h"
 #include "naytin/naytinikkuna.h"
 #include "laskudlg/uusimaksumuistutusdialogi.h"
 
@@ -173,6 +174,7 @@ void LaskulistaWidget::changeEvent(QEvent *event)
 
     ui->retranslateUi(this);
     paivitaNuolienTekstit();
+    paivitaKateisvalilehti();       // käteisvälilehden teksti uudella kielellä
     paivitaTilasto();
 
     // Every tab on ui->tabs is added dynamically in the constructor/nayta()
@@ -186,7 +188,7 @@ void LaskulistaWidget::paivitaValilehdet()
 {
     // Myyntinäkymässä 5 välilehteä (LUONNOKSET..ERAANTYNEET); muissa 3, jolloin
     // KAIKKI/AVOIMET/ERAANTYNEET ovat indekseissä 0..2
-    const bool myynti = ui->tabs->count() == 5;
+    const bool myynti = perusValilehdet() == 5;
     const int siirto = myynti ? 0 : -KAIKKI;
     auto aseta = [this](int i, const QString& teksti, const QString& vihje) {
         if( i < 0 || i >= ui->tabs->count()) return;
@@ -203,13 +205,57 @@ void LaskulistaWidget::paivitaValilehdet()
     aseta(ERAANTYNEET + siirto, tr("&Erääntyneet"), tr("Laskut, joiden eräpäivä on mennyt eikä niitä ole maksettu kokonaan"));
 }
 
+int LaskulistaWidget::nykyinenLaji() const
+{
+    const int i = ui->tabs->currentIndex();
+    if( ui->tabs->tabData(i).toString() == QLatin1String("kateinen") )
+        return paalehti_ == MYYNTI ? LaskuTauluModel::KATEINEN_KORTTI : LaskuTauluModel::KATEINEN_HENKILO;
+    return perusValilehdet() == 5 ? i : i + 2;
+}
+
+int LaskulistaWidget::perusValilehdet() const
+{
+    int n = 0;
+    for( int i = 0; i < ui->tabs->count(); i++)
+        if( ui->tabs->tabData(i).toString() != QLatin1String("kateinen") ) n++;
+    return n;
+}
+
+void LaskulistaWidget::paivitaKateisvalilehti()
+{
+    // Ostoissa neljäs välilehti: käteisellä tai henkilön omilla rahoilla maksetut
+    int kateinen = -1;
+    for( int i = 0; i < ui->tabs->count(); i++)
+        if( ui->tabs->tabData(i).toString() == QLatin1String("kateinen") ) kateinen = i;
+    const bool tarvitaan = paalehti_ == OSTO || paalehti_ == MYYNTI;
+    const bool myynti = paalehti_ == MYYNTI;
+    QSignalBlocker esto(ui->tabs);
+    if( !tarvitaan && kateinen >= 0 ) {
+        if( ui->tabs->currentIndex() == kateinen )
+            ui->tabs->setCurrentIndex(0);
+        ui->tabs->removeTab(kateinen);
+        ui->view->setColumnHidden( LaskuTauluModel::MAKSAMATTA, false );
+    } else if( tarvitaan && kateinen < 0 ) {
+        kateinen = ui->tabs->addTab(QIcon(":/pic/lucide/banknote.svg"), QString());
+        ui->tabs->setTabData(kateinen, QStringLiteral("kateinen"));
+    }
+    if( tarvitaan ) {
+        ui->tabs->setTabText(kateinen, myynti ? tr("Käteis- ja korttimyynti") : tr("Käteinen / henkilön maksama"));
+        ui->tabs->setTabToolTip(kateinen, myynti
+            ? tr("Käteisellä tai kortilla maksettu myynti, jota ei täsmäytetä pankkitiliotteeseen (SM1)")
+            : tr("Kulut ja kuitit, jotka on maksettu käteisellä tai henkilön omilla rahoilla (ei yrityksen pankkitililtä)"));
+    }
+}
+
 void LaskulistaWidget::nayta(int paalehti)
 {
     paalehti_ = paalehti;
     proxy_->nollaaSuodatus();
+    // Välilehtien uudelleenrakennus ilman välivaiheen kyselyitä: paivita() lopussa kerran
+    QSignalBlocker valilehtiEsto(ui->tabs);
 
     if( paalehti == MYYNTI || paalehti == ASIAKAS) {
-        if( ui->tabs->count() < 5) {
+        if( perusValilehdet() < 5) {
             ui->tabs->insertTab(LUONNOKSET,QIcon(":/pic/lucide/circle-lightgray.svg"),tr("Luonnokset"));
             ui->tabs->insertTab(LAHETETTAVAT,QIcon(":/pic/lucide/mail.svg"),tr("Lähetettävät"));
             paivitaValilehdet();
@@ -218,7 +264,7 @@ void LaskulistaWidget::nayta(int paalehti)
             ui->kopioiNappi->setVisible(true);
         }
     } else {
-        if( ui->tabs->count() == 5) {
+        if( perusValilehdet() == 5) {
             ui->tabs->removeTab(LAHETETTAVAT);
             ui->tabs->removeTab(LUONNOKSET);
             paivitaValilehdet();
@@ -227,6 +273,8 @@ void LaskulistaWidget::nayta(int paalehti)
             ui->kopioiNappi->setVisible(false);
         }
     }
+
+    paivitaKateisvalilehti();
 
     if(paalehti == HUONEISTO) {
         proxy_->suodataViiteTyypilla(ViiteNumero::HUONEISTO);
@@ -268,7 +316,7 @@ void LaskulistaWidget::paivitaTilasto()
 {
     if( !tilastoLabel_ )
         return;
-    const int laji = ui->tabs->count() == 5 ? ui->tabs->currentIndex() : ui->tabs->currentIndex() + 2;
+    const int laji = nykyinenLaji();
     // One row per receivable/payable entry: an invoice with two such entries
     // shows twice. Count invoices once (by voucher); sum each open item
     // (era) once. Credit notes come as negative rows and reduce the totals.
@@ -293,7 +341,17 @@ void LaskulistaWidget::paivitaTilasto()
     const bool ostot = paalehti_ == OSTO || paalehti_ == TOIMITTAJA;
     const int kpl = ostot ? erat.count() : tositteet.count();
     const QString yhteensa = Euro(summa).display(true);
-    if( laji < KAIKKI )     // drafts / to be sent: nothing paid yet
+    // Käteinen / henkilön maksama: avoin vain, jos maksutilillä on erä
+    bool avoimia = false;
+    for( int i = 0; i < proxy_->rowCount() && !avoimia; i++)
+        {
+        const QVariant a = proxy_->index(i, 0).data(LaskuTauluModel::AvoinnaRooli);
+        avoimia = !a.isNull() && a.toDouble() > 0.0;
+    }
+    const bool kateislehti = laji == LaskuTauluModel::KATEINEN_HENKILO || laji == LaskuTauluModel::KATEINEN_KORTTI;
+    if( kateislehti )
+        ui->view->setColumnHidden( LaskuTauluModel::MAKSAMATTA, !avoimia );
+    if( laji < KAIKKI || (kateislehti && !avoimia) )     // drafts / to be sent / no open items
         tilastoLabel_->setText(tr("%1 laskua · yhteensä %2").arg(kpl).arg(yhteensa));
     else
         tilastoLabel_->setText(tr("%1 laskua · yhteensä %2 · maksettu %3 · avoinna %4")
@@ -311,11 +369,11 @@ void LaskulistaWidget::paivitaNuolienTekstit()
 
 void LaskulistaWidget::paivita()
 {
-    int laji = ui->tabs->count() == 5 ? ui->tabs->currentIndex() : ui->tabs->currentIndex() + 2;
+    int laji = nykyinenLaji();
 
     // Open and overdue invoices are always listed in full: a date range
     // would hide older unpaid invoices. The date controls are for the others.
-    const bool pvmKaytossa = laji != AVOIMET && laji != ERAANTYNEET;
+    const bool pvmKaytossa = laji != AVOIMET && laji != ERAANTYNEET;      // käteinen/henkilö: aikaväli käytössä
     for( QWidget* w : std::initializer_list<QWidget*>{ui->alkupvm, ui->loppupvm, edellinenNappi_, kuukausiNappi_, seuraavaNappi_})
         if( w ) w->setEnabled(pvmKaytossa);
 
@@ -484,8 +542,10 @@ void LaskulistaWidget::muokkaa()
     if( tyyppi >= TositeTyyppi::MYYNTILASKU && tyyppi <= TositeTyyppi::MAKSUMUISTUTUS) {
         LaskuDialogiTehdas::naytaLasku(tositeId);
     } else {
-        LisaIkkuna *lisa = new LisaIkkuna(this);
-        lisa->naytaTosite(tositeId);
+        // Ostot ja tuodut (esim. CSV) tositteet: viennit ensin, alkuperäinen tiedosto napista
+        LisaIkkuna *lisa = new LisaIkkuna;
+        if( KirjausSivu* sivu = lisa->kirjaa(tositeId, -1, QList<int>(), KirjausSivu::PALATAAN_AINA) )
+            sivu->vientiNakyma();
     }
 }
 

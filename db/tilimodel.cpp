@@ -400,6 +400,13 @@ Tili TiliModel::tiliTyypilla(const QString &tyyppikoodi) const
     return Tili();
 }
 
+int TiliModel::eiKirjaustaTili() const
+{
+    // Vain DX-tyyppinen tili, kuten taustalla (abk_is_elsewhere): ei
+    // varatiliä 9999, ettei client ja tausta tulkitse tiliä eri tavoin
+    return tiliTyypilla(QStringLiteral("DX")).numero();
+}
+
 void TiliModel::lataa(QVariantList lista)
 {
     beginResetModel();

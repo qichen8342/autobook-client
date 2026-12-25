@@ -98,6 +98,12 @@ public:
     Tili tiliTyypilla(TiliLaji::TiliLuonne tyyppi) const;
     Tili tiliTyypilla(const QString& tyyppikoodi) const;
 
+    /**
+     * @brief "Ei kirjausta / muualla kirjattu" -tili: tilikartan DX-tyyppinen tili.
+     * 0 jos tilikartassa ei ole DX-tiliä (sama sääntö kuin taustalla).
+     */
+    int eiKirjaustaTili() const;
+
     void lataa(QVariantList lista);
 
     void asetaSuosio(int tili, Tili::TiliTila tila);

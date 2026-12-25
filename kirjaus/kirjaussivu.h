@@ -33,6 +33,7 @@ class KitupiikkiIkkuna;
 class SelausWg;
 class TallennettuWidget;
 class NaytaLiiteWidget;
+class QPushButton;
 
 /**
  * @brief Sivu, jolla kirjaukset tehdään
@@ -62,6 +63,8 @@ public:
 
     void tallennettu(int tunnus, const QDate& paiva, const QString& sarja, int tila);
     void piilotaTallennus();
+    /** Viennit ensin: liite piiloon, napista näkyviin (esim. tuodut CSV-tositteet) */
+    void vientiNakyma();
 
 signals:
     /**
@@ -87,6 +90,7 @@ protected:
     KirjausWg *kirjauswg;
     NaytaLiiteWidget *liitewg;
     QSplitter *splitter;
+    QPushButton *liiteNappi_ = nullptr;
     TallennettuWidget* tallennettuWidget_;
 
     /**

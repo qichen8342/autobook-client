@@ -32,6 +32,9 @@
 
 #include "muumuokkausdlg.h"
 #include "kieli/kielet.h"
+#include "lisaikkuna.h"
+#include <QDateTime>
+#include <QLocale>
 #include "tools/kphaku.h"
 
 #include <QHeaderView>
@@ -1052,7 +1055,7 @@ void ViennitView::muokkaaTasmaysta(int rivi)
         }
         for( const QString& k : v.value("matchCode").toString().split(" || ", Qt::SkipEmptyParts))
             if( !koodit.contains(k.trimmed())) koodit.append(k.trimmed());
-        if( syy.isEmpty()) syy = v.value("matchReason").toString();
+        if( syy.isEmpty()) syy = TositeViennit::tasmaysSyyTeksti(v);
         // Pilven sääntö: ryhmä ohitetaan vain, jos KAIKKI sen rivit ovat SM1
         rahaRivit++;
         if( v.value("specialMarker1").toString().trimmed().compare(QStringLiteral("SM1"), Qt::CaseInsensitive) == 0)
@@ -1107,6 +1110,7 @@ void ViennitView::muokkaaTasmaysta(int rivi)
     QLineEdit* koodi = new QLineEdit(koodit.join(QStringLiteral(" || ")), &dlg);
     koodi->setReadOnly(true);
     leiska->addWidget(koodi);
+    QLabel* syyLabel = nullptr;
     if( !syy.isEmpty()) {
         // Format document: reason into human-readable form
         QString syyNaytto = syy;
@@ -1120,10 +1124,165 @@ void ViennitView::muokkaaTasmaysta(int rivi)
             }
             if( !osat.isEmpty() ) syyNaytto = osat.join(QStringLiteral(", "));
         }
-        QLabel* syyLabel = new QLabel(tr("Täsmäytyksen peruste") + QStringLiteral(": ") + syyNaytto, &dlg);
+        syyLabel = new QLabel(tr("Täsmäytyksen peruste") + QStringLiteral(": ") + syyNaytto, &dlg);
         syyLabel->setWordWrap(true);
         syyLabel->setToolTip(syy);
         leiska->addWidget(syyLabel);
+    }
+
+    // Vastapuoli: pankkitositteella näytetään täsmätyt laskut/kuitit, muilla
+    // täsmätty pankkitapahtuma (GET /match/counterpart, pilvi ratkaisee koodin)
+    QString vastaKoodi;
+    for( const QString& k : std::as_const(koodit) )
+        if( !k.trimmed().isEmpty() ) { vastaKoodi = k.trimmed(); break; }
+    if( !vastaKoodi.isEmpty() && tositeId > 0 ) {
+        QLabel* vastaOtsikko = new QLabel(omaPankki ? tr("Täsmätyt tositteet") : tr("Täsmätty pankkitapahtuma"), &dlg);
+        QFont lihava = vastaOtsikko->font(); lihava.setBold(true);
+        vastaOtsikko->setFont(lihava);
+        leiska->addWidget(vastaOtsikko);
+        QTreeWidget* vastaPuu = new QTreeWidget(&dlg);
+        vastaPuu->setColumnCount(5);
+        vastaPuu->setHeaderLabels({ tr("Vastapuoli"), tr("Tili"), tr("Debet"), tr("Kredit"), tr("Täsmäytyksen peruste") });
+        vastaPuu->setRootIsDecorated(true);
+        vastaPuu->setMinimumHeight(140);
+        vastaPuu->setUniformRowHeights(true);
+        QTreeWidgetItem* latautuu = new QTreeWidgetItem(vastaPuu, { tr("Ladataan...") });
+        Q_UNUSED(latautuu)
+        leiska->addWidget(vastaPuu);
+        QPushButton* avaaNappi = new QPushButton(QIcon(":/pic/lucide/file-text.svg"), tr("Avaa tosite"), &dlg);
+        avaaNappi->setEnabled(false);
+        QHBoxLayout* avaaRivi = new QHBoxLayout;
+        avaaRivi->addStretch();
+        avaaRivi->addWidget(avaaNappi);
+        leiska->addLayout(avaaRivi);
+
+        auto valittuTosite = [vastaPuu]() -> int {
+            QTreeWidgetItem* i = vastaPuu->currentItem();
+            while( i && i->parent() ) i = i->parent();
+            return i ? i->data(0, Qt::UserRole).toInt() : 0;
+        };
+        connect(vastaPuu, &QTreeWidget::currentItemChanged, &dlg, [avaaNappi, valittuTosite] {
+            avaaNappi->setEnabled(valittuTosite() > 0);
+        });
+        // Modaalinen dialogi estäisi uuden ikkunan käytön: suljetaan ensin,
+        // avataan tosite vasta kun dialogi on poissa
+        auto avaa = [&dlg, valittuTosite] {
+            const int id = valittuTosite();
+            if( id <= 0 ) return;
+            QTimer::singleShot(0, qApp, [id] {
+                LisaIkkuna* ikkuna = new LisaIkkuna;
+                ikkuna->kirjaa(id, -1, QList<int>(), KirjausSivu::PALATAAN_AINA);     // naytaTosite() loisi toisen ikkunan
+            });
+            dlg.reject();
+        };
+        connect(avaaNappi, &QPushButton::clicked, &dlg, avaa);
+        connect(vastaPuu, &QTreeWidget::itemDoubleClicked, &dlg, avaa);
+
+        QPointer<QTreeWidget> puuP(vastaPuu);
+        QPointer<QLabel> syyP(syyLabel);
+        QPointer<QDialog> vastaDlg(&dlg);
+        KpKysely* vastaKysely = kpk(QStringLiteral("/match/counterpart"));
+        vastaKysely->lisaaAttribuutti(QStringLiteral("tosite"), tositeId);
+        vastaKysely->lisaaAttribuutti(QStringLiteral("koodi"), vastaKoodi);
+        connect(vastaKysely, &KpKysely::vastaus, &dlg, [puuP, syyP, vastaDlg, leiska](QVariant* data) {
+            if( !puuP ) return;
+            const QVariantMap vastaus = data ? data->toMap() : QVariantMap();
+            puuP->clear();
+            const QString teksti = vastaus.value("matchReasonText").toString();
+            if( !teksti.isEmpty() ) {
+                const QString kuka = vastaus.value("matchedByUser").toString();
+                const QDateTime milloin = QDateTime::fromString(vastaus.value("matchedAt").toString(), Qt::ISODate);
+                QString lisa;
+                if( !kuka.isEmpty() || milloin.isValid() )
+                    lisa = QStringLiteral(" (") + QStringList{ kuka, milloin.isValid() ? QLocale().toString(milloin.toLocalTime(), QLocale::ShortFormat) : QString() }
+                            .filter(QRegularExpression(QStringLiteral("\\S"))).join(QStringLiteral(", ")) + QStringLiteral(")");
+                if( syyP )
+                    syyP->setText(tr("Täsmäytyksen peruste") + QStringLiteral(": ") + teksti + lisa);
+                else if( vastaDlg ) {
+                    QLabel* uusi = new QLabel(tr("Täsmäytyksen peruste") + QStringLiteral(": ") + teksti + lisa, vastaDlg);
+                    uusi->setWordWrap(true);
+                    leiska->insertWidget(leiska->indexOf(puuP) - 1, uusi);
+                }
+            }
+            const QVariantList vastapuolet = vastaus.value("counterparts").toList();
+            if( vastapuolet.isEmpty() ) {
+                new QTreeWidgetItem(puuP, { tr("Ei täsmättyä vastapuolta") });
+                return;
+            }
+            for( const QVariant& vv : vastapuolet ) {
+                const QVariantMap v = vv.toMap();
+                const QDate pvm = QDate::fromString(v.value("pvm").toString(), Qt::ISODate);
+                const QString tunnus = v.value("tunnus").toString();
+                const QString kumppani = v.value("kumppani").toMap().value("nimi").toString();
+                // Tosite omalle rivilleen: tunnus · päivä · täsmätty summa
+                const bool rajattu = v.value("restricted").toBool();
+                QStringList otsikko{ tunnus.isEmpty() ? QString() : tr("Tosite %1").arg(tunnus),
+                                     pvm.isValid() ? pvm.toString(QStringLiteral("d.M.yyyy")) : QString(),
+                                     tr("Täsmätty %1").arg(Euro::fromVariant(v.value("matchedAmount")).display(true)) };
+                if( rajattu ) otsikko << tr("Luonnos tai poistettu tosite");
+                otsikko.removeAll(QString());
+                QTreeWidgetItem* ylarivi = new QTreeWidgetItem(puuP);
+                ylarivi->setText(0, otsikko.join(QStringLiteral(" · ")));
+                ylarivi->setData(0, Qt::UserRole, rajattu ? 0 : v.value("tosite").toInt());
+                QFont ylaFontti = ylarivi->font(0); ylaFontti.setBold(true);
+                ylarivi->setFont(0, ylaFontti);
+                // Peruste tositteen riville (vastapuolikohtainen, muuten koko ryhmän)
+                QString peruste = v.value("matchReasonText").toString();
+                if( peruste.isEmpty() ) peruste = vastaus.value("matchReasonText").toString();
+                // Lyhyt muoto täsmänneistä kriteereistä: "Automaattinen: viite + summa"
+                const QString kuka = (v.value("matchedBy").toString().isEmpty() ? vastaus.value("matchedBy") : v.value("matchedBy")).toString();
+                QVariantList kriteerit = v.value("criteria").toList();
+                if( kriteerit.isEmpty() ) kriteerit = vastaus.value("criteria").toList();
+                QStringList osat;
+                for( const QVariant& kv : std::as_const(kriteerit) ) {
+                    const QVariantMap k = kv.toMap();
+                    if( !k.value("ok").toBool() ) continue;
+                    const QString avain = k.value("key").toString();
+                    if( avain == QLatin1String("reference") ) osat << tr("viite");
+                    else if( avain == QLatin1String("amount") ) osat << tr("summa");
+                    else if( avain == QLatin1String("date") ) osat << tr("päivä");
+                    else if( avain == QLatin1String("partner") ) osat << tr("nimi");
+                    else if( avain == QLatin1String("iban") ) osat << tr("IBAN");
+                }
+                QString lyhyt;
+                if( kuka == QLatin1String("manual") )
+                    lyhyt = tr("Käsin yhdistetty");
+                else if( !osat.isEmpty() )
+                    lyhyt = tr("Automaattinen: %1").arg(osat.join(QStringLiteral(" + ")));
+                else
+                    lyhyt = peruste;
+                ylarivi->setText(4, lyhyt);
+                ylarivi->setToolTip(4, peruste);
+                if( rajattu )
+                    continue;
+                for( const QVariant& rv : v.value("rows").toList() ) {
+                    const QVariantMap r = rv.toMap();
+                    QTreeWidgetItem* ri = new QTreeWidgetItem(ylarivi);
+                    ri->setText(0, kumppani);       // vastapuolen nimi rivin alussa
+                    ri->setText(1, QStringLiteral("%1 %2").arg(r.value("tili").toString(), r.value("tiliNimi").toString()).trimmed());
+                    const Euro debet = Euro::fromVariant(r.value("debet"));
+                    const Euro kredit = Euro::fromVariant(r.value("kredit"));
+                    if( debet ) ri->setText(2, debet.display(true));
+                    if( kredit ) ri->setText(3, kredit.display(true));
+                    ri->setTextAlignment(2, Qt::AlignRight | Qt::AlignVCenter);
+                    ri->setTextAlignment(3, Qt::AlignRight | Qt::AlignVCenter);
+                }
+                ylarivi->setExpanded(true);
+            }
+            for( int c = 0; c < 4; c++ ) puuP->resizeColumnToContents(c);
+            if( puuP->topLevelItemCount() == 1 )
+                puuP->setCurrentItem(puuP->topLevelItem(0));
+        });
+        connect(vastaKysely, &KpKysely::virhe, &dlg, [puuP](int, const QString& selitys, QVariant vastaus) {
+            if( !puuP ) return;
+            puuP->clear();
+            const QVariantMap m = vastaus.toMap();
+            QString viesti = m.value("message").toString();
+            if( viesti.isEmpty() ) viesti = selitys;
+            if( viesti.isEmpty() ) viesti = Kielet::jarjestelmaIlmoitus(m.value("code").toString());
+            new QTreeWidgetItem(puuP, { tr("Vastapuolta ei voitu ladata: %1").arg(viesti) });
+        });
+        vastaKysely->kysy();
     }
 
     QDialogButtonBox* napit = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dlg);

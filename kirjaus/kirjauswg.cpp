@@ -214,7 +214,9 @@ KirjausWg::KirjausWg(KirjausSivu *parent, QList<int> selauslista)
 
     connect( ui->tositePvmEdit, &KpDateEdit::dateChanged, this, [this]  (const QDate& pvm) { this->tosite()->asetaPvm(pvm);} );
     connect( ui->otsikkoEdit, &QLineEdit::textChanged, this, [this] { this->tosite()->setData(Tosite::OTSIKKO, ui->otsikkoEdit->text()); });
-    connect( ui->sarjaCombo, &QComboBox::currentTextChanged, this, [this] (const QString& teksti)  { this->tosite()->asetaSarja( teksti); });
+    // Tositesarja määräytyy tositetyypistä (Asetukset > Tositesarjat); käyttäjä ei voi muuttaa sitä (päätös 2026-12-22).
+    // Siksi combo on vain näyttö: ei yhteyttä combo -> tosite, muuten clear()/addItems() kirjoittaisi väärän sarjan.
+    ui->sarjaCombo->setEnabled(false);
     connect( ui->kommentitEdit, &QPlainTextEdit::textChanged, this, [this] { this->tosite()->asetaKommentti(ui->kommentitEdit->toPlainText());});
     // Search/filter box (non-apuri) or matchCode display (apuri): click on read-only → open reconciliation dialog
     connect(ui->matchCodeEdit, &QLineEdit::textChanged, this, [this](const QString& teksti) {
@@ -248,9 +250,9 @@ KirjausWg::KirjausWg(KirjausSivu *parent, QList<int> selauslista)
         paivitaMatchCodeNakyvyys();
     });
     connect( tosite(), &Tosite::tunnisteMuuttui, this, &KirjausWg::tunnisteVaihtui);
-    connect( tosite(), &Tosite::sarjaMuuttui, this, [this] (const QString& sarja) {
-        this->ui->sarjaCombo->setCurrentText(sarja);
-    });
+    // Näytetään aina tyypin mukainen sarja (kirjattu: oma sarjansa), ei signaalin raakaa arvoa:
+    // ladattu saapunut verkkolasku tai nollaus lähettäisi tyhjän ja kenttä katoaisi.
+    connect( tosite(), &Tosite::sarjaMuuttui, this, [this] { naytaSarja( odotettuSarja() ); });
     connect( tosite(), &Tosite::tyyppiMuuttui, this, &KirjausWg::tositeTyyppiVaihtui);
     connect( tosite(), &Tosite::kommenttiMuuttui, this, &KirjausWg::paivitaKommentti);
     connect( tosite()->liitteet(), &LiitteetModel::liitettaTallennetaan, tosite(), &Tosite::tarkasta );
@@ -581,8 +583,8 @@ void KirjausWg::tositeLadattu()
         const qlonglong netCents = w9.value(QStringLiteral("netCents")).toLongLong();
         const double netEuro = qAbs(netCents) / 100.0;
         ui->warning9999Label->setText(
-            tr("Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L1 €. Tarkista.")
-                .arg(netEuro, 0, 'f', 2));
+            tr("Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L2 €. Tarkista.")
+                .arg(kp()->tilit()->eiKirjaustaTili()).arg(netEuro, 0, 'f', 2));
         ui->warning9999Label->setVisible(true);
     } else {
         ui->warning9999Label->setVisible(false);
@@ -795,6 +797,9 @@ void KirjausWg::tallenna(int tilaan)
             apuri_->tositteelle();
         if( !kululaskuVelkaVahvistettu() )
             return;
+        // Kirjattaessa sarja tyypin mukaan (myös saapuneet verkkolaskut ja luonnokset)
+        if( tilaan >= Tosite::KIRJANPIDOSSA && tosite()->tositetila() < Tosite::KIRJANPIDOSSA )
+            tosite()->asetaSarja( odotettuSarja() );
     }
 
     int tila = tosite()->tila();
@@ -915,7 +920,12 @@ QString KirjausWg::tallennusVirheTeksti(const QString &koodi, const QVariantMap 
         return tr("Tämä kululasku on liitetty työntekijälle. Maksa se palkanlaskennan Kululaskut-sivulla, ei tällä tositteella.");
     if( koodi == QStringLiteral("tosite_stale_version") )
         return tr("Joku muu on muokannut tätä tositetta sillä välin. Avaa tosite uudelleen nähdäksesi uusimman version.");
-    return data.value("virhe").toString();
+    QString teksti = data.value("detail").toString();
+    if( teksti.isEmpty() )
+        teksti = data.value("virhe").toString();
+    if( teksti.isEmpty() && !koodi.isEmpty() )
+        teksti = Kielet::jarjestelmaIlmoitus(koodi);
+    return teksti;
 }
 
 void KirjausWg::tallennusVirheDetail(int virhe, const QString& koodi, const QVariant& data)
@@ -1055,8 +1065,8 @@ void KirjausWg::teeNollaus()
     if( pvm > kp()->tilikaudet()->kirjanpitoLoppuu())
         pvm = kp()->tilikaudet()->kirjanpitoLoppuu();
     tosite()->asetaPvm(pvm);
-    ui->sarjaCombo->clear();
-    ui->sarjaCombo->addItems(kp()->tositeSarjat());
+    // Sarjakenttä on vain näyttö: ei valintalistaa, näytetään tyypin mukainen sarja
+    naytaSarja( odotettuSarja() );
 
     const int maksatusIndex = ui->tabWidget->indexOf(maksatusTab_);
     const bool maksatusNakyvissa = maksatusIndex > -1;
@@ -1611,9 +1621,7 @@ void KirjausWg::tunnisteVaihtui(int tunniste)
         ui->tunnisteLabel->setText(tr("Uusi tosite"));
     else
         ui->tunnisteLabel->setText( Tosite::tilateksti(tosite()->tositetila()) );
-    QString sarja = tosite()->sarja();
-    ui->sarjaLabel->setVisible( kp()->asetukset()->onko(AsetusModel::EriSarjaan) || kp()->asetukset()->onko(AsetusModel::KateisSarjaan) || !sarja.isEmpty() );
-    ui->sarjaCombo->setVisible( kp()->asetukset()->onko(AsetusModel::EriSarjaan) || kp()->asetukset()->onko(AsetusModel::KateisSarjaan) || !sarja.isEmpty() );
+    naytaSarja( odotettuSarja() );
 
     int omaIndeksi = selausLista_.indexOf( tosite()->id() );
 
@@ -1661,11 +1669,36 @@ void KirjausWg::tunnisteVaihtui(int tunniste)
 
 }
 
+// Tositesarja määräytyy aina tositetyypistä (Asetukset > Tositesarjat), käyttäjä ei valitse sitä.
+// Kirjaamaton tosite (uusi, luonnos, saapunut verkkolasku) saa sarjan tyypin mukaan;
+// kirjattu tosite pitää sarjansa, ettei tositenumero muutu.
+QString KirjausWg::odotettuSarja() const
+{
+    if( tosite_->tositetila() >= Tosite::KIRJANPIDOSSA )
+        return tosite_->sarja();
+    return kp()->tositeTyypit()->sarja( tosite_->tyyppi(), sarjaKateinen_ );
+}
+
+void KirjausWg::naytaSarja(const QString &sarja)
+{
+    // Täsmälleen yksi rivi = näytettävä sarja (combo on lukittu, ei valintalistaa)
+    ui->sarjaCombo->clear();
+    if( !sarja.isEmpty() )
+        ui->sarjaCombo->addItem(sarja);
+    // Tyhjää kenttää ei näytetä: asiakas luulisi sen virheeksi
+    ui->sarjaLabel->setVisible( !sarja.isEmpty() );
+    ui->sarjaCombo->setVisible( !sarja.isEmpty() );
+}
+
 void KirjausWg::paivitaSarja(bool kateinen)
 {
-    if( (kp()->asetukset()->onko(AsetusModel::EriSarjaan) || kp()->asetukset()->onko(AsetusModel::KateisSarjaan)) &&
-         !tosite()->id()   )
-        tosite()->asetaSarja( kp()->tositeTyypit()->sarja( tosite_->tyyppi(), kateinen ) ) ;
+    sarjaKateinen_ = kateinen;
+    const QString sarja = odotettuSarja();
+    // Uudelle tositteelle sarja heti; tallennetulle (luonnos, saapunut) vain näyttö,
+    // ettei pelkkä avaaminen merkitse tositetta muokatuksi. Sarja kirjoitetaan kirjattaessa (tallenna).
+    if( !tosite()->id() )
+        tosite()->asetaSarja( sarja );
+    naytaSarja( sarja );
 }
 
 

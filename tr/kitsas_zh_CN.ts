@@ -4211,6 +4211,26 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
 <context>
     <name>FinvoiceHaku</name>
     <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Aiemmin maksettu</source>
+        <translation>以前已付</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Laskun pankkiviivakoodi ei vastaa tunnistettua tilinumeroa tai viitenumeroa, eikä viivakoodia käytetty – tarkista maksutiedot alkuperäisestä laskusta</source>
+        <translation>发票上的银行条形码与识别出的账号或参考号不一致，程序没有采用条形码，请对照原始发票人工核对付款信息</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Tilinumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>账号没有识别出来，已从银行条形码补上</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Viitenumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>参考号没有识别出来，已从银行条形码补上</translation>
+    </message>
+    <message>
         <source>Ennakkoveron kirjauksen tiliä ei löydy tilikartasta – kirjaa lasku käsin.</source>
         <translation>科目表里找不到预缴税记账用的科目——请手工记账。</translation>
     </message>
@@ -4472,6 +4492,26 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
         <source>ei kirjauksia</source>
         <translation>没有记录</translation>
     </message>
+    <message>
+        <source>Verkkolaskun sisältöä ei voitu lukea. Kirjaa lasku käsin liitteen mukaan.</source>
+        <translation>这张电子发票内容读不出来，请按附件手工录入。</translation>
+    </message>
+    <message>
+        <source>Laskun arvonlisäverotiedot ovat puutteelliset – tarkista alv alkuperäisestä laskusta.</source>
+        <translation>发票的增值税信息不完整——请对照原始发票检查增值税。</translation>
+    </message>
+    <message>
+        <source>%1 laskua odottaa vielä lukemista verkkolaskuoperaattorilta.</source>
+        <translation>有 %1 张发票还在等待从运营商读取。</translation>
+    </message>
+    <message>
+        <source>Automaattinen tiliöinti epäonnistui tällä kertaa – valitse tilit itse.</source>
+        <translation>这次自动分类没成功，请自己选择科目。</translation>
+    </message>
+    <message>
+        <source>Laskun käännöstä ei saatu tällä kertaa – alkuperäinen lasku on liitteenä.</source>
+        <translation>这次没拿到发票翻译，原始发票在附件里。</translation>
+    </message>
 </context>
 <context>
     <name>FinvoiceToimittaja</name>
@@ -4572,6 +4612,10 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
         <location filename="../laskutus/toimittaja/finvoicetoimittaja.cpp" line="212"/>
         <source>Verkkolaskun liitteet saavat olla yhteensä enintään 1 Mt (nyt %1 kt).</source>
         <translation>电子发票附件总大小不能超过 1 MB（当前 %1 KB）。</translation>
+    </message>
+    <message>
+        <source>Verkkolaskuoperaattori ei vastannut, joten lähetyksen tulos on tuntematon. Tarkista Maventasta, lähtikö lasku, ennen kuin lähetät sen uudelleen.</source>
+        <translation>电子发票运营商没有回应，发送结果未知。请先到 Maventa 核对发票是否已发出，再决定是否重发。</translation>
     </message>
 </context>
 <context>
@@ -6080,6 +6124,16 @@ ohje</source>
 <context>
     <name>KiertoWidget</name>
     <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Laskun maksettava summa (%1) ja aiemmin suoritettu osuus (%2) eivät täsmää laskun summaan %L3 €. Maksukoodeissa on koko summa – tarkista maksettava määrä alkuperäisestä laskusta.</source>
+        <translation>发票上的本次要付（%1）和以前已付（%2）加起来不等于发票总额 %L3 €。付款码按总额生成，请对照原始发票核对实际要付多少。</translation>
+    </message>
+    <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Maksettavaa nyt %L1 €. Aiemmin suoritettu %L2 € on vähennetty laskulta.</source>
+        <translation>本次只需付 %L1 €，%L2 € 已用以前的付款抵扣。</translation>
+    </message>
+    <message>
         <location filename="../kierto/kiertowidget.cpp" line="227"/>
         <source>puh. %1 
 </source>
@@ -6187,9 +6241,29 @@ Ohjelman ohjeet löytyvät %1</source>
         <source>Asetuksen muutosta ei tallennettu palvelimelle (%1). Yritä uudelleen.</source>
         <translation>设置的修改未能保存到服务器（%1）。请重试。</translation>
     </message>
+    <message>
+        <source>Asetuksia ei tallennettu. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>设置没有保存成功，请检查网络后再试。</translation>
+    </message>
+    <message>
+        <source>Joku muu on muuttanut asetuksia. Avaa asetukset uudelleen ja tallenna sitten.</source>
+        <translation>设置已被别人修改，请重新打开后再保存。</translation>
+    </message>
+    <message>
+        <source>Asetuksia ei tallennettu</source>
+        <translation>设置没有保存</translation>
+    </message>
 </context>
 <context>
     <name>KirjausSivu</name>
+    <message>
+        <source>Näytä alkuperäinen tiedosto</source>
+        <translation>显示原始文件</translation>
+    </message>
+    <message>
+        <source>Piilota alkuperäinen tiedosto</source>
+        <translation>隐藏原始文件</translation>
+    </message>
     <message>
         <location filename="../kirjaus/kirjaussivu.cpp" line="99"/>
         <source>Nykyistä kirjausta on muokattu. Poistutko sivulta tallentamatta tekemiäsi muutoksia?</source>
@@ -7007,8 +7081,8 @@ Jos tuonti on tarkoitus tehdä uudelleen, poista ensin vanha tosite.</source>
         <translation>%1 请检查该行的科目或凭证类型。</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L1 €. Tarkista.</source>
-        <translation>科目 9999（别处已记账）在这张凭证里借贷不相等，相差 %L1 欧。请检查。</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L2 €. Tarkista.</source>
+        <translation>科目 %1（别处已记账）在这张凭证里借贷不相等，相差 %L2 欧。请检查。</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää: erotus %L1 €. Tositetta ei voi kirjata kirjanpitoon.</source>
@@ -8532,6 +8606,11 @@ osoite</source>
     <name>LaskuTauluModel</name>
     <message>
         <location filename="../model/laskutaulumodel.cpp"/>
+        <source>Maksettu tililtä %1 %2</source>
+        <translation>付款科目 %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../model/laskutaulumodel.cpp"/>
         <source>Merkitty maksetuksi %1, maksu ei vielä tiliotteella</source>
         <translation>已于 %1 标记为已付，银行流水尚未到账</translation>
     </message>
@@ -8867,6 +8946,26 @@ osoite</source>
 </context>
 <context>
     <name>LaskulistaWidget</name>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteisellä tai kortilla maksettu myynti, jota ei täsmäytetä pankkitiliotteeseen (SM1)</source>
+        <translation>用现金或刷卡收款、不和银行流水核对的销售（SM1）</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteis- ja korttimyynti</source>
+        <translation>现金及刷卡销售</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Kulut ja kuitit, jotka on maksettu käteisellä tai henkilön omilla rahoilla (ei yrityksen pankkitililtä)</source>
+        <translation>用现金或个人自己的钱支付的费用和小票（不是从公司银行账户付的）</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteinen / henkilön maksama</source>
+        <translation>现金支付/个人垫付</translation>
+    </message>
     <message>
         <location filename="../laskutus/laskulistawidget.ui" line="14"/>
         <source>Form</source>
@@ -12121,6 +12220,11 @@ Odota...</source>
     <name>PalkkaApuri</name>
     <message>
         <location filename="../apuri/palkkaapuri.cpp"/>
+        <source>Näitä vientejä ei voitu sijoittaa lomakkeen kenttiin (katso Viennit-välilehti):</source>
+        <translation>以下分录无法放进表格里的栏目（请看“分录”页）：</translation>
+    </message>
+    <message>
+        <location filename="../apuri/palkkaapuri.cpp"/>
         <source>Tämä palkkatosite on luotu palkkamoduulissa. Muuta palkkaa palkkamoduulissa ja luo tosite uudelleen.</source>
         <translation>此工资凭证由工资模块生成。请在工资模块中修改工资并重新生成凭证。</translation>
     </message>
@@ -12667,6 +12771,10 @@ Käänny tarvittaessa kirjanpidon ammattilaisen puoleen</source>
         <location filename="../maaritys/perusvalinnat.cpp" line="222"/>
         <source>%L1 Mt</source>
         <translation>%L1 MB</translation>
+    </message>
+    <message>
+        <source>Valinnan jälkeen ei voi muuttaa. Ota tarvittaessa yhteyttä asiakaspalveluun.</source>
+        <translation>选定后不能修改，如需修改请联系客服。</translation>
     </message>
 </context>
 <context>
@@ -18600,8 +18708,8 @@ Tallennetaanko tosite silti?</source>
         <translation>……共 %1 样商品</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
-        <translation>科目 9999（别处已记账）在这张凭证里借贷不相等。请打开凭证检查。</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
+        <translation>科目 %1（别处已记账）在这张凭证里借贷不相等。请打开凭证检查。</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää. Avaa tosite ja tarkista.</source>
@@ -18673,7 +18781,7 @@ Tallennetaanko tosite silti?</source>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="80"/>
         <source>Tuonti</source>
-        <translation>导入</translation>
+        <translation>导入/网盘</translation>
     </message>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="81"/>
@@ -19316,6 +19424,28 @@ Rakennuspalveluiden ostoista pitäisi tilittää arvonlisäveroa %L1 €</source
 </context>
 <context>
     <name>TuloMenoApuri</name>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Aiemmin maksettu osuus</source>
+        <translation>以前已付部分</translation>
+    </message>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Tämän laskun ostovelka on jaettu kahdelle riville: nyt maksettava osuus ja aiemmin maksettu osuus. Tällä lomakkeella tehty muutos yhdistää ne yhdeksi riviksi.
+
+Jos haluat säilyttää jaon, sulje tosite tallentamatta ja tee muutos suoraan vientiriveille.</source>
+        <translation>这张发票的应付账款分成了两行：本次要付的部分和以前已付的部分。在这个表单里修改会把它们合并成一行。
+
+如果要保留这两行，请不保存关闭凭证，然后直接在分录行里修改。</translation>
+    </message>
+    <message>
+        <source>Tilikartasta puuttuu Muualla kirjattu -tili. Lisää se tilikarttaan (tyyppi Kirjattu muualla).</source>
+        <translation>科目表缺少“别处已记账”科目。请在科目表中添加一个（类型：别处已记账）。</translation>
+    </message>
+    <message>
+        <source>Rivi %1 / %2</source>
+        <translation>第 %1 / %2 行</translation>
+    </message>
         <message>
         <source>Näytä tuotteet</source>
         <translation>查看商品</translation>
@@ -19331,8 +19461,8 @@ Rakennuspalveluiden ostoista pitäisi tilittää arvonlisäveroa %L1 €</source
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.cpp"/>
-        <source>Merkitäänkö kaikki tositteen rivit tilille 9999 (ei kirjausta)?</source>
-        <translation>确定将凭证所有分录的科目设为 9999（不入账）吗？</translation>
+        <source>Merkitäänkö kaikki tositteen rivit tilille %1 (ei kirjausta)?</source>
+        <translation>确定将凭证所有分录的科目设为 %1（不入账）吗？</translation>
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.ui"/>
@@ -21994,6 +22124,11 @@ Ystävällisin terveisin
 <context>
     <name>VeroMaaritys</name>
     <message>
+        <location filename="../maaritys/veromaaritys.cpp"/>
+        <source>Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen.</source>
+        <translation>税务局的服务没有响应，请稍后重试。</translation>
+    </message>
+    <message>
         <source>Sähköinen arvonlisäveroilmoittaminen</source>
         <translation>增值税电子申报</translation>
     </message>
@@ -23297,6 +23432,101 @@ Voit lähettää sen verottajalle ilmoitin.fi-palvelulla, kun olet tarkistanut t
 <context>
     <name>ViennitView</name>
     <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>viite</source>
+        <translation>参考号</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>summa</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>päivä</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>nimi</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Käsin yhdistetty</source>
+        <translation>手工关联</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Automaattinen: %1</source>
+        <translation>自动：%1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätyt tositteet</source>
+        <translation>对上的单据</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty pankkitapahtuma</source>
+        <translation>对上的银行流水</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuoli</source>
+        <translation>对方</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Debet</source>
+        <translation>借方</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Kredit</source>
+        <translation>贷方</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ladataan...</source>
+        <translation>加载中...</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Avaa tosite</source>
+        <translation>打开凭证</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ei täsmättyä vastapuolta</source>
+        <translation>没有对上的单据</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Tosite %1</source>
+        <translation>凭证 %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty %1</source>
+        <translation>已对上 %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Luonnos tai poistettu tosite</source>
+        <translation>草稿或已删除的凭证</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuolta ei voitu ladata: %1</source>
+        <translation>无法加载对方单据：%1</translation>
+    </message>
+    <message>
         <source>Onko tämä asiakirja tarkistettu?</source>
         <translation>这张单据已经核对过了吗？</translation>
     </message>
@@ -24009,6 +24239,34 @@ Avaa sivu uudelleen, tarkista uusin sisältö ja tee muutoksesi sen jälkeen uud
     <message>
         <source>Tiedosto lisätään tähän tositteeseen.</source>
         <translation>文件加到当前凭证。</translation>
+    </message>
+</context>
+<context>
+    <name>Kielet</name>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus (koodi: %1)</source>
+        <translation>系统提示（代码：%1）</translation>
+    </message>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus</source>
+        <translation>系统提示</translation>
+    </message>
+</context>
+<context>
+    <name>HubToimistoSivu</name>
+    <message>
+        <source>Kirjautuminen on vanhentunut. Kirjaudu sisään uudelleen.</source>
+        <translation>登录已过期，请重新登录。</translation>
+    </message>
+    <message>
+        <source>Sivua ei voitu ladata. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>页面没有加载成功。请检查网络后重试。</translation>
+    </message>
+    <message>
+        <source>Lataa uudelleen</source>
+        <translation>重新加载</translation>
     </message>
 </context>
 </TS>

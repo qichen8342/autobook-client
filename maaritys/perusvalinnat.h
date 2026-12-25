@@ -66,6 +66,7 @@ private:
 
 private:
     Ui::Perusvalinnat *ui;
+    class QLabel* muotoInfo_ = nullptr;   // yritysmuoto lukittu pilvessä (hinnoittelu)
     // YTJ:n mukaan lukittu alv-tieto: laajuusvalinta ei saa muuttaa sitä
     bool alvLukittu_ = false;
     int rekisteriEra_ = 0;

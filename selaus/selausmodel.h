@@ -67,6 +67,7 @@ protected:
     // ohitusmerkintä specialMarker1 = "SM1"
     QString tasmaysKoodi;
     QString tasmaysSyy;
+    QString tasmaysSyyTeksti;   // käännetty (matchReasonText), muuten = tasmaysSyy
     bool eiTasmaysta = false;
     QVariantMap abkMerkinta;     // abkStatus / abkStatusReason
     // Tuotteet (json items tai selitteen items:-osat), näytetään yhteisellä apurilla

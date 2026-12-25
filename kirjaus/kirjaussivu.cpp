@@ -17,6 +17,8 @@
 
 
 #include <QSplitter>
+#include <QPushButton>
+#include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
 #include <QDebug>
@@ -58,8 +60,28 @@ KirjausSivu::KirjausSivu(KitupiikkiIkkuna *ikkuna, QList<int> selausLista) :
 
     splitter->restoreState(kp()->settings()->value("KirjausSplitter").toByteArray());
 
+    liiteNappi_ = new QPushButton(QIcon(":/pic/lucide/file-text.svg"), tr("Näytä alkuperäinen tiedosto"));
+    liiteNappi_->setCheckable(true);
+    liiteNappi_->hide();
+    connect( liiteNappi_, &QPushButton::toggled, this, [this](bool nayta) {
+        liitewg->setVisible(nayta);
+        liiteNappi_->setText( nayta ? tr("Piilota alkuperäinen tiedosto") : tr("Näytä alkuperäinen tiedosto"));
+    });
+
+    // Uusi liite lisätty vientinäkymässä: näytetään se (lataus käyttää resetiä, ei tätä)
+    connect( kirjauswg->tosite()->liitteet(), &QAbstractItemModel::rowsInserted, this, [this] {
+        if( liiteNappi_->isVisible() ) liiteNappi_->setChecked(true);
+    });
+
+    QVBoxLayout *pino = new QVBoxLayout;
+    pino->setContentsMargins(0,0,0,0);
+    QHBoxLayout *nappiRivi = new QHBoxLayout;
+    nappiRivi->addWidget(liiteNappi_);
+    nappiRivi->addStretch();
+    pino->addLayout(nappiRivi);
+    pino->addWidget(splitter);
     QHBoxLayout *leiska = new QHBoxLayout;
-    leiska->addWidget(splitter);
+    leiska->addLayout(pino);
 
     setLayout(leiska);
 
@@ -108,6 +130,14 @@ void KirjausSivu::tallennettu(int tunnus, const QDate &paiva, const QString &sar
     } else {
         tallennettuWidget_->nayta(tunnus, paiva, sarja, tila, 60000);
     }
+}
+
+void KirjausSivu::vientiNakyma()
+{
+    // Ei talleteta splitteriä: piilotus koskee vain tätä ikkunaa
+    liitewg->hide();
+    liiteNappi_->setChecked(false);
+    liiteNappi_->show();
 }
 
 void KirjausSivu::piilotaTallennus()

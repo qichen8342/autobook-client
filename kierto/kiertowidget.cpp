@@ -29,6 +29,7 @@
 
 #include <QScreen>
 #include <QClipboard>
+#include <QRegularExpression>
 
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
@@ -89,10 +90,7 @@ QString KiertoWidget::kululaskuVirtuaalikoodi() const
 
     QString erapv = tosite_->erapvm().isValid() ? tosite_->erapvm().toString("yyMMdd") : QString("000000");
 
-    qlonglong sntsumma = 0l;
-    for(int i = 0; i < tosite_->viennit()->rowCount(); i++) {
-        sntsumma += qRound64( tosite_->viennit()->vienti(i).kredit() * 100.0 );
-    }
+    const qlonglong sntsumma = maksettavaSentit();
 
     QString koodi = QString("4 %1 %2 000 %3 %4")
             .arg( iban_.valeitta().mid(2,16) )  // Tilinumeron numeerinen osuus
@@ -103,16 +101,84 @@ QString KiertoWidget::kululaskuVirtuaalikoodi() const
     return koodi.remove(QChar(' '));
 }
 
+qlonglong KiertoWidget::sentitTekstista(const QVariant &arvo, bool *ok)
+{
+    // Tiukasti "123.45" tai "123,45" (pilvi lähettää tekstinä)
+    static const QRegularExpression re(QStringLiteral("^\\s*(\\d{1,12})(?:[.,](\\d{1,2}))?\\s*$"));
+    const QRegularExpressionMatch m = re.match(arvo.toString());
+    *ok = m.hasMatch();
+    if( !*ok ) return 0;
+    return m.captured(1).toLongLong() * 100 + m.captured(2).leftJustified(2, QLatin1Char('0')).toLongLong();
+}
+
+qlonglong KiertoWidget::maksettavaSentit() const
+{
+    qlonglong sntsumma = 0l;
+    for(int i = 0; i < tosite_->viennit()->rowCount(); i++) {
+        sntsumma += qRound64( tosite_->viennit()->vienti(i).kredit() * 100.0 );
+    }
+    // Vain näyttö ja maksu: kirjaus pysyy laskun kokonaissummassa
+    qlonglong maksettava = 0, aiemmin = 0;
+    if( aiempiSuoritusTasmaa(sntsumma, &maksettava, &aiemmin) )
+        return maksettava;
+    return sntsumma;
+}
+
+bool KiertoWidget::aiempiSuoritusTasmaa(qlonglong kreditSumma, qlonglong *maksettava, qlonglong *aiemmin) const
+{
+    // Sama sääntö kuin ostovelan jaossa (FinvoiceHaku::muodostaViennit):
+    // maksettava + aiemmin suoritettu = tositteen kredit-summa täsmälleen
+    bool okM = false, okA = false;
+    *maksettava = sentitTekstista(tosite_->lasku().arvo("maksettava"), &okM);
+    *aiemmin = sentitTekstista(tosite_->lasku().arvo("aiemminSuoritettu"), &okA);
+    return okM && okA && *aiemmin > 0 && *maksettava + *aiemmin == kreditSumma;
+}
+
+void KiertoWidget::paivitaMaksettavaTeksti()
+{
+    qlonglong sntsumma = 0l;
+    for(int i = 0; i < tosite_->viennit()->rowCount(); i++)
+        sntsumma += qRound64( tosite_->viennit()->vienti(i).kredit() * 100.0 );
+    qlonglong maksettava = 0, aiemmin = 0;
+    if( !aiempiSuoritusTasmaa(sntsumma, &maksettava, &aiemmin) ) {
+        // Pilvi lähetti tiedot, mutta ne eivät täsmää: ei hiljaista ohitusta,
+        // vaan varoitus. Maksukoodeissa pysyy koko summa.
+        bool okM = false, okA = false;
+        sentitTekstista(tosite_->lasku().arvo("maksettava"), &okM);
+        sentitTekstista(tosite_->lasku().arvo("aiemminSuoritettu"), &okA);
+        const bool annettuM = !tosite_->lasku().arvo("maksettava").toString().trimmed().isEmpty();
+        const bool annettuA = !tosite_->lasku().arvo("aiemminSuoritettu").toString().trimmed().isEmpty();
+        // Ei aiempaa suoritusta ja maksettava = koko summa: ei mitään varoitettavaa
+        const bool kokoSumma = okM && maksettava == sntsumma && (!annettuA || (okA && aiemmin == 0));
+        if( (annettuM || annettuA) && !kokoSumma ) {
+            ui->maksettavaLabel->setStyleSheet(QStringLiteral("color: #b45309;"));
+            ui->maksettavaLabel->setText(
+                tr("Laskun maksettava summa (%1) ja aiemmin suoritettu osuus (%2) eivät täsmää laskun summaan %L3 €. "
+                   "Maksukoodeissa on koko summa – tarkista maksettava määrä alkuperäisestä laskusta.")
+                    .arg(okM ? QString("%L1 €").arg(maksettava / 100.0, 0, 'f', 2) : QStringLiteral("–"))
+                    .arg(okA ? QString("%L1 €").arg(aiemmin / 100.0, 0, 'f', 2) : QStringLiteral("–"))
+                    .arg(sntsumma / 100.0, 0, 'f', 2));
+            ui->maksettavaLabel->show();
+        } else {
+            ui->maksettavaLabel->hide();
+        }
+        return;
+    }
+    ui->maksettavaLabel->setStyleSheet(QStringLiteral("color: #1d4ed8;"));
+    ui->maksettavaLabel->setText(
+        tr("Maksettavaa nyt %L1 €. Aiemmin suoritettu %L2 € on vähennetty laskulta.")
+            .arg(maksettava / 100.0, 0, 'f', 2)
+            .arg(aiemmin / 100.0, 0, 'f', 2));
+    ui->maksettavaLabel->show();
+}
+
 QByteArray KiertoWidget::kululaskuQr() const
 {
     if( iban_.isEmpty() || ( tosite_->tyyppi() != TositeTyyppi::KULULASKU && tosite_->viite().isEmpty()))
         return QByteArray();
 
     QString viite = tosite_->viite().isEmpty() ? luotuviite() : tosite_->viite();
-    qlonglong sntsumma = 0l;
-    for(int i = 0; i < tosite_->viennit()->rowCount(); i++) {
-        sntsumma += qRound64( tosite_->viennit()->vienti(i).kredit() * 100.0 );
-    }
+    const qlonglong sntsumma = maksettavaSentit();
 
     QString data("BCD\n001\n1\nSCT\n");
 
@@ -177,6 +243,7 @@ void KiertoWidget::lataaTosite()
     ui->ibanLabel->setVisible(!iban_.isEmpty());
     ui->kopioiIban->setVisible(!iban_.isEmpty());
     ui->barCopyButton->setVisible(!iban_.isEmpty() && (tosite_->tyyppi() == TositeTyyppi::KULULASKU || !tosite_->viite().isEmpty() ) );    
+    paivitaMaksettavaTeksti();
     paivitaViivakoodi( tosite_->viite() );
     connect( tosite_, &Tosite::viiteMuuttui, this, &KiertoWidget::paivitaViivakoodi);
 
@@ -276,9 +343,11 @@ void KiertoWidget::lataaTosite()
 void KiertoWidget::paivitaViivakoodi(const QString& viite)
 {
 
-    if( iban_.isEmpty() || ( tosite_->tyyppi() != TositeTyyppi::KULULASKU && viite.isEmpty())) {
+    // Myyjä on hyvittänyt koko summan aiemmilla suorituksilla: ei maksukoodia
+    if( iban_.isEmpty() || ( tosite_->tyyppi() != TositeTyyppi::KULULASKU && viite.isEmpty()) || maksettavaSentit() <= 0 ) {
         ui->viivakoodiLabel->hide();
         ui->svgWidget->hide();        
+        ui->barCopyButton->hide();      // ei kopioitavaa maksukoodia
     } else {
         QFont koodifontti( "code128_XL", 36);
         koodifontti.setLetterSpacing(QFont::AbsoluteSpacing, 0.0);
@@ -288,6 +357,7 @@ void KiertoWidget::paivitaViivakoodi(const QString& viite)
 
         ui->svgWidget->show();
         ui->svgWidget->load(kululaskuQr());
+        ui->barCopyButton->show();
     }
 }
 

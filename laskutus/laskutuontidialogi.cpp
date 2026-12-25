@@ -1,3 +1,4 @@
+#include "kieli/kielet.h"
 #include "laskutuontidialogi.h"
 
 #include "db/kirjanpito.h"
@@ -366,7 +367,10 @@ QString LaskuTuontiDialogi::virheTeksti(const QVariantMap &rivi) const
         {"import_file_invalid", QT_TR_NOOP("Tiedostoa ei voi lukea CSV-tiedostona.")},
     };
     const char* teksti = tekstit.value(koodi, nullptr);
-    if (!teksti) return rivi.value("message").toString();
+    if (!teksti) {
+        const QString viesti = rivi.value("message").toString();
+        return viesti.isEmpty() ? Kielet::jarjestelmaIlmoitus(koodi) : viesti;
+    }
     QString tulos = tr(teksti);
     if (koodi == QLatin1String("invoice_account_missing") && rivi.contains("setting"))
         tulos += QString(" (%1)").arg(rivi.value("setting").toString());

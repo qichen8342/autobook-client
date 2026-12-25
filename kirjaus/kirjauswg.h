@@ -68,6 +68,7 @@ public slots:
     void tyhjenna();
 
 private:
+    bool sarjaKateinen_ = false;   // tarkastaSarja-signaalin käteistieto (apuri päivittää)
     std::optional<TositeVienti> kopioituTiliointi_;
 
     enum MuokkausSallinta { Lukittu = 0, AlvLukittu = 1, Sallittu = 2};
@@ -99,6 +100,8 @@ private slots:
     void tunnisteVaihtui(int tunniste);
 
     void paivitaSarja(bool kateinen = false);
+    QString odotettuSarja() const;
+    void naytaSarja(const QString& sarja);
 
     /**
      * @brief Liitetiedosto valittu, näytetään se

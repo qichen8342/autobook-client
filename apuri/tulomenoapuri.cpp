@@ -82,6 +82,12 @@ TuloMenoApuri::TuloMenoApuri(QWidget *parent, Tosite *tosite) :
     ui->kohdennusCombo->valitseNaytettavat(KohdennusProxyModel::KOHDENNUKSET_PROJEKTIT);
 
     ui->tilellaView->setModel( rivit_);
+    // Kiinteä leveyssuhde vasen : rivi : rivitaulukko, ettei pitkä selite/tuoteteksti
+    // purista rivitaulukkoa kapeaksi (päätös 2026-12-22)
+    ui->horizontalLayout_4->setStretch(0, 3);
+    ui->horizontalLayout_4->setStretch(1, 4);
+    ui->horizontalLayout_4->setStretch(2, 3);
+    ui->tilellaView->setMinimumWidth(320);
     ui->tilellaView->horizontalHeader()->setSectionResizeMode(ApuriRivit::TILI, QHeaderView::Stretch);
     if( !kp()->asetukset()->onko(AsetusModel::AlvVelvollinen))
         ui->tilellaView->hideColumn(ApuriRivit::ALV);
@@ -100,6 +106,15 @@ TuloMenoApuri::TuloMenoApuri(QWidget *parent, Tosite *tosite) :
     connect( ui->poistaRiviNappi, &QPushButton::clicked, this, &TuloMenoApuri::poistaRivi);
 
     connect( ui->tilellaView->selectionModel(), &QItemSelectionModel::currentRowChanged , this, &TuloMenoApuri::haeRivi);
+
+    riviLabel_ = new QLabel(this);
+    riviLabel_->setStyleSheet("color: palette(mid);");
+    riviLabel_->hide();
+    ui->verticalLayout->insertWidget(0, riviLabel_);
+    connect( ui->tilellaView->selectionModel(), &QItemSelectionModel::currentRowChanged, this, &TuloMenoApuri::paivitaRiviLabel);
+    connect( rivit_, &QAbstractItemModel::rowsInserted, this, &TuloMenoApuri::paivitaRiviLabel);
+    connect( rivit_, &QAbstractItemModel::rowsRemoved, this, &TuloMenoApuri::paivitaRiviLabel);
+    connect( rivit_, &QAbstractItemModel::modelReset, this, &TuloMenoApuri::paivitaRiviLabel);
     connect( ui->seliteEdit, &QLineEdit::textChanged, this, &TuloMenoApuri::seliteMuuttui);
     connect( ui->alvCombo, &QComboBox::currentTextChanged, this, &TuloMenoApuri::verolajiMuuttui);
     connect( ui->vahennysCheck, &QCheckBox::stateChanged, this, &TuloMenoApuri::alvVahennettavaMuuttui);
@@ -369,8 +384,16 @@ void TuloMenoApuri::teeReset()
         TositeViennit* tv = tosite()->viennit();
         bool kaikki9999 = tv->rowCount() > 0;
         for( int i = 0; i < tv->rowCount() && kaikki9999; ++i )
-            kaikki9999 = tv->vienti(i).tili() == 9999;
+            kaikki9999 = tv->vienti(i).tili() && tv->vienti(i).tili() == kp()->tilit()->eiKirjaustaTili();
         eiKirjausta_ = kaikki9999;
+    }
+    // Ostovelka jaettu "maksettava" + "aiemmin maksettu" -riveihin (abkPriorPaid):
+    // apuri kokoaa vastakirjauksen yhdelle riville, joten varoitetaan ensimmäisestä muutoksesta
+    {
+        aiempiMaksu_ = false;
+        aiempiMaksuVaroitettu_ = false;
+        for( const auto& v : tosite()->viennit()->viennit() )
+            if( v.value("abkPriorPaid").toBool() ) { aiempiMaksu_ = true; break; }
     }
     rivit_->asetaTyyppi(menoa ? TositeVienti::VientiTyyppi::OSTO : TositeVienti::VientiTyyppi::MYYNTI, !menoa);
 
@@ -457,6 +480,17 @@ bool TuloMenoApuri::teeTositteelle()
 {        
     if( resetoidaanko())
         return false;
+
+    if( aiempiMaksu_ && !aiempiMaksuVaroitettu_ ) {
+        aiempiMaksuVaroitettu_ = true;
+        // Ei keskeytetä kirjoittamista: ilmoitus näytetään tapahtumasilmukasta
+        QTimer::singleShot(0, this, [this] {
+            QMessageBox::warning(this, tr("Aiemmin maksettu osuus"),
+                tr("Tämän laskun ostovelka on jaettu kahdelle riville: nyt maksettava osuus ja aiemmin maksettu osuus. "
+                   "Tällä lomakkeella tehty muutos yhdistää ne yhdeksi riviksi.\n\n"
+                   "Jos haluat säilyttää jaon, sulje tosite tallentamatta ja tee muutos suoraan vientiriveille."));
+        });
+    }
 
     qlonglong summa = 0l;
 
@@ -606,7 +640,7 @@ bool TuloMenoApuri::teeTositteelle()
     if( eiKirjausta_ ) {
         for( int i = 0; i < viennit.count(); ++i ) {
             QVariantMap map = viennit.at(i).toMap();
-            map.insert("tili", 9999);
+            map.insert("tili", kp()->tilit()->eiKirjaustaTili());
             viennit[i] = map;
         }
     }
@@ -630,15 +664,39 @@ void TuloMenoApuri::lisaaRivi()
 
 void TuloMenoApuri::poistaRivi()
 {
-    rivit_->poistaRivi( rivilla() );
+    const int poistettava = rivilla();
+    rivit_->poistaRivi( poistettava );
 
     ui->poistaRiviNappi->setEnabled( rivit_->rowCount() > 1 );
+    // Keep a row selected so the fields always show which row they edit
+    if( rivit_->rowCount())
+        ui->tilellaView->selectRow( qMin(poistettava, rivit_->rowCount() - 1) );
+    paivitaRiviLabel();
+}
+
+void TuloMenoApuri::paivitaRiviLabel()
+{
+    if( !riviLabel_) return;
+    const int maara = rivit_->rowCount();
+    const int nyt = ui->tilellaView->currentIndex().row();
+    if( maara > 1 && nyt >= 0) {
+        riviLabel_->setText(tr("Rivi %1 / %2").arg(nyt + 1).arg(maara));
+        riviLabel_->show();
+    } else {
+        riviLabel_->hide();
+    }
 }
 
 void TuloMenoApuri::eiKirjausta()
 {
+    const int eiKirjaustaTili = kp()->tilit()->eiKirjaustaTili();
+    if( !eiKirjaustaTili ) {
+        QMessageBox::warning(this, tr("Ei kirjausta"),
+            tr("Tilikartasta puuttuu Muualla kirjattu -tili. Lisää se tilikarttaan (tyyppi Kirjattu muualla)."));
+        return;
+    }
     if( QMessageBox::question(this, tr("Ei kirjausta"),
-            tr("Merkitäänkö kaikki tositteen rivit tilille 9999 (ei kirjausta)?"),
+            tr("Merkitäänkö kaikki tositteen rivit tilille %1 (ei kirjausta)?").arg(eiKirjaustaTili),
             QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes )
         return;
 
@@ -1028,6 +1086,9 @@ void TuloMenoApuri::paivitaVeroFiltterit(const QDate &pvm, int verokoodi)
 
 void TuloMenoApuri::haeRivi(const QModelIndex &index)
 {
+    // Removing the current row can emit currentRowChanged with an invalid index
+    if( !index.isValid() || index.row() >= rivit_->rowCount())
+        return;
     bool resetoinnissa = resetoidaanko();
     if(!resetoinnissa) resetointiKaynnissa_ = true;
 

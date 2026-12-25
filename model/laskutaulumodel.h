@@ -25,7 +25,7 @@ class LaskuTauluModel : public QAbstractTableModel
     Q_OBJECT
 
 public:
-    enum LaskuValinta { LUONNOS, LAHETETTAVA, KAIKKI, AVOIMET, ERAANTYNEET, MAKSETTAVAT };
+    enum LaskuValinta { LUONNOS, LAHETETTAVA, KAIKKI, AVOIMET, ERAANTYNEET, MAKSETTAVAT, KATEINEN_HENKILO, KATEINEN_KORTTI };
     enum LaskuSarake { NUMERO, PVM, ERAPVM, SUMMA, LAHETYSTAPA, MAKSAMATTA, ASIAKASTOIMITTAJA, OTSIKKO };
 
 
@@ -64,6 +64,7 @@ public:
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
 
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    QString sarakeVihje(const QVariantMap& map, int sarake) const;   // sarakkeen oma vihje
 
 public slots:
     void lataaAvoimetMaksettavat(bool ostoja = false);
@@ -77,6 +78,7 @@ protected:
     QVariantList lista_;
     bool ostoja_ = false;
     int valinta_;
+    int pyynto_ = 0;
     QDate mista_;
     QDate mihin_;
 

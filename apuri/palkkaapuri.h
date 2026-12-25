@@ -58,7 +58,9 @@ protected:
 private:
     Ui::PalkkaApuri *ui;
     QVariantMap palkkatilit_;
-    bool eiKoodeja_ = false;   // imported rows without palkkakoodi: read-only form
+    bool eiKoodeja_ = false;
+    class QLabel* kohdistusLabel_ = nullptr;   // rivit, joita ei voitu kohdistaa kenttiin
+    QString paatteleKoodi(const class TositeVienti& vienti, int vastatili) const;   // imported rows without palkkakoodi: read-only form
 };
 
 #endif // PALKKAAVUSTAJA_H

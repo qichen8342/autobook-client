@@ -106,7 +106,14 @@ void FinvoiceHaku::haeUudetKayttajanPyynnosta()
 
         QString osoite = kp()->pilvi()->finvoiceOsoite() + "/invoices/" + ytunnus_;
         PilviKysely *haku = new PilviKysely( kp()->pilvi(), PilviKysely::GET, osoite);
-        connect( haku, &KpKysely::vastaus, this, &FinvoiceHaku::listaSaapuu);
+        connect( haku, &KpKysely::vastaus, this, [this, haku] (QVariant* data) {
+            // Operaattorilta lukematta jääneet laskut (palvelin lukee ne uudelleen,
+            // eivätkä ne ole listassa sillä välin)
+            const int odottaa = haku->vastausOtsake("X-Autobook-Unresolved-Invoices").toInt();
+            if( odottaa > 0 )
+                debugTrace(QString("FinvoiceHaku: %1 laskua odottaa operaattorilta (palvelin lukee uudelleen)").arg(odottaa));
+            listaSaapuu(data);
+        });
         connect( haku, &KpKysely::virhe, this, [this] { this->hakuPaalla_=false;});
         haku->kysy();
 
@@ -197,7 +204,7 @@ std::function<void(int, const QString&)> FinvoiceHaku::virheessa(const QString &
     };
 }
 
-void FinvoiceHaku::ohita(const QString& syy)
+void FinvoiceHaku::ohita(const QString& syy, bool tilapainen)
 {
     // Yksittäisen laskun virhe: vapautetaan varaus syyn kera ja jatketaan
     // seuraavaan, ettei yksi rikkinäinen lasku pysäytä koko hakua. Palvelin
@@ -210,6 +217,8 @@ void FinvoiceHaku::ohita(const QString& syy)
         QVariantMap vapautusData{{"client", asiakasId()}};
         if( !syy.isEmpty())
             vapautusData.insert("reason", syy.left(500));
+        if( tilapainen )     // ei lasketa palvelimen 5 epäonnistumisen rajaan
+            vapautusData.insert("transient", true);
         vapautus->kysy( vapautusData );
     }
     if( nykyTosite_ ) {
@@ -261,6 +270,7 @@ void FinvoiceHaku::haeEhdotus(const QVariantMap &json)
     // ensimmäisellä haulla (AI voi kestää kymmeniä sekunteja). Odotetaan
     // enintään 30 s, sen jälkeen tosite muodostetaan ilman ehdotusta.
     ehdotus_.clear();
+    luokitteluEpaonnistui_ = false;
     // Pilven muodostama ennakkoverolasku: kirjaus tulee laskulla ("kirjaus"),
     // ei tiliöintiehdotusta eikä tekoälyä (päätös 2026-12-14)
     if( onkoEnnakkovero(json) ) {
@@ -275,6 +285,8 @@ void FinvoiceHaku::haeEhdotus(const QVariantMap &json)
         ++ehdotusKierros_;
         if( ehdotus.value("available").toBool())
             ehdotus_ = ehdotus;
+        else
+            luokitteluEpaonnistui_ = ehdotus.value("error").toString() == QLatin1String("classification_failed");
         kasitteleJson(json);
     };
 
@@ -360,6 +372,11 @@ void FinvoiceHaku::kumppaniSaapuu(QVariant *data, const QVariantMap json)
             ennakkoveroHuom = tr("Ennakkoveron kirjauksen tiliä ei löydy tilikartasta – kirjaa lasku käsin.");
             nykyTosite_->asetaHuomio(true);
         }
+    } else if( !json.value("vastaanottoVirhe").toString().isEmpty() ) {
+        // Palvelin ei saanut verkkolaskun XML:ää luettua: toimittaja, lasku ja
+        // alv ovat tyhjiä. Ei vientejä eikä tiliöintiehdotusta – käsin liitteen mukaan.
+        nykyTosite_->asetaHuomio(true);
+        aiEhdotus = false;
     } else if( !eiKirjata_ ) {
         for( const TositeVienti& vienti : muodostaViennit(json, ehdotus_, menotili,
                                                            kp()->onkoMaksuperusteinenAlv(pvm), &aiEhdotus))
@@ -367,6 +384,10 @@ void FinvoiceHaku::kumppaniSaapuu(QVariant *data, const QVariantMap json)
     }
 
     QStringList huomautukset;
+    if( !json.value("vastaanottoVirhe").toString().isEmpty() )
+        huomautukset << tr("Verkkolaskun sisältöä ei voitu lukea. Kirjaa lasku käsin liitteen mukaan.");
+    if( json.value("alvTarkistettava").toBool() )
+        huomautukset << tr("Laskun arvonlisäverotiedot ovat puutteelliset – tarkista alv alkuperäisestä laskusta.");
     if( !ennakkoveroHuom.isEmpty() )
         huomautukset << ennakkoveroHuom;
     if( !lakisaateinen.isEmpty() ) {
@@ -389,6 +410,8 @@ void FinvoiceHaku::kumppaniSaapuu(QVariant *data, const QVariantMap json)
         huomautukset << tr("Laskun päivämäärä puuttuu: tositteen päivämääränä on vastaanottopäivä.");
     if( aiEhdotus )
         huomautukset << tr("Tiliöinti on tekoälyn ehdotus – tarkista tilit ennen kirjaamista.");
+    if( luokitteluEpaonnistui_ && json.value("vastaanottoVirhe").toString().isEmpty() && !onkoEnnakkovero(json) )
+        huomautukset << tr("Automaattinen tiliöinti epäonnistui tällä kertaa – valitse tilit itse.");
     if( !huomautukset.isEmpty() )
         nykyTosite_->asetaKommentti(huomautukset.join("\n"));
 
@@ -398,8 +421,13 @@ void FinvoiceHaku::kumppaniSaapuu(QVariant *data, const QVariantMap json)
 
     PilviKysely *haku = new PilviKysely( kp()->pilvi(), PilviKysely::GET, laskuOsoite());
     haku->lisaaAttribuutti("format","ORIGINAL_OR_GENERATED_IMAGE");
+    // 503 finvoice_image_unavailable: kuvaa ei nyt saatu. Ei virheikkunaa eikä tyhjää
+    // liitettä: lasku ohitetaan (varaus vapautetaan) ja palvelin yrittää myöhemmin uudelleen.
+    haku->naytaPalvelinvirheet(false);
     connect( haku, &KpKysely::vastaus, this, &FinvoiceHaku::kuvaSaapuu);
-    connect( haku, &KpKysely::virhe, this, virheessa(QStringLiteral("kuva")));
+    connect( haku, &KpKysely::virhe, this, [this](int koodi, const QString& selitys) {
+        ohita(QString("kuva: %1 %2").arg(koodi).arg(selitys).trimmed(), koodi == 503);
+    });
     haku->kysy();
 }
 
@@ -573,6 +601,9 @@ QString FinvoiceHaku::tarkistusTeksti(const QString &koodi)
     if( koodi == QLatin1String("xml_not_rendered") ) return tr("Laskun kuvaa ei voitu muodostaa – katso alkuperäinen liite");
     if( koodi == QLatin1String("finvoice_format_review") ) return tr("Verkkolaskun muoto vaatii tarkistusta");
     if( koodi == QLatin1String("recognition_missing") ) return tr("Liitettä ei voitu tunnistaa – syötä tiedot käsin");
+    if( koodi == QLatin1String("barcode_differs") ) return tr("Laskun pankkiviivakoodi ei vastaa tunnistettua tilinumeroa tai viitenumeroa, eikä viivakoodia käytetty – tarkista maksutiedot alkuperäisestä laskusta");
+    if( koodi == QLatin1String("iban_from_barcode") ) return tr("Tilinumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista");
+    if( koodi == QLatin1String("reference_from_barcode") ) return tr("Viitenumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista");
     return tr("Tarkistettava: %1").arg(koodi);
 }
 
@@ -626,6 +657,11 @@ void FinvoiceHaku::asetaOtsaketiedot(Tosite *tosite, const QVariantMap &json)
             lisatiedot << lasku.value(avain).toString();
     if( !lisatiedot.isEmpty())
         tosite->lasku().setLisatiedot( lisatiedot.join("\n") );
+    // Vain näyttöä ja maksua varten (kiertosivun QR/viivakoodi): myyjä on
+    // vähentänyt aiemman suorituksen, kirjaus pysyy laskun kokonaissummassa
+    for( const char* avain : {"maksettava", "aiemminSuoritettu"})
+        if( !lasku.value(avain).toString().trimmed().isEmpty())
+            tosite->lasku().set(avain, lasku.value(avain).toString().trimmed());
     const QVariantList laskurivit = json.value("rivit").toList();
     QString otsikko = laskurivit.value(0).toMap().value("nimi").toString().simplified();
     if( laskurivit.count() > 1 && !otsikko.isEmpty())
@@ -914,13 +950,53 @@ QList<TositeVienti> FinvoiceHaku::muodostaViennit(const QVariantMap &json, const
     vasta.setTili(kp()->asetukset()->luku("Ostovelkatili", 2960));
     const int vastatili = ehdotus.value("vastatili").toInt();
     const Tili ehdotettu = kp()->tilit()->tiliNumerolla(vastatili);
-    if( vastatili == 9999 && ehdotettu.onkoValidi()) {
-        // 9999 käytetään sellaisenaan, ei ostovelkaa 2960 (palkoissa jo kirjattu velka)
-        vasta.setTili(vastatili);
+    // Tausta ehdottaa ei kirjausta -tiliksi 9999; käytetään tilikartan omaa
+    // Muualla kirjattu -tiliä (DX), ei ostovelkaa 2960 (palkoissa jo kirjattu velka)
+    const int eiKirjaustaTili = kp()->tilit()->eiKirjaustaTili();
+    if( eiKirjaustaTili && ( vastatili == 9999 ||
+            ( ehdotettu.onkoValidi() && ehdotettu.tyyppiKoodi() == QLatin1String("DX")))) {
+        vasta.setTili(eiKirjaustaTili);
         vasta.setEra(0);
     } else if( vastatili && ehdotettu.onkoValidi() && ehdotettu.eritellaankoTase())
         vasta.setTili(vastatili);
-    tulos.prepend(vasta);
+    else if( vastatili && ehdotettu.onkoValidi() && ehdotus.value("lahde").toString() == QLatin1String("fixed")) {
+        // Kirjanpidon omista asetuksista (ennakkovero: VeroOmaverotili 2920):
+        // käytetään sellaisenaan, vaikka tiliä ei eritellä (ei erää)
+        vasta.setTili(vastatili);
+        vasta.setEra(0);
+    }
+
+    // Myyjä on vähentänyt laskulta aiemman suorituksen (lasku.aiemminSuoritettu):
+    // ostovelka kahdelle riville, jotta pankkimaksu täsmää maksettavaan osaan ja
+    // aiemmin maksettu osa täsmätään aiempaan ylisuoritukseen (omistaja 2026-12-23).
+    // Vain kun summat täsmäävät kirjattavaan velkaan täsmälleen (ei pyöristysvaraa);
+    // muuten yksi rivi kuten ennenkin. Kulu- ja alv-rivit eivät muutu.
+    auto sentit = [](const QVariant& arvo, bool* ok) -> qlonglong {
+        static const QRegularExpression re(QStringLiteral("^\\s*(\\d{1,12})(?:[.,](\\d{1,2}))?\\s*$"));
+        const QRegularExpressionMatch m = re.match(arvo.toString());
+        *ok = m.hasMatch();
+        return *ok ? m.captured(1).toLongLong() * 100 + m.captured(2).leftJustified(2, QLatin1Char('0')).toLongLong() : 0;
+    };
+    bool okM = false, okA = false;
+    const qlonglong maksettava = sentit(lasku.value("maksettava"), &okM);
+    const qlonglong aiemmin = sentit(lasku.value("aiemminSuoritettu"), &okA);
+    const bool jaetaan = okM && okA && aiemmin > 0 && saldo > Euro::Zero && vasta.era().value("id").toInt() != 0
+            && maksettava + aiemmin == saldo.cents();      // täsmälleen, sama sääntö kuin kiertosivulla
+    if( jaetaan ) {
+        TositeVienti aiempi = vasta;        // sama tili ja kumppani, oma uusi erä
+        aiempi.setEra(-1);
+        aiempi.setKredit(Euro::fromCents(aiemmin));
+        aiempi.setSelite(vasta.selite().isEmpty() ? tr("Aiemmin maksettu")
+                                                  : tr("Aiemmin maksettu") + QStringLiteral(": ") + vasta.selite());
+        aiempi.insert("abkPriorPaid", true);
+        tulos.prepend(aiempi);
+        if( maksettava > 0 ) {
+            vasta.setKredit(Euro::fromCents(maksettava));
+            tulos.prepend(vasta);
+        }
+    } else {
+        tulos.prepend(vasta);
+    }
     return tulos;
 }
 
@@ -944,12 +1020,18 @@ void FinvoiceHaku::haeKaannos()
     // -> jatketaan ilman käännöstä.
     const QString kieli = Kielet::instanssi()->uiKieli();
     const int kierros = ++ehdotusKierros_;
-    auto jatka = [this, kierros] (const QByteArray& pdf, const QString& kieli) {
+    auto jatka = [this, kierros] (const QByteArray& pdf, const QString& kieli, bool epaonnistui = false) {
         if( kierros != ehdotusKierros_ )
             return;
         ++ehdotusKierros_;
         if( pdf.startsWith("%PDF") )
             nykyTosite_->liitteet()->lisaa(pdf, laskunTiedosto(QString("_%1.pdf").arg(kieli)));
+        else if( epaonnistui ) {
+            // 503 invoice_translation_failed: käännös epäonnistui (ennen 404 = ei käännöstä)
+            const QString vanha = nykyTosite_->kommentti();
+            const QString lisa = tr("Laskun käännöstä ei saatu tällä kertaa – alkuperäinen lasku on liitteenä.");
+            nykyTosite_->asetaKommentti( vanha.isEmpty() ? lisa : vanha + QStringLiteral("\n") + lisa );
+        }
         haeLiitteet();
     };
     PilviKysely *haku = new PilviKysely( kp()->pilvi(), PilviKysely::GET, laskuOsoite());
@@ -959,7 +1041,7 @@ void FinvoiceHaku::haeKaannos()
     connect( haku, &KpKysely::vastaus, this, [jatka, kieli] (QVariant* data) {
         jatka( data ? data->toByteArray() : QByteArray(), kieli);
     });
-    connect( haku, &KpKysely::virhe, this, [jatka, kieli] { jatka(QByteArray(), kieli); });
+    connect( haku, &KpKysely::virhe, this, [jatka, kieli] (int koodi) { jatka(QByteArray(), kieli, koodi == 503); });
     // Ensimmäinen käännös voi kestää 1–2 min (palvelin tallentaa sen välimuistiin)
     QTimer::singleShot(150000, this, [jatka, kieli] { jatka(QByteArray(), kieli); });
     haku->kysy();

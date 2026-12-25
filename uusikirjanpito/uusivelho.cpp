@@ -281,6 +281,7 @@ QVariantMap UusiVelho::alustusVelho(const QString &ytunnus, const QString &nimi,
 void UusiVelho::veroViiteTulos(QVariant *data)
 {
     veroViiteMap_ = data->toMap();
+    veroViiteMap_.remove(QStringLiteral("reason"));   // {"reason":"vero_error"} ei ole viitteitä
 }
 
 void UusiVelho::help()

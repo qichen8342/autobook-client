@@ -700,6 +700,12 @@ QString Kielet::normalizeLang2(const QString& language)
     return language.trimmed().left(2).toLower();
 }
 
+QString Kielet::jarjestelmaIlmoitus(const QString &koodi)
+{
+    return koodi.trimmed().isEmpty() ? tr("Järjestelmäilmoitus")
+                                     : tr("Järjestelmäilmoitus (koodi: %1)").arg(koodi.trimmed());
+}
+
 QString Kielet::preferredSansFamily()
 {
     const QString uiLanguage = instanssi() ? instanssi()->uiKieli() : QString();

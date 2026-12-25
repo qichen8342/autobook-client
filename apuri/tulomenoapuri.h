@@ -110,6 +110,10 @@ protected:
 private:
     Ui::TuloMenoApuri *ui;
     ApuriRivit* rivit_;
+    // "Rivi 1 / 2": shown above the expense fields when there are several rows,
+    // so the amounts are not mistaken for the whole voucher total
+    class QLabel* riviLabel_ = nullptr;
+    void paivitaRiviLabel();
 
     bool menoa_ = false;
     bool tuonnissa_ = false;
@@ -117,6 +121,8 @@ private:
     // viennit riveistä uudelleen (myös tallennettaessa), joten 9999 pitää
     // asettaa siellä, muuten tallennus palauttaa alkuperäiset tilit.
     bool eiKirjausta_ = false;
+    bool aiempiMaksu_ = false;              // ostovelassa abkPriorPaid-rivi
+    bool aiempiMaksuVaroitettu_ = false;
 
     QSortFilterProxyModel* veroFiltteri_;
     MaksutapaModel *maksutapaModel_;

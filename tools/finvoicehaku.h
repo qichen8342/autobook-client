@@ -86,7 +86,7 @@ protected:
     void tallennettu(int tositeId);
     void jatka();
     void keskeyta();
-    void ohita(const QString& syy = QString());
+    void ohita(const QString& syy = QString(), bool tilapainen = false);
     // Palauttaa virheslotin, joka ohittaa laskun ja kertoo palvelimelle syyn
     std::function<void(int, const QString&)> virheessa(const QString& vaihe);
     void vahvista(const QString& osoite, int tositeId, int yritys);
@@ -108,6 +108,7 @@ protected:
     bool varattu_ = false;
     QVariantList liitteet_;
     QVariantMap ehdotus_;
+    bool luokitteluEpaonnistui_ = false;   // suggestion: error "classification_failed"
     bool eiKirjata_ = false;    // tallennetaan hylättynä ilman vientejä
     int ehdotusKierros_ = 0;
 

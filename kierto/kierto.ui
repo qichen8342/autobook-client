@@ -107,6 +107,16 @@
            </item>
           </layout>
          </item>
+         <item>
+          <widget class="QLabel" name="maksettavaLabel">
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #1d4ed8;</string>
+           </property>
+          </widget>
+         </item>
         </layout>
        </item>
        <item>

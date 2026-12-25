@@ -78,7 +78,7 @@ TositeTyyppiModel::TositeTyyppiModel(QObject *parent)
     lisaa(TositeTyyppi::LIITETIETO,             S(QT_TR_NOOP("Liitetieto")),             "lucide/paperclip.svg", false);
 
     lisaa(TositeTyyppi::TUONTI,                 S(QT_TR_NOOP("Tuonti")),                 "lucide/file-up.svg", true);
-    lisaa(TositeTyyppi::PANKKITUONTI,           S(QT_TR_NOOP("Pankkituonti")),           "lucide/file-up.svg", true);
+    lisaa(TositeTyyppi::PANKKITUONTI,           S(QT_TR_NOOP("Pankkituonti")),           "lucide/file-up.svg", false);  // tiliotteet tulevat suoraan pankista, ei käsin (päätös 2026-12-22)
     lisaa(TositeTyyppi::MUUALLA,                S(QT_TR_NOOP("Muualla kirjattu")),       "lucide/tag.svg", true);
     lisaa(TositeTyyppi::MUU,                    S(QT_TR_NOOP("Muu")),                    "lucide/package.svg");
 

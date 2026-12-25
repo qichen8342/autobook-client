@@ -47,6 +47,13 @@ protected:
     void valmis(int tilaan);        
 
 private:
+    // Sentit, jotka maksetaan nyt: laskun "maksettava" (myyjä hyvittänyt
+    // aiemman suorituksen), muuten tositteen kredit-summa
+    qlonglong maksettavaSentit() const;
+    bool aiempiSuoritusTasmaa(qlonglong kreditSumma, qlonglong* maksettava, qlonglong* aiemmin) const;
+    static qlonglong sentitTekstista(const QVariant& arvo, bool* ok);
+    void paivitaMaksettavaTeksti();
+
     Ui::Kierto* ui;
     Tosite* tosite_;
     Iban iban_;

@@ -5,6 +5,10 @@
 #include <functional>
 
 class QWebEngineView;
+class QWebEngineLoadingInfo;
+class QLabel;
+class QPushButton;
+#include <QUrl>
 
 class HubToimistoSivu : public KitupiikkiSivu
 {
@@ -48,6 +52,23 @@ protected:
     QString latausAvain() const;
     bool poistuttuKotisivulta() const;
     bool pysyKonsolissa_ = false;
+
+    // Turvallinen uudelleenyritys: vain sivun ensimmäinen lataus, vain
+    // osoitteen GET-lataus (ei lomakkeen lähetystä), korkeintaan kerran,
+    // ei kirjautumisvirheissä. Sen jälkeen virheruutu ja Lataa uudelleen -nappi.
+    void lataa(const QUrl& url);
+    void latausMuuttui(const QWebEngineLoadingInfo& info);
+    void naytaLatausvirhe(bool kirjautuminen);
+    QUrl latausUrl_;
+    bool ensiLataus_ = false;
+    bool yritetty_ = false;
+    int sukupolvi_ = 0;
+    int latauksia_ = 0;        // jokainen alkanut lataus (myöhempien epäonnistumisten tunnistus)
+    bool kaynnissa_ = false;   // oma lataus alkanut, ei vielä valmis (ohjaukset eri osoitteeseen)
+    void piilotaLatausvirhe();
+    QWidget* virhe_ = nullptr;
+    QLabel* virheTeksti_ = nullptr;
+    QPushButton* virheNappi_ = nullptr;
 };
 
 #endif // HUBTOIMISTOSIVU_H

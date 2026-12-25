@@ -19,6 +19,8 @@ signals:
     void toimistoLinkki(const QString& id);
     // kitsas:tosite:<id> -- palkkakonsolin linkki avaa tositteen
     void tositeLinkki(int tositeId);
+    // kitsas:reload -- palvelimen virhesivun "Lataa uudelleen" (uusi token)
+    void uudelleenlatausPyynto();
     // Kirjanpito vaihdettiin konsolin kitsas:-linkistä
     void kirjanpitoVaihdettu();
     // kitsas:load:<id> -- kirjanpito ladataan, mutta konsoli jää näkyviin

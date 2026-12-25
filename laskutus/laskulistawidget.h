@@ -90,6 +90,9 @@ private:
     void siirraPvmVali(bool seuraava);
     void paivitaNuolienTekstit();
     void paivitaTilasto();
+    int nykyinenLaji() const;       // LaskuTauluModel::LaskuValinta valitulle välilehdelle
+    void paivitaKateisvalilehti();
+    int perusValilehdet() const;    // välilehdet ilman käteisvälilehteä
     class QLabel* tilastoLabel_ = nullptr;
     class QPushButton* edellinenNappi_ = nullptr;
     class QPushButton* kuukausiNappi_ = nullptr;

@@ -99,6 +99,8 @@ public:
      * otherwise the default Latin family used across invoice printing.
      */
     static QString preferredSansFamily();
+    // Fallback for a server message with no translation: shows only the code
+    static QString jarjestelmaIlmoitus(const QString& koodi);
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;

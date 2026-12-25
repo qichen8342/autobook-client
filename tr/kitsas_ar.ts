@@ -4185,6 +4185,26 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
     <context>
         <name>FinvoiceHaku</name>
     <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Aiemmin maksettu</source>
+        <translation>مدفوع سابقًا</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Laskun pankkiviivakoodi ei vastaa tunnistettua tilinumeroa tai viitenumeroa, eikä viivakoodia käytetty – tarkista maksutiedot alkuperäisestä laskusta</source>
+        <translation>الرمز الشريطي البنكي في الفاتورة لا يطابق رقم الحساب أو الرقم المرجعي المتعرف عليه، لذلك لم يُستخدم – تحقق من بيانات الدفع مقابل الفاتورة الأصلية</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Tilinumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>لم يتم التعرف على رقم الحساب، وتمت تعبئته من الرمز الشريطي البنكي</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Viitenumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>لم يتم التعرف على الرقم المرجعي، وتمت تعبئته من الرمز الشريطي البنكي</translation>
+    </message>
+    <message>
         <source>Ennakkoveron kirjauksen tiliä ei löydy tilikartasta – kirjaa lasku käsin.</source>
         <translation>لم يُعثر على حساب قيد الضريبة المسبقة في دليل الحسابات – سجّل الفاتورة يدويًا.</translation>
     </message>
@@ -4446,7 +4466,27 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
             <source>ei kirjauksia</source>
             <translation>لا الإدخالات</translation>
         </message>
-    </context>
+        <message>
+        <source>Verkkolaskun sisältöä ei voitu lukea. Kirjaa lasku käsin liitteen mukaan.</source>
+        <translation>تعذّرت قراءة محتوى الفاتورة الإلكترونية. سجّل الفاتورة يدويًا وفق المرفق.</translation>
+    </message>
+    <message>
+        <source>Laskun arvonlisäverotiedot ovat puutteelliset – tarkista alv alkuperäisestä laskusta.</source>
+        <translation>بيانات ضريبة القيمة المضافة في الفاتورة ناقصة – تحقق منها في الفاتورة الأصلية.</translation>
+    </message>
+    <message>
+        <source>%1 laskua odottaa vielä lukemista verkkolaskuoperaattorilta.</source>
+        <translation>لا تزال %1 فاتورة بانتظار قراءتها من مشغل الفواتير الإلكترونية.</translation>
+    </message>
+    <message>
+        <source>Automaattinen tiliöinti epäonnistui tällä kertaa – valitse tilit itse.</source>
+        <translation>فشل التصنيف التلقائي للحسابات هذه المرة – اختر الحسابات بنفسك.</translation>
+    </message>
+    <message>
+        <source>Laskun käännöstä ei saatu tällä kertaa – alkuperäinen lasku on liitteenä.</source>
+        <translation>تعذّر الحصول على ترجمة الفاتورة هذه المرة – الفاتورة الأصلية مرفقة.</translation>
+    </message>
+</context>
     <context>
         <name>FinvoiceToimittaja</name>
     <message>
@@ -4547,7 +4587,11 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
             <source>Verkkolaskun liitteet saavat olla yhteensä enintään 1 Mt (nyt %1 kt).</source>
             <translation>يجب ألا يتجاوز إجمالي مرفقات الفاتورة الإلكترونية 1 ميغابايت (الحجم الحالي %1 كيلوبايت).</translation>
         </message>
-    </context>
+        <message>
+        <source>Verkkolaskuoperaattori ei vastannut, joten lähetyksen tulos on tuntematon. Tarkista Maventasta, lähtikö lasku, ennen kuin lähetät sen uudelleen.</source>
+        <translation>لم يستجب مشغل الفواتير الإلكترونية، لذا نتيجة الإرسال غير معروفة. تحقق في Maventa مما إذا كانت الفاتورة قد أُرسلت قبل إرسالها مرة أخرى.</translation>
+    </message>
+</context>
     <context>
         <name>FinvoiceVelho</name>
         <message>
@@ -4861,6 +4905,18 @@ Yrityksesi liitetään myös pankkiverkkoon ja verkkolaskuosoitteistoon niin, et
     </context>
     <context>
         <name>HubToimistoSivu</name>
+    <message>
+        <source>Kirjautuminen on vanhentunut. Kirjaudu sisään uudelleen.</source>
+        <translation>انتهت صلاحية تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Sivua ei voitu ladata. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>تعذر تحميل الصفحة. تحقق من اتصال الشبكة وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Lataa uudelleen</source>
+        <translation>إعادة التحميل</translation>
+    </message>
         <message>
             <location filename="../toimisto/hubtoimistosivu.cpp" line="173" />
             <location filename="../toimisto/hubtoimistosivu.cpp" line="194" />
@@ -6062,6 +6118,16 @@ ohje</source>
     </context>
     <context>
         <name>KiertoWidget</name>
+    <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Laskun maksettava summa (%1) ja aiemmin suoritettu osuus (%2) eivät täsmää laskun summaan %L3 €. Maksukoodeissa on koko summa – tarkista maksettava määrä alkuperäisestä laskusta.</source>
+        <translation>المبلغ المستحق (%1) والجزء المدفوع سابقًا (%2) لا يساويان إجمالي الفاتورة %L3 €. رموز الدفع تستخدم المبلغ الكامل – تحقق من المبلغ المستحق مقابل الفاتورة الأصلية.</translation>
+    </message>
+    <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Maksettavaa nyt %L1 €. Aiemmin suoritettu %L2 € on vähennetty laskulta.</source>
+        <translation>المبلغ المستحق الآن: %L1 €. تم خصم %L2 € المدفوعة سابقًا من الفاتورة.</translation>
+    </message>
         <message>
             <location filename="../kierto/kiertowidget.cpp" line="227" />
             <source>puh. %1 
@@ -6170,9 +6236,29 @@ Ohjelman ohjeet löytyvät %1</source>
         <source>Asetuksen muutosta ei tallennettu palvelimelle (%1). Yritä uudelleen.</source>
         <translation>لم يُحفظ تغيير الإعداد على الخادم (%1). حاول مرة أخرى.</translation>
     </message>
+    <message>
+        <source>Asetuksia ei tallennettu. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>لم تُحفظ الإعدادات. تحقق من اتصال الشبكة وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Joku muu on muuttanut asetuksia. Avaa asetukset uudelleen ja tallenna sitten.</source>
+        <translation>قام شخص آخر بتغيير الإعدادات. أعد فتح الإعدادات ثم احفظ.</translation>
+    </message>
+    <message>
+        <source>Asetuksia ei tallennettu</source>
+        <translation>لم تُحفظ الإعدادات</translation>
+    </message>
 </context>
     <context>
         <name>KirjausSivu</name>
+    <message>
+        <source>Näytä alkuperäinen tiedosto</source>
+        <translation>عرض الملف الأصلي</translation>
+    </message>
+    <message>
+        <source>Piilota alkuperäinen tiedosto</source>
+        <translation>إخفاء الملف الأصلي</translation>
+    </message>
         <message>
             <location filename="../kirjaus/kirjaussivu.cpp" line="96" />
             <source>Nykyistä kirjausta on muokattu. Poistutko sivulta tallentamatta tekemiäsi muutoksia?</source>
@@ -6999,8 +7085,8 @@ Tallennetaanko tosite silti?</source>
             <translation>%1 حساب بند أو نوع مستند تحقق.</translation>
         </message>
         <message>
-            <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L1 €. Tarkista.</source>
-            <translation>حساب ۹۹۹۹ (في جاي آخر مقيدة) في هذا مستند نامتعادل: تفاوت %L1 €. الرجاء تحقق.</translation>
+            <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L2 €. Tarkista.</source>
+            <translation>حساب %1 (في جاي آخر مقيدة) في هذا مستند نامتعادل: تفاوت %L2 €. الرجاء تحقق.</translation>
         </message>
         <message>
             <source>Tositteen debet ja kredit eivät täsmää: erotus %L1 €. Tositetta ei voi kirjata kirjanpitoon.</source>
@@ -8523,6 +8609,11 @@ osoite</source>
         <name>LaskuTauluModel</name>
     <message>
         <location filename="../model/laskutaulumodel.cpp"/>
+        <source>Maksettu tililtä %1 %2</source>
+        <translation>مدفوع من الحساب %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../model/laskutaulumodel.cpp"/>
         <source>Merkitty maksetuksi %1, maksu ei vielä tiliotteella</source>
         <translation>تم وضع علامة مدفوع %1، الدفعة لم تظهر بعد في كشف الحساب</translation>
     </message>
@@ -8857,6 +8948,26 @@ osoite</source>
     </context>
     <context>
         <name>LaskulistaWidget</name>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteisellä tai kortilla maksettu myynti, jota ei täsmäytetä pankkitiliotteeseen (SM1)</source>
+        <translation>مبيعات مدفوعة نقدًا أو بالبطاقة لا تتم مطابقتها مع كشف الحساب البنكي (SM1)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteis- ja korttimyynti</source>
+        <translation>مبيعات نقدية وبالبطاقة</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Kulut ja kuitit, jotka on maksettu käteisellä tai henkilön omilla rahoilla (ei yrityksen pankkitililtä)</source>
+        <translation>التكاليف والإيصالات المدفوعة نقدًا أو من مال شخصي (وليس من حساب الشركة البنكي)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteinen / henkilön maksama</source>
+        <translation>نقدًا / دفعه شخص</translation>
+    </message>
         <message>
             <location filename="../laskutus/laskulistawidget.ui" line="14" />
             <source>Form</source>
@@ -12108,6 +12219,11 @@ Odota...</source>
         <name>PalkkaApuri</name>
     <message>
         <location filename="../apuri/palkkaapuri.cpp"/>
+        <source>Näitä vientejä ei voitu sijoittaa lomakkeen kenttiin (katso Viennit-välilehti):</source>
+        <translation>تعذر وضع هذه القيود في حقول النموذج (راجع تبويب القيود):</translation>
+    </message>
+    <message>
+        <location filename="../apuri/palkkaapuri.cpp"/>
         <source>Tämä palkkatosite on luotu palkkamoduulissa. Muuta palkkaa palkkamoduulissa ja luo tosite uudelleen.</source>
         <translation>تم إنشاء مستند الرواتب هذا بواسطة وحدة الرواتب. عدّل الرواتب هناك وأعد إنشاء المستند.</translation>
     </message>
@@ -12657,7 +12773,11 @@ Käänny tarvittaessa kirjanpidon ammattilaisen puoleen</source>
             <source>%L1 Mt</source>
             <translation>%L1 ميغابايت</translation>
         </message>
-    </context>
+        <message>
+        <source>Valinnan jälkeen ei voi muuttaa. Ota tarvittaessa yhteyttä asiakaspalveluun.</source>
+        <translation>لا يمكن تغييره بعد الاختيار. تواصل مع خدمة العملاء عند الحاجة.</translation>
+    </message>
+</context>
     <context>
         <name>PilveenSiirto</name>
         <message>
@@ -18592,8 +18712,8 @@ Tallennetaanko tosite silti?</source>
             <translation>... إجمالي المنتجات %1</translation>
         </message>
         <message>
-            <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
-            <translation>حساب ۹۹۹۹ (في جاي آخر مقيدة) في هذا مستند نامتعادل. مستند مفتوح و تحقق.</translation>
+            <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
+            <translation>حساب %1 (في جاي آخر مقيدة) في هذا مستند نامتعادل. مستند مفتوح و تحقق.</translation>
         </message>
         <message>
             <source>Tositteen debet ja kredit eivät täsmää. Avaa tosite ja tarkista.</source>
@@ -18665,7 +18785,7 @@ Tallennetaanko tosite silti?</source>
         <message>
             <location filename="../db/tositetyyppimodel.cpp" line="80" />
             <source>Tuonti</source>
-            <translation>استيراد</translation>
+            <translation>استيراد / Drive</translation>
         </message>
         <message>
             <location filename="../db/tositetyyppimodel.cpp" line="81" />
@@ -19310,6 +19430,28 @@ Rakennuspalveluiden ostoista pitäisi tilittää arvonlisäveroa %L1 €</source
     </context>
     <context>
         <name>TuloMenoApuri</name>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Aiemmin maksettu osuus</source>
+        <translation>الجزء المدفوع سابقًا</translation>
+    </message>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Tämän laskun ostovelka on jaettu kahdelle riville: nyt maksettava osuus ja aiemmin maksettu osuus. Tällä lomakkeella tehty muutos yhdistää ne yhdeksi riviksi.
+
+Jos haluat säilyttää jaon, sulje tosite tallentamatta ja tee muutos suoraan vientiriveille.</source>
+        <translation>تم تقسيم المبلغ المستحق لهذه الفاتورة إلى سطرين: المبلغ المستحق الآن والمبلغ المدفوع سابقًا. أي تغيير في هذا النموذج يدمجهما في سطر واحد.
+
+للإبقاء على التقسيم، أغلق المستند دون حفظ وأجرِ التغيير مباشرة على أسطر القيد.</translation>
+    </message>
+    <message>
+        <source>Tilikartasta puuttuu Muualla kirjattu -tili. Lisää se tilikarttaan (tyyppi Kirjattu muualla).</source>
+        <translation>دليل الحسابات لا يحتوي على حساب "مسجّل في مكان آخر". أضفه إلى دليل الحسابات (النوع: مسجّل في مكان آخر).</translation>
+    </message>
+    <message>
+        <source>Rivi %1 / %2</source>
+        <translation>الصف %1 / %2</translation>
+    </message>
             <message>
         <source>Näytä tuotteet</source>
         <translation>عرض المنتجات</translation>
@@ -19325,8 +19467,8 @@ Rakennuspalveluiden ostoista pitäisi tilittää arvonlisäveroa %L1 €</source
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.cpp"/>
-        <source>Merkitäänkö kaikki tositteen rivit tilille 9999 (ei kirjausta)?</source>
-        <translation>هل تريد تعيين جميع صفوف القسيمة إلى الحساب 9999 (بدون ترحيل)؟</translation>
+        <source>Merkitäänkö kaikki tositteen rivit tilille %1 (ei kirjausta)?</source>
+        <translation>هل تريد تعيين جميع صفوف القسيمة إلى الحساب %1 (بدون ترحيل)؟</translation>
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.ui"/>
@@ -21996,6 +22138,11 @@ Ystävällisin terveisin
     <context>
         <name>VeroMaaritys</name>
     <message>
+        <location filename="../maaritys/veromaaritys.cpp"/>
+        <source>Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen.</source>
+        <translation>لم تستجب خدمة مصلحة الضرائب. يرجى المحاولة لاحقًا.</translation>
+    </message>
+    <message>
         <source>Sähköinen arvonlisäveroilmoittaminen</source>
         <translation>الإقرار الإلكتروني لضريبة القيمة المضافة</translation>
     </message>
@@ -22683,6 +22830,101 @@ Varmenne ei vielä ole käytettävissä.</source>
     </context>
     <context>
         <name>ViennitView</name>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>viite</source>
+        <translation>المرجع</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>summa</source>
+        <translation>المبلغ</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>päivä</source>
+        <translation>التاريخ</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>nimi</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Käsin yhdistetty</source>
+        <translation>مرتبط يدويًا</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Automaattinen: %1</source>
+        <translation>تلقائي: %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätyt tositteet</source>
+        <translation>المستندات المطابقة</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty pankkitapahtuma</source>
+        <translation>المعاملة البنكية المطابقة</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuoli</source>
+        <translation>الطرف المقابل</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Debet</source>
+        <translation>مدين</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Kredit</source>
+        <translation>دائن</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ladataan...</source>
+        <translation>جارٍ التحميل...</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Avaa tosite</source>
+        <translation>فتح القيد</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ei täsmättyä vastapuolta</source>
+        <translation>لا يوجد طرف مقابل مطابق</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Tosite %1</source>
+        <translation>القيد %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty %1</source>
+        <translation>مطابق %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Luonnos tai poistettu tosite</source>
+        <translation>قيد مسودة أو محذوف</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuolta ei voitu ladata: %1</source>
+        <translation>تعذر تحميل الطرف المقابل: %1</translation>
+    </message>
     <message>
         <source>Onko tämä asiakirja tarkistettu?</source>
         <translation>هل تمت مراجعة هذا المستند؟</translation>
@@ -24019,6 +24261,19 @@ Avaa sivu uudelleen, tarkista uusin sisältö ja tee muutoksesi sen jälkeen uud
     <message>
         <source>Tiedosto lisätään tähän tositteeseen.</source>
         <translation>يُضاف الملف إلى هذا المستند.</translation>
+    </message>
+</context>
+<context>
+    <name>Kielet</name>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus (koodi: %1)</source>
+        <translation>رسالة النظام (الرمز: %1)</translation>
+    </message>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus</source>
+        <translation>رسالة النظام</translation>
     </message>
 </context>
 </TS>

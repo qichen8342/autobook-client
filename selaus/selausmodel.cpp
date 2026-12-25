@@ -270,6 +270,7 @@ SelausRivi::SelausRivi(const QVariantMap &data, bool samakausi)
     liitteita = data.value("liitteita").toInt();
     tasmaysKoodi = data.value("matchCode").toString();
     tasmaysSyy = data.value("matchReason").toString();
+    tasmaysSyyTeksti = TositeViennit::tasmaysSyyTeksti(data);
     if( data.contains("abkStatus"))
         abkMerkinta = QVariantMap{{"abkStatus", data.value("abkStatus")}, {"abkStatusReason", data.value("abkStatusReason")}};
     eiTasmaysta = data.value("specialMarker1").toString().trimmed().compare(QStringLiteral("SM1"), Qt::CaseInsensitive) == 0;
@@ -392,7 +393,7 @@ QVariant SelausRivi::data(int sarake, int role, bool alternateColor) const
         ( role == Qt::DisplayRole || role == Qt::EditRole || role == Qt::ToolTipRole ) ) {
         if( tasmaysSyy.isEmpty() ) return QVariant();
         if( role == Qt::ToolTipRole )
-            return tasmaysSyy.split(QStringLiteral(" || ")).join(QStringLiteral("\n"));
+            return tasmaysSyyTeksti.split(QStringLiteral(" || ")).join(QStringLiteral("\n"));
         const QString lyhyt = TositeViennit::tasmaysSyyLyhyt(tasmaysSyy);
         return lyhyt.isEmpty() ? QVariant() : QVariant(lyhyt);
     }
@@ -527,7 +528,7 @@ QVariant SelausRivi::data(int sarake, int role, bool alternateColor) const
         if( tasmaysKoodi.isEmpty())
             return eiTasmaysta ? SelausModel::tr("Tälle riville ei tehdä pankkitäsmäytystä") : QVariant();
         const QStringList koodit = tasmaysKoodi.split(" || ");
-        const QStringList syyt = tasmaysSyy.split(" || ");
+        const QStringList syyt = tasmaysSyyTeksti.split(" || ");
         QStringList rivit;
         for( int i = 0; i < koodit.count(); i++ ) {
             QString r = koodit.at(i);

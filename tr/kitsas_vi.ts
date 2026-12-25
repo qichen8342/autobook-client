@@ -4211,6 +4211,26 @@ Hãy đợi một lát rồi mở lại cửa sổ này.</translation>
 <context>
     <name>FinvoiceHaku</name>
     <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Aiemmin maksettu</source>
+        <translation>Đã trả trước đó</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Laskun pankkiviivakoodi ei vastaa tunnistettua tilinumeroa tai viitenumeroa, eikä viivakoodia käytetty – tarkista maksutiedot alkuperäisestä laskusta</source>
+        <translation>Mã vạch ngân hàng trên hóa đơn không khớp với số tài khoản hoặc số tham chiếu nhận dạng được, nên không dùng mã vạch – hãy đối chiếu thông tin thanh toán với hóa đơn gốc</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Tilinumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>Không nhận dạng được số tài khoản; đã điền từ mã vạch ngân hàng</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Viitenumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>Không nhận dạng được số tham chiếu; đã điền từ mã vạch ngân hàng</translation>
+    </message>
+    <message>
         <source>Ennakkoveron kirjauksen tiliä ei löydy tilikartasta – kirjaa lasku käsin.</source>
         <translation>Không tìm thấy tài khoản hạch toán thuế tạm nộp trong hệ thống tài khoản – hãy ghi sổ hóa đơn thủ công.</translation>
     </message>
@@ -4472,6 +4492,26 @@ Hãy đợi một lát rồi mở lại cửa sổ này.</translation>
         <source>ei kirjauksia</source>
         <translation>không có bút toán</translation>
     </message>
+    <message>
+        <source>Verkkolaskun sisältöä ei voitu lukea. Kirjaa lasku käsin liitteen mukaan.</source>
+        <translation>Không đọc được nội dung hóa đơn điện tử. Hãy nhập hóa đơn thủ công theo tệp đính kèm.</translation>
+    </message>
+    <message>
+        <source>Laskun arvonlisäverotiedot ovat puutteelliset – tarkista alv alkuperäisestä laskusta.</source>
+        <translation>Thông tin VAT của hóa đơn chưa đầy đủ – hãy kiểm tra VAT theo hóa đơn gốc.</translation>
+    </message>
+    <message>
+        <source>%1 laskua odottaa vielä lukemista verkkolaskuoperaattorilta.</source>
+        <translation>Còn %1 hóa đơn đang chờ đọc từ nhà cung cấp hóa đơn điện tử.</translation>
+    </message>
+    <message>
+        <source>Automaattinen tiliöinti epäonnistui tällä kertaa – valitse tilit itse.</source>
+        <translation>Lần này phân loại tài khoản tự động không thành công – hãy tự chọn tài khoản.</translation>
+    </message>
+    <message>
+        <source>Laskun käännöstä ei saatu tällä kertaa – alkuperäinen lasku on liitteenä.</source>
+        <translation>Lần này không lấy được bản dịch hóa đơn – hóa đơn gốc có trong tệp đính kèm.</translation>
+    </message>
 </context>
 <context>
     <name>FinvoiceToimittaja</name>
@@ -4572,6 +4612,10 @@ Hãy đợi một lát rồi mở lại cửa sổ này.</translation>
         <location filename="../laskutus/toimittaja/finvoicetoimittaja.cpp" line="212"/>
         <source>Verkkolaskun liitteet saavat olla yhteensä enintään 1 Mt (nyt %1 kt).</source>
         <translation>Tổng dung lượng tệp đính kèm hóa đơn điện tử tối đa 1 MB (hiện %1 kB).</translation>
+    </message>
+    <message>
+        <source>Verkkolaskuoperaattori ei vastannut, joten lähetyksen tulos on tuntematon. Tarkista Maventasta, lähtikö lasku, ennen kuin lähetät sen uudelleen.</source>
+        <translation>Nhà cung cấp hóa đơn điện tử không phản hồi nên chưa rõ kết quả gửi. Hãy kiểm tra trên Maventa xem hóa đơn đã được gửi chưa trước khi gửi lại.</translation>
     </message>
 </context>
 <context>
@@ -4887,6 +4931,18 @@ Công ty của bạn cũng sẽ được kết nối với mạng ngân hàng v�
 </context>
 <context>
     <name>HubToimistoSivu</name>
+    <message>
+        <source>Kirjautuminen on vanhentunut. Kirjaudu sisään uudelleen.</source>
+        <translation>Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</translation>
+    </message>
+    <message>
+        <source>Sivua ei voitu ladata. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>Không tải được trang. Hãy kiểm tra kết nối mạng và thử lại.</translation>
+    </message>
+    <message>
+        <source>Lataa uudelleen</source>
+        <translation>Tải lại</translation>
+    </message>
     <message>
         <location filename="../toimisto/hubtoimistosivu.cpp" line="173"/>
         <location filename="../toimisto/hubtoimistosivu.cpp" line="194"/>
@@ -6089,6 +6145,16 @@ riêng</translation>
 <context>
     <name>KiertoWidget</name>
     <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Laskun maksettava summa (%1) ja aiemmin suoritettu osuus (%2) eivät täsmää laskun summaan %L3 €. Maksukoodeissa on koko summa – tarkista maksettava määrä alkuperäisestä laskusta.</source>
+        <translation>Số tiền cần trả (%1) và phần đã trả trước đó (%2) cộng lại không bằng tổng hóa đơn %L3 €. Mã thanh toán dùng toàn bộ số tiền – hãy đối chiếu số tiền cần trả với hóa đơn gốc.</translation>
+    </message>
+    <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Maksettavaa nyt %L1 €. Aiemmin suoritettu %L2 € on vähennetty laskulta.</source>
+        <translation>Số tiền cần trả lần này: %L1 €. %L2 € đã trả trước đó đã được trừ vào hóa đơn.</translation>
+    </message>
+    <message>
         <location filename="../kierto/kiertowidget.cpp" line="227"/>
         <source>puh. %1 
 </source>
@@ -6199,9 +6265,29 @@ Hướng dẫn sử dụng chương trình có tại %1</translation>
         <source>Asetuksen muutosta ei tallennettu palvelimelle (%1). Yritä uudelleen.</source>
         <translation>Thay đổi cài đặt chưa được lưu lên máy chủ (%1). Vui lòng thử lại.</translation>
     </message>
+    <message>
+        <source>Asetuksia ei tallennettu. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>Chưa lưu được cài đặt. Hãy kiểm tra kết nối mạng và thử lại.</translation>
+    </message>
+    <message>
+        <source>Joku muu on muuttanut asetuksia. Avaa asetukset uudelleen ja tallenna sitten.</source>
+        <translation>Người khác đã thay đổi cài đặt. Hãy mở lại cài đặt rồi lưu.</translation>
+    </message>
+    <message>
+        <source>Asetuksia ei tallennettu</source>
+        <translation>Chưa lưu cài đặt</translation>
+    </message>
 </context>
 <context>
     <name>KirjausSivu</name>
+    <message>
+        <source>Näytä alkuperäinen tiedosto</source>
+        <translation>Hiện tệp gốc</translation>
+    </message>
+    <message>
+        <source>Piilota alkuperäinen tiedosto</source>
+        <translation>Ẩn tệp gốc</translation>
+    </message>
     <message>
         <location filename="../kirjaus/kirjaussivu.cpp" line="96"/>
         <source>Nykyistä kirjausta on muokattu. Poistutko sivulta tallentamatta tekemiäsi muutoksia?</source>
@@ -7029,8 +7115,8 @@ Do you still want to save the voucher?</translation>
         <translation>%1 Kiểm tra tài khoản của dòng hoặc loại chứng từ.</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L1 €. Tarkista.</source>
-        <translation>Tài khoản 9999 (Đã ghi ở nơi khác) mất cân bằng trong chứng từ này: chênh lệch %L1 €. Vui lòng kiểm tra.</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L2 €. Tarkista.</source>
+        <translation>Tài khoản %1 (Đã ghi ở nơi khác) mất cân bằng trong chứng từ này: chênh lệch %L2 €. Vui lòng kiểm tra.</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää: erotus %L1 €. Tositetta ei voi kirjata kirjanpitoon.</source>
@@ -8555,6 +8641,11 @@ osoite</source>
     <name>LaskuTauluModel</name>
     <message>
         <location filename="../model/laskutaulumodel.cpp"/>
+        <source>Maksettu tililtä %1 %2</source>
+        <translation>Đã trả từ tài khoản %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../model/laskutaulumodel.cpp"/>
         <source>Merkitty maksetuksi %1, maksu ei vielä tiliotteella</source>
         <translation>Đã đánh dấu đã thanh toán %1, khoản thanh toán chưa có trên sao kê ngân hàng</translation>
     </message>
@@ -8889,6 +8980,26 @@ osoite</source>
 </context>
 <context>
     <name>LaskulistaWidget</name>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteisellä tai kortilla maksettu myynti, jota ei täsmäytetä pankkitiliotteeseen (SM1)</source>
+        <translation>Doanh thu thanh toán bằng tiền mặt hoặc thẻ, không đối chiếu với sao kê ngân hàng (SM1)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteis- ja korttimyynti</source>
+        <translation>Bán hàng tiền mặt và thẻ</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Kulut ja kuitit, jotka on maksettu käteisellä tai henkilön omilla rahoilla (ei yrityksen pankkitililtä)</source>
+        <translation>Chi phí và biên lai được trả bằng tiền mặt hoặc tiền riêng của cá nhân (không phải từ tài khoản ngân hàng công ty)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteinen / henkilön maksama</source>
+        <translation>Tiền mặt / cá nhân trả</translation>
+    </message>
     <message>
         <location filename="../laskutus/laskulistawidget.ui" line="14"/>
         <source>Form</source>
@@ -12144,6 +12255,11 @@ Vui lòng chờ...</translation>
     <name>PalkkaApuri</name>
     <message>
         <location filename="../apuri/palkkaapuri.cpp"/>
+        <source>Näitä vientejä ei voitu sijoittaa lomakkeen kenttiin (katso Viennit-välilehti):</source>
+        <translation>Các bút toán này không thể đưa vào các ô của biểu mẫu (xem tab Bút toán):</translation>
+    </message>
+    <message>
+        <location filename="../apuri/palkkaapuri.cpp"/>
         <source>Tämä palkkatosite on luotu palkkamoduulissa. Muuta palkkaa palkkamoduulissa ja luo tosite uudelleen.</source>
         <translation>Chứng từ lương này được tạo bởi mô-đun lương. Hãy sửa lương tại đó và tạo lại chứng từ.</translation>
     </message>
@@ -12692,6 +12808,10 @@ Hãy tham khảo chuyên gia kế toán khi cần thiết</translation>
         <location filename="../maaritys/perusvalinnat.cpp" line="222"/>
         <source>%L1 Mt</source>
         <translation>%L1 MB</translation>
+    </message>
+    <message>
+        <source>Valinnan jälkeen ei voi muuttaa. Ota tarvittaessa yhteyttä asiakaspalveluun.</source>
+        <translation>Không thể thay đổi sau khi đã chọn. Nếu cần, hãy liên hệ bộ phận hỗ trợ khách hàng.</translation>
     </message>
 </context>
 <context>
@@ -18639,8 +18759,8 @@ Bạn vẫn muốn lưu chứng từ?</translation>
         <translation>... tổng cộng %1 sản phẩm</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
-        <translation>Tài khoản 9999 (Đã ghi ở nơi khác) mất cân bằng trong chứng từ này. Mở chứng từ để kiểm tra.</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
+        <translation>Tài khoản %1 (Đã ghi ở nơi khác) mất cân bằng trong chứng từ này. Mở chứng từ để kiểm tra.</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää. Avaa tosite ja tarkista.</source>
@@ -18712,7 +18832,7 @@ Bạn vẫn muốn lưu chứng từ?</translation>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="80"/>
         <source>Tuonti</source>
-        <translation>Nhập</translation>
+        <translation>Nhập / Drive</translation>
     </message>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="81"/>
@@ -19362,6 +19482,28 @@ VAT to be paid on purchases of construction services: %L1 €</translation>
 </context>
 <context>
     <name>TuloMenoApuri</name>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Aiemmin maksettu osuus</source>
+        <translation>Phần đã trả trước đó</translation>
+    </message>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Tämän laskun ostovelka on jaettu kahdelle riville: nyt maksettava osuus ja aiemmin maksettu osuus. Tällä lomakkeella tehty muutos yhdistää ne yhdeksi riviksi.
+
+Jos haluat säilyttää jaon, sulje tosite tallentamatta ja tee muutos suoraan vientiriveille.</source>
+        <translation>Khoản phải trả của hóa đơn này được chia thành hai dòng: số tiền cần trả lần này và số tiền đã trả trước đó. Thay đổi trong biểu mẫu này sẽ gộp chúng thành một dòng.
+
+Để giữ việc chia, hãy đóng chứng từ mà không lưu và sửa trực tiếp trên các dòng bút toán.</translation>
+    </message>
+    <message>
+        <source>Tilikartasta puuttuu Muualla kirjattu -tili. Lisää se tilikarttaan (tyyppi Kirjattu muualla).</source>
+        <translation>Hệ thống tài khoản thiếu tài khoản "Đã ghi sổ ở nơi khác". Hãy thêm vào hệ thống tài khoản (loại: Đã ghi sổ ở nơi khác).</translation>
+    </message>
+    <message>
+        <source>Rivi %1 / %2</source>
+        <translation>Dòng %1 / %2</translation>
+    </message>
         <message>
         <source>Näytä tuotteet</source>
         <translation>Hiển thị sản phẩm</translation>
@@ -19377,8 +19519,8 @@ VAT to be paid on purchases of construction services: %L1 €</translation>
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.cpp"/>
-        <source>Merkitäänkö kaikki tositteen rivit tilille 9999 (ei kirjausta)?</source>
-        <translation>Đặt tất cả các dòng chứng từ về tài khoản 9999 (không ghi sổ)?</translation>
+        <source>Merkitäänkö kaikki tositteen rivit tilille %1 (ei kirjausta)?</source>
+        <translation>Đặt tất cả các dòng chứng từ về tài khoản %1 (không ghi sổ)?</translation>
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.ui"/>
@@ -22052,6 +22194,11 @@ Trân trọng
 <context>
     <name>VeroMaaritys</name>
     <message>
+        <location filename="../maaritys/veromaaritys.cpp"/>
+        <source>Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen.</source>
+        <translation>Dịch vụ của Cơ quan Thuế không phản hồi. Vui lòng thử lại sau.</translation>
+    </message>
+    <message>
         <source>Sähköinen arvonlisäveroilmoittaminen</source>
         <translation>Kê khai thuế GTGT điện tử</translation>
     </message>
@@ -22739,6 +22886,101 @@ Chứng thư chưa sử dụng được.</translation>
 </context>
 <context>
     <name>ViennitView</name>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>viite</source>
+        <translation>số tham chiếu</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>summa</source>
+        <translation>số tiền</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>päivä</source>
+        <translation>ngày</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>nimi</source>
+        <translation>tên</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Käsin yhdistetty</source>
+        <translation>Liên kết thủ công</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Automaattinen: %1</source>
+        <translation>Tự động: %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätyt tositteet</source>
+        <translation>Chứng từ đã khớp</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty pankkitapahtuma</source>
+        <translation>Giao dịch ngân hàng đã khớp</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuoli</source>
+        <translation>Đối tác</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Debet</source>
+        <translation>Nợ</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Kredit</source>
+        <translation>Có</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ladataan...</source>
+        <translation>Đang tải...</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Avaa tosite</source>
+        <translation>Mở chứng từ</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ei täsmättyä vastapuolta</source>
+        <translation>Không có đối ứng đã khớp</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Tosite %1</source>
+        <translation>Chứng từ %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty %1</source>
+        <translation>Đã khớp %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Luonnos tai poistettu tosite</source>
+        <translation>Chứng từ nháp hoặc đã xóa</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuolta ei voitu ladata: %1</source>
+        <translation>Không tải được đối ứng: %1</translation>
+    </message>
     <message>
         <source>Onko tämä asiakirja tarkistettu?</source>
         <translation>Chứng từ này đã được kiểm tra chưa?</translation>
@@ -24070,6 +24312,19 @@ Hãy mở lại trang, kiểm tra nội dung mới nhất rồi thực hiện l�
     <message>
         <source>Tiedosto lisätään tähän tositteeseen.</source>
         <translation>Tệp được thêm vào chứng từ này.</translation>
+    </message>
+</context>
+<context>
+    <name>Kielet</name>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus (koodi: %1)</source>
+        <translation>Thông báo hệ thống (mã: %1)</translation>
+    </message>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus</source>
+        <translation>Thông báo hệ thống</translation>
     </message>
 </context>
 </TS>

@@ -41,6 +41,9 @@ public:
     // joten yleistä "Palvelinvirhe"-ilmoitusta ei näytetä. Verkkovirheet näytetään.
     void naytaPalvelinvirheet(bool nayta) { naytaPalvelinvirheet_ = nayta; }
 
+    // Onnistuneen vastauksen HTTP-otsake (luettavissa vastaus-signaalin käsittelijässä)
+    QByteArray vastausOtsake(const QByteArray& nimi) const { return otsakkeet_.value(nimi.toLower()); }
+
     // true, kun käyttöjärjestelmä ilmoittaa, ettei koneella ole verkkoyhteyttä.
     // Erottaa käyttäjän oman verkon katkoksen palvelimen häiriöstä.
     static bool eiVerkkoyhteytta();
@@ -71,6 +74,7 @@ protected:
     // error as before.
     bool tiedostonLahetys_ = false;
     bool naytaPalvelinvirheet_ = true;
+    QMap<QByteArray,QByteArray> otsakkeet_;
 
     // Näyttää verkkovirheilmoituksen, mutta saman viestin vain kerran 15 s
     // sisällä (useat samanaikaiset pyynnöt eivät tuota ilmoitussarjaa).

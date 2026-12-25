@@ -4198,6 +4198,26 @@ Biraz bekleyip bu pencereyi yeniden açın.</translation>
 <context>
     <name>FinvoiceHaku</name>
     <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Aiemmin maksettu</source>
+        <translation>Daha önce ödendi</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Laskun pankkiviivakoodi ei vastaa tunnistettua tilinumeroa tai viitenumeroa, eikä viivakoodia käytetty – tarkista maksutiedot alkuperäisestä laskusta</source>
+        <translation>Faturadaki banka barkodu tanınan hesap numarası veya referans numarasıyla eşleşmiyor, bu yüzden barkod kullanılmadı – ödeme bilgilerini orijinal faturayla kontrol edin</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Tilinumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>Hesap numarası tanınamadı, banka barkodundan dolduruldu</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Viitenumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>Referans numarası tanınamadı, banka barkodundan dolduruldu</translation>
+    </message>
+    <message>
         <source>Ennakkoveron kirjauksen tiliä ei löydy tilikartasta – kirjaa lasku käsin.</source>
         <translation>Peşin vergi kaydının hesabı hesap planında yok – faturayı elle kaydedin.</translation>
     </message>
@@ -4459,6 +4479,26 @@ Biraz bekleyip bu pencereyi yeniden açın.</translation>
         <source>ei kirjauksia</source>
         <translation>kayıt yok</translation>
     </message>
+    <message>
+        <source>Verkkolaskun sisältöä ei voitu lukea. Kirjaa lasku käsin liitteen mukaan.</source>
+        <translation>E-faturanın içeriği okunamadı. Faturayı ekine göre elle kaydedin.</translation>
+    </message>
+    <message>
+        <source>Laskun arvonlisäverotiedot ovat puutteelliset – tarkista alv alkuperäisestä laskusta.</source>
+        <translation>Faturanın KDV bilgileri eksik – KDV'yi orijinal faturadan kontrol edin.</translation>
+    </message>
+    <message>
+        <source>%1 laskua odottaa vielä lukemista verkkolaskuoperaattorilta.</source>
+        <translation>%1 fatura hâlâ e-fatura operatöründen okunmayı bekliyor.</translation>
+    </message>
+    <message>
+        <source>Automaattinen tiliöinti epäonnistui tällä kertaa – valitse tilit itse.</source>
+        <translation>Otomatik hesap ataması bu kez başarısız oldu – hesapları kendiniz seçin.</translation>
+    </message>
+    <message>
+        <source>Laskun käännöstä ei saatu tällä kertaa – alkuperäinen lasku on liitteenä.</source>
+        <translation>Fatura çevirisi bu kez alınamadı – orijinal fatura ektedir.</translation>
+    </message>
 </context>
 <context>
     <name>FinvoiceToimittaja</name>
@@ -4559,6 +4599,10 @@ Biraz bekleyip bu pencereyi yeniden açın.</translation>
         <location filename="../laskutus/toimittaja/finvoicetoimittaja.cpp" line="212"/>
         <source>Verkkolaskun liitteet saavat olla yhteensä enintään 1 Mt (nyt %1 kt).</source>
         <translation>E-fatura eklerinin toplamı en fazla 1 MB olabilir (şu an %1 kB).</translation>
+    </message>
+    <message>
+        <source>Verkkolaskuoperaattori ei vastannut, joten lähetyksen tulos on tuntematon. Tarkista Maventasta, lähtikö lasku, ennen kuin lähetät sen uudelleen.</source>
+        <translation>E-fatura operatörü yanıt vermedi, bu yüzden gönderim sonucu bilinmiyor. Faturayı yeniden göndermeden önce Maventa'da gönderilip gönderilmediğini kontrol edin.</translation>
     </message>
 </context>
 <context>
@@ -4874,6 +4918,18 @@ E-faturalandırma, imzalamadan yaklaşık bir saat sonra kullanıma açılacakt�
 </context>
 <context>
     <name>HubToimistoSivu</name>
+    <message>
+        <source>Kirjautuminen on vanhentunut. Kirjaudu sisään uudelleen.</source>
+        <translation>Oturumun süresi doldu. Lütfen yeniden giriş yapın.</translation>
+    </message>
+    <message>
+        <source>Sivua ei voitu ladata. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>Sayfa yüklenemedi. Ağ bağlantınızı kontrol edip tekrar deneyin.</translation>
+    </message>
+    <message>
+        <source>Lataa uudelleen</source>
+        <translation>Yeniden yükle</translation>
+    </message>
     <message>
         <location filename="../toimisto/hubtoimistosivu.cpp" line="173"/>
         <location filename="../toimisto/hubtoimistosivu.cpp" line="194"/>
@@ -6076,6 +6132,16 @@ talimatım</translation>
 <context>
     <name>KiertoWidget</name>
     <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Laskun maksettava summa (%1) ja aiemmin suoritettu osuus (%2) eivät täsmää laskun summaan %L3 €. Maksukoodeissa on koko summa – tarkista maksettava määrä alkuperäisestä laskusta.</source>
+        <translation>Faturadaki ödenecek tutar (%1) ve daha önce ödenen kısım (%2) fatura toplamı %L3 € ile tutmuyor. Ödeme kodlarında tam tutar var – ödenecek tutarı orijinal faturayla kontrol edin.</translation>
+    </message>
+    <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Maksettavaa nyt %L1 €. Aiemmin suoritettu %L2 € on vähennetty laskulta.</source>
+        <translation>Şimdi ödenecek tutar: %L1 €. Daha önce ödenen %L2 € faturadan düşüldü.</translation>
+    </message>
+    <message>
         <location filename="../kierto/kiertowidget.cpp" line="227"/>
         <source>puh. %1 
 </source>
@@ -6182,9 +6248,29 @@ Program talimatları %1 adresinde bulunabilir</translation>
         <source>Asetuksen muutosta ei tallennettu palvelimelle (%1). Yritä uudelleen.</source>
         <translation>Ayar değişikliği sunucuya kaydedilmedi (%1). Lütfen tekrar deneyin.</translation>
     </message>
+    <message>
+        <source>Asetuksia ei tallennettu. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>Ayarlar kaydedilmedi. Ağ bağlantınızı kontrol edip tekrar deneyin.</translation>
+    </message>
+    <message>
+        <source>Joku muu on muuttanut asetuksia. Avaa asetukset uudelleen ja tallenna sitten.</source>
+        <translation>Ayarları başka biri değiştirdi. Ayarları yeniden açıp sonra kaydedin.</translation>
+    </message>
+    <message>
+        <source>Asetuksia ei tallennettu</source>
+        <translation>Ayarlar kaydedilmedi</translation>
+    </message>
 </context>
 <context>
     <name>KirjausSivu</name>
+    <message>
+        <source>Näytä alkuperäinen tiedosto</source>
+        <translation>Orijinal dosyayı göster</translation>
+    </message>
+    <message>
+        <source>Piilota alkuperäinen tiedosto</source>
+        <translation>Orijinal dosyayı gizle</translation>
+    </message>
     <message>
         <location filename="../kirjaus/kirjaussivu.cpp" line="96"/>
         <source>Nykyistä kirjausta on muokattu. Poistutko sivulta tallentamatta tekemiäsi muutoksia?</source>
@@ -7009,8 +7095,8 @@ Makbuz hala kayıtlı mı?</translation>
         <translation>%1 Satırın hesabını veya fiş türünü kontrol edin.</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L1 €. Tarkista.</source>
-        <translation>9999 hesabı (Başka yerde kaydedilmiş) bu fişte dengesiz: fark %L1 €. Lütfen kontrol edin.</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L2 €. Tarkista.</source>
+        <translation>%1 hesabı (Başka yerde kaydedilmiş) bu fişte dengesiz: fark %L2 €. Lütfen kontrol edin.</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää: erotus %L1 €. Tositetta ei voi kirjata kirjanpitoon.</source>
@@ -8534,6 +8620,11 @@ adres</translation>
     <name>LaskuTauluModel</name>
     <message>
         <location filename="../model/laskutaulumodel.cpp"/>
+        <source>Maksettu tililtä %1 %2</source>
+        <translation>Ödendiği hesap %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../model/laskutaulumodel.cpp"/>
         <source>Merkitty maksetuksi %1, maksu ei vielä tiliotteella</source>
         <translation>%1 tarihinde ödendi olarak işaretlendi, ödeme henüz banka ekstresinde değil</translation>
     </message>
@@ -8868,6 +8959,26 @@ adres</translation>
 </context>
 <context>
     <name>LaskulistaWidget</name>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteisellä tai kortilla maksettu myynti, jota ei täsmäytetä pankkitiliotteeseen (SM1)</source>
+        <translation>Nakit veya kartla ödenen, banka ekstresiyle eşleştirilmeyen satışlar (SM1)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteis- ja korttimyynti</source>
+        <translation>Nakit ve kartlı satışlar</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Kulut ja kuitit, jotka on maksettu käteisellä tai henkilön omilla rahoilla (ei yrityksen pankkitililtä)</source>
+        <translation>Nakit veya bir kişinin kendi parasıyla ödenen giderler ve fişler (şirketin banka hesabından değil)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteinen / henkilön maksama</source>
+        <translation>Nakit / kişi tarafından ödenen</translation>
+    </message>
     <message>
         <location filename="../laskutus/laskulistawidget.ui" line="14"/>
         <source>Form</source>
@@ -12121,6 +12232,11 @@ Lütfen bekleyin...</translation>
     <name>PalkkaApuri</name>
     <message>
         <location filename="../apuri/palkkaapuri.cpp"/>
+        <source>Näitä vientejä ei voitu sijoittaa lomakkeen kenttiin (katso Viennit-välilehti):</source>
+        <translation>Bu kayıtlar form alanlarına yerleştirilemedi (Kayıtlar sekmesine bakın):</translation>
+    </message>
+    <message>
+        <location filename="../apuri/palkkaapuri.cpp"/>
         <source>Tämä palkkatosite on luotu palkkamoduulissa. Muuta palkkaa palkkamoduulissa ja luo tosite uudelleen.</source>
         <translation>Bu bordro fişi bordro modülünde oluşturuldu. Bordroyu orada değiştirip fişi yeniden oluşturun.</translation>
     </message>
@@ -12667,6 +12783,10 @@ Gerekirse bir muhasebe uzmanına danışın.</translation>
         <location filename="../maaritys/perusvalinnat.cpp" line="222"/>
         <source>%L1 Mt</source>
         <translation>%L1 MB</translation>
+    </message>
+    <message>
+        <source>Valinnan jälkeen ei voi muuttaa. Ota tarvittaessa yhteyttä asiakaspalveluun.</source>
+        <translation>Seçildikten sonra değiştirilemez. Gerekirse müşteri hizmetleriyle iletişime geçin.</translation>
     </message>
 </context>
 <context>
@@ -18584,8 +18704,8 @@ Fiş yine de kaydedilsin mi?</translation>
         <translation>... toplam %1 ürün</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
-        <translation>9999 hesabı (Başka yerde kaydedilmiş) bu fişte dengesiz. Fişi açın ve kontrol edin.</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
+        <translation>%1 hesabı (Başka yerde kaydedilmiş) bu fişte dengesiz. Fişi açın ve kontrol edin.</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää. Avaa tosite ja tarkista.</source>
@@ -18657,7 +18777,7 @@ Fiş yine de kaydedilsin mi?</translation>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="80"/>
         <source>Tuonti</source>
-        <translation>İçe aktarma</translation>
+        <translation>İçe aktarma / Drive</translation>
     </message>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="81"/>
@@ -19307,6 +19427,28 @@ VAT tahsil edilmelidir%L1€</translation>
 </context>
 <context>
     <name>TuloMenoApuri</name>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Aiemmin maksettu osuus</source>
+        <translation>Daha önce ödenen kısım</translation>
+    </message>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Tämän laskun ostovelka on jaettu kahdelle riville: nyt maksettava osuus ja aiemmin maksettu osuus. Tällä lomakkeella tehty muutos yhdistää ne yhdeksi riviksi.
+
+Jos haluat säilyttää jaon, sulje tosite tallentamatta ja tee muutos suoraan vientiriveille.</source>
+        <translation>Bu faturanın borcu iki satıra bölünmüştür: şimdi ödenecek tutar ve daha önce ödenen tutar. Bu formda yapılan bir değişiklik onları tek satırda birleştirir.
+
+Bölmeyi korumak için belgeyi kaydetmeden kapatın ve değişikliği doğrudan kayıt satırlarında yapın.</translation>
+    </message>
+    <message>
+        <source>Tilikartasta puuttuu Muualla kirjattu -tili. Lisää se tilikarttaan (tyyppi Kirjattu muualla).</source>
+        <translation>Hesap planında "Başka yerde kaydedildi" hesabı yok. Hesap planına ekleyin (tür: Başka yerde kaydedildi).</translation>
+    </message>
+    <message>
+        <source>Rivi %1 / %2</source>
+        <translation>Satır %1 / %2</translation>
+    </message>
         <message>
         <source>Näytä tuotteet</source>
         <translation>Ürünleri göster</translation>
@@ -19322,8 +19464,8 @@ VAT tahsil edilmelidir%L1€</translation>
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.cpp"/>
-        <source>Merkitäänkö kaikki tositteen rivit tilille 9999 (ei kirjausta)?</source>
-        <translation>Fişin tüm satırları 9999 hesabına ayarlansın mı (kayıt yok)?</translation>
+        <source>Merkitäänkö kaikki tositteen rivit tilille %1 (ei kirjausta)?</source>
+        <translation>Fişin tüm satırları %1 hesabına ayarlansın mı (kayıt yok)?</translation>
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.ui"/>
@@ -21992,6 +22134,11 @@ Saygılarımızla
 <context>
     <name>VeroMaaritys</name>
     <message>
+        <location filename="../maaritys/veromaaritys.cpp"/>
+        <source>Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen.</source>
+        <translation>Vergi İdaresi hizmeti yanıt vermedi. Lütfen daha sonra tekrar deneyin.</translation>
+    </message>
+    <message>
         <source>Sähköinen arvonlisäveroilmoittaminen</source>
         <translation>Elektronik KDV beyannamesi</translation>
     </message>
@@ -22679,6 +22826,101 @@ Sertifika henüz kullanıma hazır değil.</translation>
 </context>
 <context>
     <name>ViennitView</name>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>viite</source>
+        <translation>referans</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>summa</source>
+        <translation>tutar</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>päivä</source>
+        <translation>tarih</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>nimi</source>
+        <translation>ad</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Käsin yhdistetty</source>
+        <translation>Elle bağlandı</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Automaattinen: %1</source>
+        <translation>Otomatik: %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätyt tositteet</source>
+        <translation>Eşleşen belgeler</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty pankkitapahtuma</source>
+        <translation>Eşleşen banka hareketi</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuoli</source>
+        <translation>Karşı taraf</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Debet</source>
+        <translation>Borç</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Kredit</source>
+        <translation>Alacak</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ladataan...</source>
+        <translation>Yükleniyor...</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Avaa tosite</source>
+        <translation>Fişi aç</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ei täsmättyä vastapuolta</source>
+        <translation>Eşleşen karşı taraf yok</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Tosite %1</source>
+        <translation>Fiş %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty %1</source>
+        <translation>Eşleşen %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Luonnos tai poistettu tosite</source>
+        <translation>Taslak veya silinmiş fiş</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuolta ei voitu ladata: %1</source>
+        <translation>Karşı taraf yüklenemedi: %1</translation>
+    </message>
     <message>
         <source>Onko tämä asiakirja tarkistettu?</source>
         <translation>Bu belge kontrol edildi mi?</translation>
@@ -24010,6 +24252,19 @@ Sayfayı yeniden açın, en güncel içeriği kontrol edin ve değişikliğinizi
     <message>
         <source>Tiedosto lisätään tähän tositteeseen.</source>
         <translation>Dosya bu fişe eklenir.</translation>
+    </message>
+</context>
+<context>
+    <name>Kielet</name>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus (koodi: %1)</source>
+        <translation>Sistem mesajı (kod: %1)</translation>
+    </message>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus</source>
+        <translation>Sistem mesajı</translation>
     </message>
 </context>
 </TS>

@@ -14,6 +14,8 @@
    You should have received a copy of the GNU General Public License
    along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
+#include <QBoxLayout>
+#include <QLabel>
 #include "palkkaapuri.h"
 #include "ui_palkkaapuri.h"
 #include <QSet>
@@ -42,6 +44,40 @@ PalkkaApuri::PalkkaApuri(QWidget *parent, Tosite *tosite) :
 
     // Luetaan palkkakoodit
     palkkatilit_ = QJsonDocument::fromJson( kp()->asetukset()->asetus(AsetusModel::Palkkatilit).toUtf8() ).toVariant().toMap();
+
+    // Huomautus riveistä, joita ei voitu sijoittaa lomakkeen kenttiin
+    kohdistusLabel_ = new QLabel(this);
+    kohdistusLabel_->setWordWrap(true);
+    // Näkyy oranssina myös vain luku -tilassa (koko apuri on silloin disabled)
+    kohdistusLabel_->setStyleSheet(QStringLiteral("QLabel, QLabel:disabled { color: #b45309; }"));
+    kohdistusLabel_->hide();
+    if( QBoxLayout* vasen = qobject_cast<QBoxLayout*>(ui->verticalLayout) )
+        vasen->addWidget(kohdistusLabel_);
+}
+
+QString PalkkaApuri::paatteleKoodi(const TositeVienti &vienti, int vastatili) const
+{
+    // Rivi ilman palkkakoodia (palkkamoduulin tosite): päätellään koodi
+    // palkkatilien asetuksista tilin ja puolen (debet/kredit) perusteella
+    if( !vienti.palkkakoodi().isEmpty() )
+        return vienti.palkkakoodi();
+    static const QStringList debetKoodit = { "PA","PI","LK","LS","LU","KM","PR","AT","SV" };
+    static const QStringList kreditKoodit = { "EP","EL","TV","AY","UO","LV","SB" };
+    const bool debet = vienti.debetEuro() != Euro::Zero;
+    QStringList ehdokkaat;
+    for( const QString& koodi : debet ? debetKoodit : kreditKoodit )
+        if( palkkatilit_.value(koodi).toInt() == vienti.tili() && vienti.tili() )
+            ehdokkaat << koodi;
+    // Vain yksiselitteinen tili: samalla tilillä useampi koodi (esim. EP ja SB)
+    // -> ei arvata, rivi näytetään luettelossa
+    if( ehdokkaat.count() == 1 )
+        return ehdokkaat.first();
+    if( !ehdokkaat.isEmpty() )
+        return QString();
+    // Maksettava nettopalkka: kredit vastatilille
+    if( !debet && vienti.tili() == vastatili )
+        return QStringLiteral("MP");
+    return QString();
 }
 
 PalkkaApuri::~PalkkaApuri()
@@ -102,21 +138,88 @@ void PalkkaApuri::teeReset()
         if( nahdyt.contains(vienti.palkkakoodi())) kaikkiLomakkeella = false;
         nahdyt.insert(vienti.palkkakoodi());
     }
+    // Storno / reversal: coded rows on the opposite side (e.g. PA on credit,
+    // MP on debit). The form only builds forward vouchers -> read-only.
+    static const QSet<QString> debetKoodit = { "PA","PI","LK","LS","LU","KM","PR","AT","SV" };
+    static const QSet<QString> kreditKoodit = { "EP","EL","TV","AY","UO","LV","SB","MP" };
+    for(const auto& vienti : kaikki) {
+        const QString k = vienti.palkkakoodi();
+        if( (debetKoodit.contains(k) && vienti.kreditEuro() != Euro::Zero) ||
+            (kreditKoodit.contains(k) && vienti.debetEuro() != Euro::Zero) )
+            kaikkiLomakkeella = false;
+    }
     const bool erasta = tosite()->palkkaErasta();
     eiKoodeja_ = !kaikkiLomakkeella || erasta;
     setEnabled( !eiKoodeja_ );
     setToolTip( erasta ? tr("Tämä palkkatosite on luotu palkkamoduulissa. Muuta palkkaa palkkamoduulissa ja luo tosite uudelleen.")
               : eiKoodeja_ ? tr("Tämä palkkatosite on tuotu ilman palkkakoodeja. Tarkastele ja muokkaa sitä Viennit-välilehdellä.") : QString());
 
+    // Päättely vain vanhoille tositteille, joissa ei ole yhtään koodia. Jos osalla
+    // riveistä on koodi, koodittomat ovat tarkoituksella erillisiä (esim. lomapalkka-
+    // jakson sotu-varaus) eikä niitä saa laskea kuukauden SV/ET/TT-kenttiin.
+    bool joitainKoodeja = false;
+    for( const auto& vienti : kaikki )
+        if( !vienti.palkkakoodi().isEmpty() ) { joitainKoodeja = true; break; }
+    QList<TositeVienti> kohdistamattomat;
     for(const auto& vienti : kaikki) {
-
+        // Ilman koodia: päätellään tilistä, jotta lomake näyttää samat summat kuin viennit
+        QString koodi = vienti.palkkakoodi();
+        if( koodi.isEmpty() ) {
+            if( !joitainKoodeja )
+                koodi = paatteleKoodi(vienti, vastatili);
+            if( koodi.isEmpty() ) {
+                kohdistamattomat << vienti;
+                continue;
+            }
+        }
+        // Koodi, jolle lomakkeella ei ole kenttää (esim. työnantajan TyEL ET/TE,
+        // työttömyysvakuutus TT/UE): näytetään luettelossa, ei pudoteta hiljaa
+        if( koodi != QLatin1String("MP") && !lomakkeella.contains(koodi) ) {
+            kohdistamattomat << vienti;
+            continue;
+        }
         // Same code may occur on several rows (e.g. MP split per employee): sum them
-        eurot[vienti.palkkakoodi()] += vienti.debetEuro() ? vienti.debetEuro() : vienti.kreditEuro();
-        if( vienti.palkkakoodi() == "MP" )
+        eurot[koodi] += vienti.debetEuro() ? vienti.debetEuro() : vienti.kreditEuro();
+        if( koodi == "MP" )
             ui->tiliCombo->valitseTili( vienti.tili() );
         if( vienti.kohdennus() != 0)
             ui->kohdennusCombo->valitseKohdennus(vienti.kohdennus());
 
+    }
+
+    // Ainoa kohdistamaton kredit-rivi ilman nettopalkkaa = maksettava nettopalkka
+    // (palkkamoduuli voi kirjata sen palkkavelkatilille eikä vastatilille)
+    if( !eurot.contains("MP") && !joitainKoodeja ) {
+        int kreditRiveja = 0, indeksi = -1;
+        for( int i = 0; i < kohdistamattomat.count(); i++ )
+            if( kohdistamattomat.at(i).kreditEuro() != Euro::Zero && kohdistamattomat.at(i).palkkakoodi().isEmpty() ) { kreditRiveja++; indeksi = i; }
+        // Vain pankki- tai eriteltävälle tasetilille (palkkavelka), ei esim.
+        // määrittämättömälle työnantajamaksun velkatilille
+        bool nettotili = false;
+        if( kreditRiveja == 1 ) {
+            const Tili* t = kp()->tilit()->tili(kohdistamattomat.at(indeksi).tili());
+            nettotili = t && ( t->onko(TiliLaji::PANKKITILI) || t->eritellaankoTase() );
+        }
+        if( kreditRiveja == 1 && nettotili ) {
+            const TositeVienti netto = kohdistamattomat.takeAt(indeksi);
+            eurot["MP"] += netto.kreditEuro();
+            ui->tiliCombo->valitseTili( netto.tili() );
+        }
+    }
+    QStringList kohdistamatta;
+    for( const TositeVienti& vienti : std::as_const(kohdistamattomat) ) {
+        const Euro summa = vienti.debetEuro() ? vienti.debetEuro() : vienti.kreditEuro();
+        kohdistamatta << QStringLiteral("%1 %2  %3%4").arg(vienti.palkkakoodi().isEmpty() ? QString::number(vienti.tili())
+                                                                              : vienti.palkkakoodi() + QStringLiteral(" · ") + QString::number(vienti.tili()))
+                         .arg(kp()->tilit()->tiliNumerolla(vienti.tili()).nimi(),
+                              vienti.debetEuro() ? QString() : QStringLiteral("-"), summa.display(true));
+    }
+
+    // Lomakkeella ei ole SB-kenttää: tallennus kirjoittaa SB:n SV-kentästä.
+    // Jos ne eroavat, tallennus muuttaisi summaa -> vain luku
+    if( eurot.value("SB") != eurot.value("SV") && !eiKoodeja_ ) {
+        eiKoodeja_ = true;
+        setEnabled(false);
     }
 
     ui->palkkaEdit->setEuro(eurot.value("PA") );
@@ -134,6 +237,11 @@ void PalkkaApuri::teeReset()
     ui->uoedit->setEuro(eurot.value("UO"));
     ui->svedit->setEuro(eurot.value("SV"));
     ui->nettoLabel->setText( eurot.value("MP").display());
+    if( kohdistusLabel_ ) {
+        kohdistusLabel_->setText( kohdistamatta.isEmpty() ? QString()
+            : tr("Näitä vientejä ei voitu sijoittaa lomakkeen kenttiin (katso Viennit-välilehti):") + QStringLiteral("\n") + kohdistamatta.join(QStringLiteral("\n")) );
+        kohdistusLabel_->setVisible( !kohdistamatta.isEmpty() );
+    }
 
     ui->kohdennusCombo->suodataPaivalla( tosite()->pvm() );
     ui->kohdennusLabel->setVisible( kp()->kohdennukset()->kohdennuksia() );

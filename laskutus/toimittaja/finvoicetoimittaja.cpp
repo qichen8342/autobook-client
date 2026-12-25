@@ -384,6 +384,13 @@ void FinvoiceToimittaja::maventaToimitettu(QVariant *data)
     QVariantMap tulos = data->toMap();
     QString maventaId = tulos.value("id").toString();
 
+    // Maventa ei vastannut (aikakatkaisu, 5xx tai ei laskun id:tä): tulos on
+    // tuntematon, ei epäonnistunut – ei kehoteta lähettämään uudelleen
+    if( tulos.value("operatorResultUnknown").toBool() || tulos.value("operatorStatus").toString() == QLatin1String("unknown") ) {
+        virhe(tr("Verkkolaskuoperaattori ei vastannut, joten lähetyksen tulos on tuntematon. Tarkista Maventasta, lähtikö lasku, ennen kuin lähetät sen uudelleen."));
+        return;
+    }
+
     // Toistettu lähetys, jonka edellisen yrityksen operaattorivastausta ei
     // saatu talteen (HTTP 202): laskua ei merkitä lähetetyksi eikä lähetetä
     // uudelleen, ennen kuin tilanne on tarkistettu
@@ -392,7 +399,6 @@ void FinvoiceToimittaja::maventaToimitettu(QVariant *data)
                  "Lasku on voinut jo lähteä. Tarkista tilanne ennen kuin lähetät laskun uudelleen."));
         return;
     }
-
     if( maventaId.length() > 4 ) {
 
         tosite()->setData(Tosite::MAVENTAID, maventaId);

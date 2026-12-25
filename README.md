@@ -10,6 +10,14 @@ its original authors; AutoBook Oy holds the copyright to its own
 modifications and additions. This version is not released, endorsed or
 supported by Kitsas Oy.
 
+## Modifications
+
+Modified by AutoBook Oy, 2026. Starting from the Kitsas source code, AutoBook
+Oy has changed and extended the program (among others: connection to the
+AutoBook cloud service, payroll, e-invoicing, AI assistant, multilingual
+user interface and chart of accounts). The commit history of this repository
+records the changes published in each release.
+
 ## License
 
 GNU General Public License v3 — see [LICENSE](LICENSE) and

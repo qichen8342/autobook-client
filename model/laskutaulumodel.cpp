@@ -14,6 +14,7 @@
    You should have received a copy of the GNU General Public License
    along with this program. If not, see <http://www.gnu.org/licenses/>.
 */
+#include <QSet>
 #include "laskutaulumodel.h"
 
 #include "db/kirjanpito.h"
@@ -83,6 +84,36 @@ bool onkoSM1(const QVariantMap& map)
 }
 }
 
+QString LaskuTauluModel::sarakeVihje(const QVariantMap &map, int sarake) const
+{
+    if( sarake == OTSIKKO && onkoSM1(map) )
+        return tr("Tälle laskulle ei tehdä pankkitäsmäytystä");
+    if( sarake == ERAPVM && !map.value("maksettuMerkitty").toString().isEmpty()
+        && map.value("avoin").toDouble() > 1e-5 )
+        return tr("Merkitty maksetuksi %1, maksu ei vielä tiliotteella")
+                .arg(map.value("maksettuMerkitty").toDate().toString("d.M.yyyy"));
+    if( (sarake == SUMMA || sarake == ASIAKASTOIMITTAJA) && map.contains("maksutili") ) {
+        // Käteinen / henkilön maksama: millä tilillä maksu on
+        const QVariant nimiArvo = map.value("maksutilinimi");
+        QString nimi;
+        if( nimiArvo.typeId() == QMetaType::QVariantMap ) {
+            const QVariantMap kielet = nimiArvo.toMap();
+            const QString kieli = Kielet::instanssi() ? Kielet::instanssi()->uiKieli() : QString();
+            nimi = kielet.value(kieli).toString();
+            if( nimi.isEmpty() ) nimi = kielet.value(kieli.left(2)).toString();
+            if( nimi.isEmpty() ) nimi = kielet.value(QStringLiteral("fi")).toString();
+        } else {
+            nimi = nimiArvo.toString();
+        }
+        return tr("Maksettu tililtä %1 %2").arg(map.value("maksutili").toString(), nimi).trimmed();
+    }
+    if( sarake == MAKSAMATTA && map.contains("maksutila")) {
+        const QString& tilaStr = map.value("maksutila").toString();
+        return MaksutModel::tilaTeksti( MaksatusItem::strToTila(tilaStr) );
+    }
+    return QString();
+}
+
 QVariant LaskuTauluModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() < 0 || index.row() >= lista_.count())
@@ -97,6 +128,9 @@ QVariant LaskuTauluModel::data(const QModelIndex &index, int role) const
             switch (index.column())
             {
             case NUMERO:
+                // Ostolaskun oma (toimittajan) laskunumero, kun pilvi sen tietää
+                if( !map.value("laskunumero").toString().isEmpty())
+                    return map.value("laskunumero");
                 if( !map.value("numero").toString().isEmpty()) {
                     if( role == Qt::EditRole)
                         return QString(" %1").arg(map.value("numero").toString(), 20, '0');
@@ -139,8 +173,9 @@ QVariant LaskuTauluModel::data(const QModelIndex &index, int role) const
                 return ToimitustapaDelegaatti::toimitustapa(map.value("laskutapa").toInt());
             }
             case ASIAKASTOIMITTAJA: {
-                return ostoja_ ?
-                            map.value("toimittaja").toString() : map.value("asiakas").toString();                
+                const QString nimi = ostoja_ ? map.value("toimittaja").toString() : map.value("asiakas").toString();
+                // Ilman kumppania: pilven rivitekstistä poimima nimi
+                return nimi.isEmpty() ? map.value("kumppaninimi").toString() : nimi;
             }
             case OTSIKKO:
             {
@@ -174,6 +209,10 @@ QVariant LaskuTauluModel::data(const QModelIndex &index, int role) const
                     if( (tila == Tosite::LAHETETAAN || tila == Tosite::LAHETYSVIRHE) && QPalette().base().color().lightness() < 128 ) {
                         return QPalette().brightText().color();
                     }
+                    // Oranssilla varoitusrivillä kirkas punainen ei erotu: tumma
+                    // punainen vaaleassa teemassa, vaalea punainen tummassa
+                    if( !map.value("warningCode").toString().isEmpty() && !(tila == Tosite::LAHETETAAN || tila == Tosite::LAHETYSVIRHE) )
+                        return QBrush( QPalette().base().color().lightness() > 128 ? QColor(153, 27, 27) : QColor(254, 202, 202) );
                     return QBrush(QColor(Qt::red));
                 }
             return QVariant();
@@ -278,17 +317,18 @@ QVariant LaskuTauluModel::data(const QModelIndex &index, int role) const
         }
         return QVariant();
     case Qt::ToolTipRole: {
-        if( index.column() == OTSIKKO && onkoSM1(map) )
-            return tr("Tälle laskulle ei tehdä pankkitäsmäytystä");
-        if( index.column() == ERAPVM && !map.value("maksettuMerkitty").toString().isEmpty()
-            && map.value("avoin").toDouble() > 1e-5 )
-            return tr("Merkitty maksetuksi %1, maksu ei vielä tiliotteella")
-                    .arg(map.value("maksettuMerkitty").toDate().toString("d.M.yyyy"));
-        if( index.column() == MAKSAMATTA && map.contains("maksutila")) {
-            const QString& tilaStr = map.value("maksutila").toString();
-            return MaksutModel::tilaTeksti( MaksatusItem::strToTila(tilaStr) );
+        // Pilven rivivaroitus (esim. sm1_open_item) koko rivillä, käännetty teksti;
+        // sarakkeen oma vihje (SM1, maksettu-merkintä, maksun tila) säilyy perässä
+        QString varoitus;
+        if( !map.value("warningCode").toString().isEmpty() ) {
+            varoitus = map.value("warningText").toString();
+            if( varoitus.isEmpty() )
+                varoitus = Kielet::jarjestelmaIlmoitus(map.value("warningCode").toString());
         }
-        return QVariant();
+        const QString oma = sarakeVihje(map, index.column());
+        if( !varoitus.isEmpty() )
+            return oma.isEmpty() ? varoitus : varoitus + QStringLiteral("\n\n") + oma;
+        return oma.isEmpty() ? QVariant() : QVariant(oma);
     }
     case EraPvmRooli:
         return map.value("erapvm").toDate();
@@ -319,6 +359,14 @@ QVariant LaskuTauluModel::data(const QModelIndex &index, int role) const
                 return alternateColor ? QBrush(QColor(204, 41, 0)) : QBrush(QColor(255,51,0));
             }
 
+        }
+        // Pilven rivivaroitus: oranssi tausta, myös tummassa teemassa luettava
+        if( !map.value("warningCode").toString().isEmpty() ) {
+            const bool vaalea = QPalette().base().color().lightness() > 128;
+            const bool alternateColor = index.row() % 2 == 1;
+            if( vaalea )
+                return alternateColor ? QBrush(QColor(254, 215, 170)) : QBrush(QColor(255, 228, 196));
+            return alternateColor ? QBrush(QColor(124, 45, 18)) : QBrush(QColor(154, 52, 18));
         }
         return QVariant();
     }
@@ -370,10 +418,20 @@ void LaskuTauluModel::paivitaNakyma()
     }
     else if( valinta_ == LUONNOS)
         kysely->lisaaAttribuutti("luonnos");
+    else if( valinta_ == KATEINEN_HENKILO)
+        // Käteisellä tai henkilön omilla rahoilla maksetut kulut/kuitit (pilvi valitsee)
+        kysely->lisaaAttribuutti("maksutapa", QStringLiteral("kateinen_tai_henkilo"));
+    else if( valinta_ == KATEINEN_KORTTI)
+        // Käteis- ja korttimyynti (SM1, ei pankkitäsmäytystä); pilvi valitsee
+        kysely->lisaaAttribuutti("maksutapa", QStringLiteral("kateinen_tai_kortti"));
     else if( valinta_ == LAHETETTAVA)
         kysely->lisaaAttribuutti("lahetettava");
 
-    connect( kysely, &KpKysely::vastaus, this, &LaskuTauluModel::tietoSaapuu);
+    // Vain viimeisin pyyntö kelpaa: hidas vastaus edelliseltä välilehdeltä ei saa korvata listaa
+    const int pyynto = ++pyynto_;
+    connect( kysely, &KpKysely::vastaus, this, [this, pyynto](QVariant* var) {
+        if( pyynto == pyynto_ ) tietoSaapuu(var);
+    });
     connect( kysely, &KpKysely::virhe, this, [](int koodi, const QString& selitys, QVariant) {
         qWarning() << "LaskuTauluModel: laskujen haku epäonnistui" << koodi << selitys;
     });
@@ -384,5 +442,26 @@ void LaskuTauluModel::tietoSaapuu(QVariant *var)
 {
     beginResetModel();
     lista_ = var->toList();
+    if( valinta_ == KATEINEN_HENKILO || valinta_ == KATEINEN_KORTTI ) {
+        // Sama asiakirja vain kerran (pilvi palauttaa jo yhden rivin asiakirjaa
+        // kohden). Tuotu tosite voi sisältää useita asiakirjoja: avain siis
+        // tosite + erä + asiakirja + laskunumero, ei pelkkä tosite.
+        QSet<QString> nahdyt;
+        QVariantList yksi;
+        for( const QVariant& v : std::as_const(lista_) ) {
+            const QVariantMap m = v.toMap();
+            const int id = m.value("tosite").toInt();
+            if( id ) {
+                const QString avain = QStringList{ QString::number(id),
+                        m.value("eraid").toString(), m.value("abkDoc").toString(),
+                        m.value("abkVoucher").toString(), m.value("laskunumero").toString() }
+                        .join(QChar(0x1f));
+                if( nahdyt.contains(avain) ) continue;
+                nahdyt.insert(avain);
+            }
+            yksi.append(v);
+        }
+        lista_ = yksi;
+    }
     endResetModel();
 }

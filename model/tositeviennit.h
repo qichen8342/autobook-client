@@ -37,6 +37,8 @@ public:
     static QString lajiNimi(const QString& kind);
     // Short label for a matchReason ("Viite", "Tosite/Vastapuoli", ...)
     static QString tasmaysSyyLyhyt(const QString& matchReason);
+    // Pilven käännetty täsmäytyksen syy (matchReasonText), muuten raaka matchReason
+    static QString tasmaysSyyTeksti(const QVariantMap& rivi);
 
     enum VientiSarake
     {

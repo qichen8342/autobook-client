@@ -238,7 +238,7 @@ QVariant TositeViennit::data(const QModelIndex &index, int role) const
         case KUMPPANI:
             return rivi.kumppaniMap();
         case MATCHREASON:
-            return rivi.value("matchReason").toString();
+            return tasmaysSyyTeksti(rivi);
         }
         break;
     case Qt::TextAlignmentRole:
@@ -347,7 +347,7 @@ QVariant TositeViennit::data(const QModelIndex &index, int role) const
                 break;
             }
             const QStringList koodiLista = koodit.split(" || ");
-            const QStringList syyLista = rivi.value("matchReason").toString().split(" || ");
+            const QStringList syyLista = tasmaysSyyTeksti(rivi).split(" || ");
             QStringList rivit;
             for(int i=0; i < koodiLista.count(); i++) {
                 QString rivi_ = koodiLista.at(i);
@@ -357,7 +357,7 @@ QVariant TositeViennit::data(const QModelIndex &index, int role) const
             }
             return rivit.join("\n");
         } else if( index.column() == MATCHREASON ) {
-            const QString syy = rivi.value("matchReason").toString();
+            const QString syy = tasmaysSyyTeksti(rivi);
             if( !syy.isEmpty() )
                 return syy.split(QStringLiteral(" || ")).join(QStringLiteral("\n"));
             break;
@@ -366,12 +366,19 @@ QVariant TositeViennit::data(const QModelIndex &index, int role) const
             QString teksti = kp()->tilit()->tiliNumerolla(rivi.tili()).nimiNumero();
             const QVariantMap ehdotus = rivi.value("ehdotus").toMap();
             if( !ehdotus.isEmpty()) {
-                teksti += "\n" + ( ehdotus.value("lahde").toString() == "ai"
-                                   ? tr("Tekoälyn ehdotus – tarkista")
-                                   : tr("Ehdotus aiempien kirjausten perusteella") );
+                const QString lahde = ehdotus.value("lahde").toString();
                 const QString peruste = ehdotus.value("peruste").toString();
-                if( !peruste.isEmpty())
-                    teksti += ": " + peruste;
+                if( lahde == QLatin1String("fixed") ) {
+                    // Kirjanpidon omista asetuksista (esim. ennakkovero): varma, peruste palvelimelta
+                    if( !peruste.isEmpty())
+                        teksti += "\n" + peruste;
+                } else {
+                    teksti += "\n" + ( lahde == "ai"
+                                       ? tr("Tekoälyn ehdotus – tarkista")
+                                       : tr("Ehdotus aiempien kirjausten perusteella") );
+                    if( !peruste.isEmpty())
+                        teksti += ": " + peruste;
+                }
             }
             return teksti;
         } else if( index.column() == ALV && rivi.value("ehdotus").toMap().value("needs_review").toBool() ) {
@@ -613,6 +620,12 @@ bool TositeViennit::setData(const QModelIndex &index, const QVariant &value, int
     return false;
 }
 
+QString TositeViennit::tasmaysSyyTeksti(const QVariantMap &rivi)
+{
+    const QString teksti = rivi.value("matchReasonText").toString();
+    return teksti.isEmpty() ? rivi.value("matchReason").toString() : teksti;
+}
+
 QString TositeViennit::tasmaysSyyLyhyt(const QString &matchReason)
 {
     if( matchReason.isEmpty() )
@@ -826,8 +839,10 @@ TositeVienti TositeViennit::uusi(int indeksi) const
     uusi.set(TositeVienti::AALV, "+-");
 
     if( tosite->tyyppi() == TositeTyyppi::MUUALLA && !uusi.tili() ) {
-        const Tili dx = kp()->tilit()->tiliTyypilla( QStringLiteral("DX") );
-        uusi.setTili( dx.numero() ? dx.numero() : 9999 );
+        // 0 = tilikartassa ei ole ei kirjausta -tiliä: rivi jää ilman tiliä.
+        // Luonnoksena sen voi tallentaa, mutta kirjanpitoon vienti estyy
+        // (TILIPUUTTUU, kun rivillä on summa)
+        uusi.setTili( kp()->tilit()->eiKirjaustaTili() );
     }
 
     return uusi;
@@ -1006,6 +1021,9 @@ QVariantList TositeViennit::tallennettavat() const
                     kopio.insert(QStringLiteral("alvkoodi"), 0);
                 if( !kopio.contains(QStringLiteral("alvprosentti")))
                     kopio.insert(QStringLiteral("alvprosentti"), QStringLiteral("0.00"));
+                // Nollattu erärivi: ilman summia pilvi säilyttäisi vanhat summat
+                if( !kopio.contains(QStringLiteral("debet")) && !kopio.contains(QStringLiteral("kredit")))
+                    kopio.insert(QStringLiteral("debet"), QStringLiteral("0.00"));
             }
             ulos.append( kopio );
         }

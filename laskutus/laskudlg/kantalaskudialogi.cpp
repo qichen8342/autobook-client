@@ -662,8 +662,9 @@ void KantaLaskuDialogi::tositteelle()
     tosite()->lasku().setSaateOtsikko( ui->saateOtsikkoEdit->text());
 
     // #1034 Tositetyyppi laskua tallennettaessa
+    // Myös aiemmin luonnoksena tallennettu lasku saa sarjan (ennen vain !id); lähetetty pitää omansa.
     if( (kp()->asetukset()->onko(AsetusModel::EriSarjaan) || kp()->asetukset()->onko(AsetusModel::KateisSarjaan)) &&
-         !tosite()->id()   )
+         tosite()->tositetila() < Tosite::KIRJANPIDOSSA )
         tosite()->asetaSarja( kp()->tositeTyypit()->sarja( tosite_->tyyppi(), maksutapa() == Lasku::KATEINEN ) ) ;
 
 }

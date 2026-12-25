@@ -110,6 +110,8 @@
 
 #include "versio.h"
 #include "debugtrace.h"
+#include <QWebEngineView>
+#include <QQuickWidget>
 
 #ifdef Q_OS_WIN
 #include <dwmapi.h>
@@ -353,6 +355,22 @@ KitupiikkiIkkuna::KitupiikkiIkkuna(QWidget *parent) : QMainWindow(parent),
     pino->setMinimumSize(0, 0);
     pino->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
     setCentralWidget(pino);
+
+    // Ensimmäinen QWebEngineView pääikkunassa vaihtaa ikkunan RHI-piirtoon,
+    // jolloin Windows luo ikkunan uudelleen (ikkuna katoaa ja palaa näkyviin).
+    // Pieni RHI-näkymä heti alussa: ikkuna on RHI-tilassa jo ennen ensimmäistä
+    // näyttöä, eikä palkka-/toimistosivulle siirtyminen enää välähdä.
+    // Tyhjä QWebEngineView ei kelpaa: sen sisäinen QQuickWidget luodaan vasta
+    // sivun renderöinnin alkaessa. QQuickWidget vaatii RHI:n heti luotaessa
+    // ja käyttää samaa oletustaustaa (Windowsissa D3D11) kuin WebEngine.
+    if( !qApp->property("noweb").toBool() ) {
+        QQuickWidget* lammitys = new QQuickWidget(this);
+        lammitys->setAttribute(Qt::WA_TransparentForMouseEvents);
+        lammitys->setFocusPolicy(Qt::NoFocus);
+        lammitys->setGeometry(0, 0, 1, 1);
+        lammitys->lower();
+        lammitys->show();
+    }
 
     debugTrace("before lisaaSivut");
     lisaaSivut();
@@ -1347,7 +1365,8 @@ void KitupiikkiIkkuna::lisaaSivut()
     ohjeAktio_->setToolTip(tr("AI-avustaja (F1)"));
     connect( ohjeAktio_, SIGNAL(triggered(bool)), this, SLOT(ohje()));
 
-    toolbar->addAction(sivuaktiot[MAARITYSSIVU]);
+    // Asetukset Toimiston yläpuolelle (omistaja 2026-12-24)
+    toolbar->insertAction(sivuaktiot[HUBTOIMISTOSIVU], sivuaktiot[MAARITYSSIVU]);
     // Järjestelmä ennen avustajaa (avustaja sivupalkin viimeisenä)
     toolbar->addAction(sivuaktiot[SYSTEMSIVU]);
     toolbar->addAction(ohjeAktio_);

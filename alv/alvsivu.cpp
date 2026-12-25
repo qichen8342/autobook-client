@@ -574,6 +574,8 @@ void AlvSivu::aloitaKorjaus()
             teksti = tr("Kausi on jo avattu korjattavaksi.");
         else if( virhekoodi == QStringLiteral("alv_no_vero_mismatch") )
             teksti = tr("Korjauksen voi aloittaa vain, jos kauden uusin laskelma poikkeaa Verohallinnon tiedoista.");
+        else if( !vastaus.toMap().value("detail").toString().isEmpty() )
+            teksti = vastaus.toMap().value("detail").toString();    // palvelimen käännös
         else
             teksti = tr("%1 %2").arg(koodi).arg(selitys);
         QMessageBox::critical(this, tr("Korjauksen aloittaminen epäonnistui"), teksti);
@@ -1385,7 +1387,9 @@ void AlvSivu::naytaVeronIlmoitusPdf(const QModelIndex &index)
         kp()->odotusKursori(false);
         // Palvelin lokalisoi virheen (esim. vero_return_not_found) ja liittää
         // siihen lähetyksen tilan; tilan selitys näytetään, jos sitä ei jo ole
-        QString teksti = vastaus.toMap().value("error").toString();
+        QString teksti = vastaus.toMap().value("detail").toString();
+        if( teksti.isEmpty() )
+            teksti = vastaus.toMap().value("error").toString();
         const QString tila = vastaus.toMap().value("filingStatus").toMap().value("message").toString();
         if( !tila.isEmpty() && !teksti.contains(tila))
             teksti = teksti.isEmpty() ? tila : teksti + "\n\n" + tila;

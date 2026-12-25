@@ -41,6 +41,9 @@
 #include <ctime>
 
 #include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QTimer>
+#include <QDateTime>
 
 #include "kirjanpito.h"
 #include "naytin/naytinikkuna.h"

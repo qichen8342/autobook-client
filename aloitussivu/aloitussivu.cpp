@@ -706,8 +706,12 @@ void AloitusSivu::pilviPoistoEpaonnistui(const QString &virhe)
         QMessageBox::critical(this, tr("Kirjanpidon poistaminen"),
                               tr("Sinulla ei ole oikeutta poistaa tätä kirjanpitoa."));
     } else {
+        // Pelkkä palvelimen koodi (esim. book_delete_failed): ei raakaa koodia
+        static const QRegularExpression pelkkaKoodi(QStringLiteral("^[A-Za-z0-9_.]+$"));
+        const QString syy = pelkkaKoodi.match(virhe.trimmed()).hasMatch()
+                ? Kielet::jarjestelmaIlmoitus(virhe) : virhe;
         QMessageBox::critical(this, tr("Kirjanpidon poistaminen"),
-                              tr("Kirjanpidon poistaminen epäonnistui (%1).").arg(virhe));
+                              tr("Kirjanpidon poistaminen epäonnistui (%1).").arg(syy));
     }
 }
 

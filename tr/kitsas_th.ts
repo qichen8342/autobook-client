@@ -4184,6 +4184,26 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
 <context>
     <name>FinvoiceHaku</name>
     <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Aiemmin maksettu</source>
+        <translation>ชำระไว้ก่อนหน้า</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Laskun pankkiviivakoodi ei vastaa tunnistettua tilinumeroa tai viitenumeroa, eikä viivakoodia käytetty – tarkista maksutiedot alkuperäisestä laskusta</source>
+        <translation>บาร์โค้ดธนาคารบนใบแจ้งหนี้ไม่ตรงกับเลขบัญชีหรือเลขอ้างอิงที่อ่านได้ จึงไม่ได้ใช้บาร์โค้ด – โปรดตรวจสอบข้อมูลการชำระเงินกับใบแจ้งหนี้ต้นฉบับ</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Tilinumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>อ่านเลขบัญชีไม่ได้ จึงเติมจากบาร์โค้ดธนาคาร</translation>
+    </message>
+    <message>
+        <location filename="../tools/finvoicehaku.cpp"/>
+        <source>Viitenumeroa ei tunnistettu, se täydennettiin pankkiviivakoodista</source>
+        <translation>อ่านเลขอ้างอิงไม่ได้ จึงเติมจากบาร์โค้ดธนาคาร</translation>
+    </message>
+    <message>
         <source>Ennakkoveron kirjauksen tiliä ei löydy tilikartasta – kirjaa lasku käsin.</source>
         <translation>ไม่พบบัญชีสำหรับบันทึกภาษีจ่ายล่วงหน้าในผังบัญชี – บันทึกใบแจ้งหนี้ด้วยตนเอง</translation>
     </message>
@@ -4445,6 +4465,26 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
         <source>ei kirjauksia</source>
         <translation>ไม่มีรายการ</translation>
     </message>
+    <message>
+        <source>Verkkolaskun sisältöä ei voitu lukea. Kirjaa lasku käsin liitteen mukaan.</source>
+        <translation>ไม่สามารถอ่านเนื้อหาใบแจ้งหนี้อิเล็กทรอนิกส์ได้ กรุณาบันทึกใบแจ้งหนี้ด้วยตนเองตามไฟล์แนบ</translation>
+    </message>
+    <message>
+        <source>Laskun arvonlisäverotiedot ovat puutteelliset – tarkista alv alkuperäisestä laskusta.</source>
+        <translation>ข้อมูลภาษีมูลค่าเพิ่มของใบแจ้งหนี้ไม่ครบถ้วน – ตรวจสอบภาษีมูลค่าเพิ่มกับใบแจ้งหนี้ต้นฉบับ</translation>
+    </message>
+    <message>
+        <source>%1 laskua odottaa vielä lukemista verkkolaskuoperaattorilta.</source>
+        <translation>มีใบแจ้งหนี้ %1 ฉบับที่ยังรอการอ่านจากผู้ให้บริการใบแจ้งหนี้อิเล็กทรอนิกส์</translation>
+    </message>
+    <message>
+        <source>Automaattinen tiliöinti epäonnistui tällä kertaa – valitse tilit itse.</source>
+        <translation>การจัดบัญชีอัตโนมัติครั้งนี้ไม่สำเร็จ – กรุณาเลือกบัญชีเอง</translation>
+    </message>
+    <message>
+        <source>Laskun käännöstä ei saatu tällä kertaa – alkuperäinen lasku on liitteenä.</source>
+        <translation>ครั้งนี้ไม่ได้รับคำแปลของใบแจ้งหนี้ – ใบแจ้งหนี้ต้นฉบับอยู่ในไฟล์แนบ</translation>
+    </message>
 </context>
 <context>
     <name>FinvoiceToimittaja</name>
@@ -4545,6 +4585,10 @@ Odota hetki ja avaa tämä ikkuna uudelleen.</source>
         <location filename="../laskutus/toimittaja/finvoicetoimittaja.cpp" line="212"/>
         <source>Verkkolaskun liitteet saavat olla yhteensä enintään 1 Mt (nyt %1 kt).</source>
         <translation>ไฟล์แนบใบแจ้งหนี้อิเล็กทรอนิกส์รวมได้ไม่เกิน 1 MB (ขณะนี้ %1 kB)</translation>
+    </message>
+    <message>
+        <source>Verkkolaskuoperaattori ei vastannut, joten lähetyksen tulos on tuntematon. Tarkista Maventasta, lähtikö lasku, ennen kuin lähetät sen uudelleen.</source>
+        <translation>ผู้ให้บริการใบแจ้งหนี้อิเล็กทรอนิกส์ไม่ตอบกลับ จึงไม่ทราบผลการส่ง กรุณาตรวจสอบใน Maventa ว่าใบแจ้งหนี้ถูกส่งแล้วหรือไม่ก่อนส่งอีกครั้ง</translation>
     </message>
 </context>
 <context>
@@ -4860,6 +4904,18 @@ Yrityksesi liitetään myös pankkiverkkoon ja verkkolaskuosoitteistoon niin, et
 </context>
 <context>
     <name>HubToimistoSivu</name>
+    <message>
+        <source>Kirjautuminen on vanhentunut. Kirjaudu sisään uudelleen.</source>
+        <translation>การเข้าสู่ระบบหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Sivua ei voitu ladata. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>โหลดหน้าไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อเครือข่ายแล้วลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Lataa uudelleen</source>
+        <translation>โหลดใหม่</translation>
+    </message>
     <message>
         <location filename="../toimisto/hubtoimistosivu.cpp" line="173"/>
         <location filename="../toimisto/hubtoimistosivu.cpp" line="194"/>
@@ -6062,6 +6118,16 @@ ohje</source>
 <context>
     <name>KiertoWidget</name>
     <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Laskun maksettava summa (%1) ja aiemmin suoritettu osuus (%2) eivät täsmää laskun summaan %L3 €. Maksukoodeissa on koko summa – tarkista maksettava määrä alkuperäisestä laskusta.</source>
+        <translation>ยอดที่ต้องชำระ (%1) และส่วนที่ชำระไว้ก่อนหน้า (%2) รวมกันไม่เท่ากับยอดรวมใบแจ้งหนี้ %L3 € รหัสชำระเงินใช้ยอดเต็ม – โปรดตรวจสอบยอดที่ต้องชำระกับใบแจ้งหนี้ต้นฉบับ</translation>
+    </message>
+    <message>
+        <location filename="../kierto/kiertowidget.cpp"/>
+        <source>Maksettavaa nyt %L1 €. Aiemmin suoritettu %L2 € on vähennetty laskulta.</source>
+        <translation>ยอดที่ต้องชำระตอนนี้: %L1 € ยอด %L2 € ที่ชำระไว้ก่อนหน้าได้หักออกจากใบแจ้งหนี้แล้ว</translation>
+    </message>
+    <message>
         <location filename="../kierto/kiertowidget.cpp" line="227"/>
         <source>puh. %1 
 </source>
@@ -6172,9 +6238,29 @@ Ohjelman ohjeet löytyvät %1</source>
         <source>Asetuksen muutosta ei tallennettu palvelimelle (%1). Yritä uudelleen.</source>
         <translation>การเปลี่ยนการตั้งค่ายังไม่ถูกบันทึกไปยังเซิร์ฟเวอร์ (%1) กรุณาลองอีกครั้ง</translation>
     </message>
+    <message>
+        <source>Asetuksia ei tallennettu. Tarkista verkkoyhteys ja yritä uudelleen.</source>
+        <translation>ไม่ได้บันทึกการตั้งค่า กรุณาตรวจสอบการเชื่อมต่อเครือข่ายแล้วลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Joku muu on muuttanut asetuksia. Avaa asetukset uudelleen ja tallenna sitten.</source>
+        <translation>มีผู้อื่นแก้ไขการตั้งค่าแล้ว กรุณาเปิดการตั้งค่าใหม่แล้วจึงบันทึก</translation>
+    </message>
+    <message>
+        <source>Asetuksia ei tallennettu</source>
+        <translation>ไม่ได้บันทึกการตั้งค่า</translation>
+    </message>
 </context>
 <context>
     <name>KirjausSivu</name>
+    <message>
+        <source>Näytä alkuperäinen tiedosto</source>
+        <translation>แสดงไฟล์ต้นฉบับ</translation>
+    </message>
+    <message>
+        <source>Piilota alkuperäinen tiedosto</source>
+        <translation>ซ่อนไฟล์ต้นฉบับ</translation>
+    </message>
     <message>
         <location filename="../kirjaus/kirjaussivu.cpp" line="96"/>
         <source>Nykyistä kirjausta on muokattu. Poistutko sivulta tallentamatta tekemiäsi muutoksia?</source>
@@ -7002,8 +7088,8 @@ Tallennetaanko tosite silti?</source>
         <translation>%1 ตรวจสอบบัญชีของรายการหรือประเภทเอกสาร</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L1 €. Tarkista.</source>
-        <translation>บัญชี 9999 (บันทึกที่อื่น) ไม่สมดุลในใบสำคัญนี้: ส่วนต่าง %L1 €. โปรดตรวจสอบ</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa: erotus %L2 €. Tarkista.</source>
+        <translation>บัญชี %1 (บันทึกที่อื่น) ไม่สมดุลในใบสำคัญนี้: ส่วนต่าง %L2 €. โปรดตรวจสอบ</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää: erotus %L1 €. Tositetta ei voi kirjata kirjanpitoon.</source>
@@ -8527,6 +8613,11 @@ osoite</source>
     <name>LaskuTauluModel</name>
     <message>
         <location filename="../model/laskutaulumodel.cpp"/>
+        <source>Maksettu tililtä %1 %2</source>
+        <translation>จ่ายจากบัญชี %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../model/laskutaulumodel.cpp"/>
         <source>Merkitty maksetuksi %1, maksu ei vielä tiliotteella</source>
         <translation>ทำเครื่องหมายว่าชำระแล้ว %1 ยังไม่ปรากฏในรายการเดินบัญชี</translation>
     </message>
@@ -8861,6 +8952,26 @@ osoite</source>
 </context>
 <context>
     <name>LaskulistaWidget</name>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteisellä tai kortilla maksettu myynti, jota ei täsmäytetä pankkitiliotteeseen (SM1)</source>
+        <translation>ยอดขายที่ชำระด้วยเงินสดหรือบัตร ซึ่งไม่กระทบยอดกับรายการเดินบัญชีธนาคาร (SM1)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteis- ja korttimyynti</source>
+        <translation>ยอดขายเงินสดและบัตร</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Kulut ja kuitit, jotka on maksettu käteisellä tai henkilön omilla rahoilla (ei yrityksen pankkitililtä)</source>
+        <translation>ค่าใช้จ่ายและใบเสร็จที่จ่ายเป็นเงินสดหรือด้วยเงินส่วนตัว (ไม่ใช่จากบัญชีธนาคารของบริษัท)</translation>
+    </message>
+    <message>
+        <location filename="../laskutus/laskulistawidget.cpp"/>
+        <source>Käteinen / henkilön maksama</source>
+        <translation>เงินสด / บุคคลจ่ายแทน</translation>
+    </message>
     <message>
         <location filename="../laskutus/laskulistawidget.ui" line="14"/>
         <source>Form</source>
@@ -12116,6 +12227,11 @@ Odota...</source>
     <name>PalkkaApuri</name>
     <message>
         <location filename="../apuri/palkkaapuri.cpp"/>
+        <source>Näitä vientejä ei voitu sijoittaa lomakkeen kenttiin (katso Viennit-välilehti):</source>
+        <translation>รายการเหล่านี้ใส่ลงในช่องของแบบฟอร์มไม่ได้ (ดูแท็บรายการบัญชี):</translation>
+    </message>
+    <message>
+        <location filename="../apuri/palkkaapuri.cpp"/>
         <source>Tämä palkkatosite on luotu palkkamoduulissa. Muuta palkkaa palkkamoduulissa ja luo tosite uudelleen.</source>
         <translation>เอกสารเงินเดือนนี้สร้างโดยโมดูลเงินเดือน กรุณาแก้ไขเงินเดือนในโมดูลนั้นแล้วสร้างเอกสารใหม่</translation>
     </message>
@@ -12664,6 +12780,10 @@ Käänny tarvittaessa kirjanpidon ammattilaisen puoleen</source>
         <location filename="../maaritys/perusvalinnat.cpp" line="222"/>
         <source>%L1 Mt</source>
         <translation>%L1 MB</translation>
+    </message>
+    <message>
+        <source>Valinnan jälkeen ei voi muuttaa. Ota tarvittaessa yhteyttä asiakaspalveluun.</source>
+        <translation>เมื่อเลือกแล้วจะเปลี่ยนไม่ได้ หากต้องการเปลี่ยนกรุณาติดต่อฝ่ายบริการลูกค้า</translation>
     </message>
 </context>
 <context>
@@ -18612,8 +18732,8 @@ Tallennetaanko tosite silti?</source>
         <translation>... รวม %1 รายการ</translation>
     </message>
     <message>
-        <source>Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
-        <translation>บัญชี 9999 (บันทึกที่อื่น) ไม่สมดุลในใบสำคัญนี้ เปิดใบสำคัญและตรวจสอบ</translation>
+        <source>Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.</source>
+        <translation>บัญชี %1 (บันทึกที่อื่น) ไม่สมดุลในใบสำคัญนี้ เปิดใบสำคัญและตรวจสอบ</translation>
     </message>
     <message>
         <source>Tositteen debet ja kredit eivät täsmää. Avaa tosite ja tarkista.</source>
@@ -18685,7 +18805,7 @@ Tallennetaanko tosite silti?</source>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="80"/>
         <source>Tuonti</source>
-        <translation>การนำเข้า</translation>
+        <translation>การนำเข้า / ไดรฟ์</translation>
     </message>
     <message>
         <location filename="../db/tositetyyppimodel.cpp" line="81"/>
@@ -19335,6 +19455,28 @@ Rakennuspalveluiden ostoista pitäisi tilittää arvonlisäveroa %L1 €</source
 </context>
 <context>
     <name>TuloMenoApuri</name>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Aiemmin maksettu osuus</source>
+        <translation>ส่วนที่ชำระไว้ก่อนหน้า</translation>
+    </message>
+    <message>
+        <location filename="../apuri/tulomenoapuri.cpp"/>
+        <source>Tämän laskun ostovelka on jaettu kahdelle riville: nyt maksettava osuus ja aiemmin maksettu osuus. Tällä lomakkeella tehty muutos yhdistää ne yhdeksi riviksi.
+
+Jos haluat säilyttää jaon, sulje tosite tallentamatta ja tee muutos suoraan vientiriveille.</source>
+        <translation>เจ้าหนี้ของใบแจ้งหนี้นี้แยกเป็นสองบรรทัด: ยอดที่ต้องชำระตอนนี้และยอดที่ชำระไว้ก่อนหน้า การแก้ไขในแบบฟอร์มนี้จะรวมเป็นบรรทัดเดียว
+
+หากต้องการคงการแยกไว้ ให้ปิดเอกสารโดยไม่บันทึก แล้วแก้ไขที่บรรทัดรายการบัญชีโดยตรง</translation>
+    </message>
+    <message>
+        <source>Tilikartasta puuttuu Muualla kirjattu -tili. Lisää se tilikarttaan (tyyppi Kirjattu muualla).</source>
+        <translation>ผังบัญชีไม่มีบัญชี "บันทึกที่อื่นแล้ว" โปรดเพิ่มในผังบัญชี (ประเภท: บันทึกที่อื่นแล้ว)</translation>
+    </message>
+    <message>
+        <source>Rivi %1 / %2</source>
+        <translation>แถว %1 / %2</translation>
+    </message>
         <message>
         <source>Näytä tuotteet</source>
         <translation>แสดงสินค้า</translation>
@@ -19350,8 +19492,8 @@ Rakennuspalveluiden ostoista pitäisi tilittää arvonlisäveroa %L1 €</source
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.cpp"/>
-        <source>Merkitäänkö kaikki tositteen rivit tilille 9999 (ei kirjausta)?</source>
-        <translation>ตั้งค่าแถวเอกสารทั้งหมดเป็นบัญชี 9999 (ไม่บันทึกบัญชี)?</translation>
+        <source>Merkitäänkö kaikki tositteen rivit tilille %1 (ei kirjausta)?</source>
+        <translation>ตั้งค่าแถวเอกสารทั้งหมดเป็นบัญชี %1 (ไม่บันทึกบัญชี)?</translation>
     </message>
     <message>
         <location filename="../apuri/tulomenoapuri.ui"/>
@@ -22021,6 +22163,11 @@ Ystävällisin terveisin
 <context>
     <name>VeroMaaritys</name>
     <message>
+        <location filename="../maaritys/veromaaritys.cpp"/>
+        <source>Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen.</source>
+        <translation>บริการของกรมสรรพากรไม่ตอบสนอง โปรดลองอีกครั้งภายหลัง</translation>
+    </message>
+    <message>
         <source>Sähköinen arvonlisäveroilmoittaminen</source>
         <translation>การยื่นแบบภาษีมูลค่าเพิ่มทางอิเล็กทรอนิกส์</translation>
     </message>
@@ -22708,6 +22855,101 @@ Varmenne ei vielä ole käytettävissä.</source>
 </context>
 <context>
     <name>ViennitView</name>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>viite</source>
+        <translation>เลขอ้างอิง</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>summa</source>
+        <translation>จำนวนเงิน</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>päivä</source>
+        <translation>วันที่</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>nimi</source>
+        <translation>ชื่อ</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Käsin yhdistetty</source>
+        <translation>เชื่อมด้วยตนเอง</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Automaattinen: %1</source>
+        <translation>อัตโนมัติ: %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätyt tositteet</source>
+        <translation>เอกสารที่จับคู่แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty pankkitapahtuma</source>
+        <translation>รายการธนาคารที่จับคู่แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuoli</source>
+        <translation>คู่ค้า</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Debet</source>
+        <translation>เดบิต</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Kredit</source>
+        <translation>เครดิต</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ladataan...</source>
+        <translation>กำลังโหลด...</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Avaa tosite</source>
+        <translation>เปิดใบสำคัญ</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Ei täsmättyä vastapuolta</source>
+        <translation>ไม่มีรายการที่จับคู่</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Tosite %1</source>
+        <translation>ใบสำคัญ %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Täsmätty %1</source>
+        <translation>จับคู่แล้ว %1</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Luonnos tai poistettu tosite</source>
+        <translation>ใบสำคัญฉบับร่างหรือที่ถูกลบ</translation>
+    </message>
+    <message>
+        <location filename="../kirjaus/viennitview.cpp"/>
+        <source>Vastapuolta ei voitu ladata: %1</source>
+        <translation>โหลดคู่ค้าไม่ได้: %1</translation>
+    </message>
     <message>
         <source>Onko tämä asiakirja tarkistettu?</source>
         <translation>ตรวจสอบเอกสารนี้แล้วหรือไม่?</translation>
@@ -24039,6 +24281,19 @@ Avaa sivu uudelleen, tarkista uusin sisältö ja tee muutoksesi sen jälkeen uud
     <message>
         <source>Tiedosto lisätään tähän tositteeseen.</source>
         <translation>เพิ่มไฟล์ในเอกสารนี้</translation>
+    </message>
+</context>
+<context>
+    <name>Kielet</name>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus (koodi: %1)</source>
+        <translation>ข้อความระบบ (รหัส: %1)</translation>
+    </message>
+    <message>
+        <location filename="../kieli/kielet.cpp"/>
+        <source>Järjestelmäilmoitus</source>
+        <translation>ข้อความระบบ</translation>
     </message>
 </context>
 </TS>

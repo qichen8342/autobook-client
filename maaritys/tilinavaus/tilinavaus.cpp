@@ -614,7 +614,8 @@ void Tilinavaus::tallennaSiirtoLukitus()
             debugTrace(QString("siirto virhe %1 %2 ").arg(koodi).arg(selitys) + QString::fromUtf8(QJsonDocument::fromVariant(vastaus).toJson(QJsonDocument::Compact)));
             QString viesti = map.value("detail").toString();
             if( viesti.isEmpty() ) viesti = map.value("message").toString();
-            if( viesti.isEmpty() ) viesti = map.value("code").toString();
+            if( viesti.isEmpty() && !map.value("code").toString().isEmpty() )
+                viesti = Kielet::jarjestelmaIlmoitus(map.value("code").toString());
             QMessageBox::critical(sivu, Tilinavaus::tr("Siirtokuukauden lukitus epäonnistui"),
                                   viesti.isEmpty() ? QString("%1 %2").arg(koodi).arg(selitys) : viesti);
             if( sivu )

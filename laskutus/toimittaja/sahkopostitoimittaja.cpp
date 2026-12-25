@@ -317,9 +317,20 @@ void SahkopostiToimittaja::lahetaViesti()
             return;
         }
         // Osa vastaanottajista hylättiin, mutta viesti lähti ainakin yhdelle
-        const QString varoitus = data ? data->toMap().value("warning").toString() : QString();
+        // Pilven käännetyt tekstit ensin (warningText / fallbackWarningText)
+        const QVariantMap vastaus = data ? data->toMap() : QVariantMap();
+        QString varoitus = vastaus.value("warningText").toString();
+        if( varoitus.isEmpty() ) varoitus = vastaus.value("warning").toString();
+        QString varaVaroitus = vastaus.value("fallbackWarningText").toString();
+        if( varaVaroitus.isEmpty() ) varaVaroitus = vastaus.value("fallbackWarning").toString();
+        QStringList varoitukset;
         if( !varoitus.isEmpty())
-            this->varoita(tr("Sähköposti lähetettiin, mutta kaikki vastaanottajat eivät hyväksyneet sitä.") + "\n" + varoitus);
+            varoitukset << tr("Sähköposti lähetettiin, mutta kaikki vastaanottajat eivät hyväksyneet sitä.") + "\n" + varoitus;
+        // Oma lähetyspalvelin ei toiminut, viesti lähti AutoBookin osoitteesta
+        if( !varaVaroitus.isEmpty())
+            varoitukset << varaVaroitus;
+        if( !varoitukset.isEmpty())
+            this->varoita(varoitukset.join("\n\n"));
         this->valmis();
     });
     connect( pk, &KpKysely::virhe, this, [this] (int, const QString& selitys) {

@@ -331,8 +331,13 @@ void PilviKysely::vastausSaapuu()
             qWarning() << "Discarding unexpected Chinese API error text for" << reply->request().url();
             selite.clear();
         }
-        if( selite.isEmpty() )
-            selite = tr("Pyyntö epäonnistui. Yritä uudelleen myöhemmin.");
+        if( selite.isEmpty() ) {
+            // Ei käännettyä tekstiä: näytetään vähintään palvelimen koodi
+            const QString virhekoodi = problem.value("code").toString().isEmpty()
+                    ? problem.value("errorCode").toString() : problem.value("code").toString();
+            selite = virhekoodi.isEmpty() ? tr("Pyyntö epäonnistui. Yritä uudelleen myöhemmin.")
+                                         : Kielet::jarjestelmaIlmoitus(virhekoodi);
+        }
 
         // Testivarmenteella kirjanpito on vain luku -tilassa (409). Monet
         // kutsujat näyttävät vain virhekoodin, joten syy kerrotaan tässä
@@ -368,6 +373,9 @@ void PilviKysely::vastausSaapuu()
             vastaus_ = luettu;
         }        
         tarkistaPalautuminen(reply->request().url());
+        otsakkeet_.clear();
+        for( const auto& pari : reply->rawHeaderPairs() )
+            otsakkeet_.insert(pari.first.toLower(), pari.second);
         emit vastaus( &vastaus_ );
         if( metodi() == KpKysely::POST) {
             QString location = QString::fromLatin1(reply->rawHeader("Location"));

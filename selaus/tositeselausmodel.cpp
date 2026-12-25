@@ -29,6 +29,7 @@
 
 #include "db/kpkysely.h"
 #include "db/tositetyyppimodel.h"
+#include "kieli/kielet.h"
 
 #include "model/tosite.h"
 #include "tositeselausproxymodel.h"
@@ -309,6 +310,12 @@ QVariant TositeSelausRivi::data(int sarake, int role, int selaustila, bool alter
                 return QString("%1 %2").arg( pvm.toString(Qt::ISODate) ).arg( tositeId, 8, 10, QChar('0') );
 
         case TositeSelausModel::TOSITETYYPPI:
+            if( sahkoposti && tositeTyyppi == TositeTyyppi::SAAPUNUTVERKKOLASKU ) {
+                // Sähköpostitse tullut lasku: erotetaan verkkolaskusta (kuvake = kirjekuori)
+                if( Kielet* kielet = Kielet::instanssi() )
+                    return kielet->kaanna(QStringLiteral("Sähköpostilasku"), kielet->uiKieli());
+                return QStringLiteral("Sähköpostilasku");
+            }
             return kp()->tositeTyypit()->nimi( tositeTyyppi ) ;   // TODO: Tyyppikoodien käsittely
 
         case TositeSelausModel::ASIAKASTOIMITTAJA:
@@ -414,7 +421,7 @@ QVariant TositeSelausRivi::data(int sarake, int role, int selaustila, bool alter
     else if( role == Qt::ToolTipRole && sarake == TositeSelausModel::OTSIKKO && hasBalanceWarning )
         return TositeSelausModel::tr("Tositteen debet ja kredit eivät täsmää. Avaa tosite ja tarkista.");
     else if( role == Qt::ToolTipRole && sarake == TositeSelausModel::OTSIKKO && has9999Warning )
-        return TositeSelausModel::tr("Tili 9999 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.");
+        return TositeSelausModel::tr("Tili %1 (Muualla kirjattu) on tässä tositteessa epätasapainossa. Avaa tosite ja tarkista.").arg(kp()->tilit()->eiKirjaustaTili());
     else if( role == Qt::DecorationRole && sarake == TositeSelausModel::TUNNISTE ) {
         if( tilioimatta )
             return QIcon(":/pic/lucide/circle-orange.svg");

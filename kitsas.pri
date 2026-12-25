@@ -8,7 +8,7 @@ QT += svg
 QT += xml
 QT += pdf
 QT += pdfwidgets
-QT += webenginewidgets
+QT += webenginewidgets quickwidgets
 QT += webchannel
 
 equals(QT_MAJOR_VERSION,6) {

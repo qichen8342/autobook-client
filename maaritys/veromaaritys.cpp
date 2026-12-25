@@ -1,4 +1,5 @@
   #include "veromaaritys.h"
+#include "kieli/kielet.h"
 #include "ui_veromaaritys.h"
 
 #include "db/kirjanpito.h"
@@ -87,8 +88,9 @@ VeroMaaritys::VeroMaaritys() :
     // Maksuperusteinen alv vain pilvikirjanpidoille (päätös 2026-12-13): pilvi
     // hoitaa täydennykset. Paikallisessa kirjanpidossa kytkin piilotetaan;
     // olemassa olevat asetukset toimivat edelleen.
-    const bool pilvessa = kp()->pilvi() && kp()->pilvi()->pilvi();
-    ui->formLayout_3->setRowVisible(ui->label_6, pilvessa);
+    // Päätös 2026-12-22: kytkin piilotetaan kaikilta (myös pilvi), jotta sitä ei
+    // oteta käyttöön vahingossa; yhdelläkään kirjanpidolla se ei ole käytössä.
+    ui->formLayout_3->setRowVisible(ui->label_6, false);
     connect( ui->ohitaLukkoCheck, &QCheckBox::clicked, this, &VeroMaaritys::alvLukkoPurku);
 
     ui->kausiCombo->addItem(tr("Kuukausi"),1);
@@ -172,7 +174,8 @@ void VeroMaaritys::haeEnnakkoveroVerohallinnosta()
             else if( syy == QLatin1String("business_id_missing") ) teksti = tr("Y-tunnus puuttuu perustiedoista.");
             else if( syy == QLatin1String("test_book") ) teksti = tr("Harjoituskirjanpidolle ei haeta tietoja Verohallinnosta.");
             else if( syy == QLatin1String("no_mandate") ) teksti = tr("Suomi.fi-valtuutus puuttuu.");
-            else teksti = tr("Ennakkoveroa ei saatu Verohallinnosta.") + (syy.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(syy));
+            else if( syy == QLatin1String("vero_error") ) teksti = tr("Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen.");
+            else teksti = tr("Ennakkoveroa ei saatu Verohallinnosta.") + (syy.isEmpty() ? QString() : QStringLiteral(" ") + Kielet::jarjestelmaIlmoitus(syy));
             QMessageBox::information(this, tr("Ennakkovero"), teksti);
             return;
         }
@@ -223,6 +226,11 @@ void VeroMaaritys::haeOmaViiteVerohallinnosta()
         if( kierros != latausKierros_ || ui->omaehtoistenviiteEdit->text() != ennen )
             return;     // sivu ladattu uudelleen tai käyttäjä muutti kenttää
         const QVariantMap viitteet = data ? data->toMap() : QVariantMap();
+        if( viitteet.value("reason").toString() == QLatin1String("vero_error") ) {
+            QMessageBox::information(this, tr("Oma-aloitteisten verojen viite"),
+                tr("Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen."));
+            return;
+        }
         QString viite = viitteet.value("178").toString();
         if( viite.isEmpty() )
             viite = viitteet.value("172").toString();
@@ -259,6 +267,11 @@ void VeroMaaritys::haeViiteVerohallinnosta()
         haeViiteNappi_->setEnabled(true);
         if( kierros != latausKierros_ || ui->tuloveroviiteEdit->text() != ennen )
             return;     // sivu ladattu uudelleen tai käyttäjä muutti kenttää
+        if( data && data->toMap().value("reason").toString() == QLatin1String("vero_error") ) {
+            QMessageBox::information(this, tr("Tuloverojen viite"),
+                tr("Verohallinnon palvelu ei vastannut. Yritä myöhemmin uudelleen."));
+            return;
+        }
         const QString viite = data ? data->toMap().value("173").toString().remove(QLatin1Char(' ')).toUpper() : QString();
         if( viite.isEmpty() ) {
             QMessageBox::information(this, tr("Tuloverojen viite"),

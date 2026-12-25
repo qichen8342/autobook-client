@@ -24,6 +24,8 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QSignalBlocker>
+#include <QFormLayout>
+#include <QLabel>
 
 #include "perusvalinnat.h"
 #include "ui_perusvalinnat.h"
@@ -46,6 +48,20 @@ Perusvalinnat::Perusvalinnat() :
     ui(new Ui::Perusvalinnat)
 {
     ui->setupUi(this);    
+
+    // Yritysmuoto lukitaan pilvikirjanpidossa, kun se on kerran asetettu:
+    // tilauksen hinta määräytyy sen mukaan (päätös 2026-12-25)
+    muotoInfo_ = new QLabel(tr("Valinnan jälkeen ei voi muuttaa. Ota tarvittaessa yhteyttä asiakaspalveluun."), this);
+    muotoInfo_->setWordWrap(true);
+    muotoInfo_->setStyleSheet(QStringLiteral("color: palette(mid);"));
+    muotoInfo_->hide();
+    {
+        int rivi = -1;
+        QFormLayout::ItemRole rooli;
+        ui->formLayout->getWidgetPosition(ui->muotoCombo, &rivi, &rooli);
+        if( rivi >= 0 )
+            ui->formLayout->insertRow(rivi + 1, QString(), muotoInfo_);
+    }
 
     connect( ui->hakemistoNappi, &QPushButton::clicked, this, &Perusvalinnat::avaaHakemisto );
     connect( ui->avaaArkistoNappi, &QPushButton::clicked, this, [this] { kp()->avaaUrl( QUrl("file://" + ui->arkistoEdit->text(), QUrl::TolerantMode) ); });
@@ -128,6 +144,11 @@ bool Perusvalinnat::nollaa()
     ui->karttaInfo->setText( QString("%1 %2")
                              .arg(kp()->asetukset()->asetus(AsetusModel::Tilikartta), kp()->asetukset()->pvm(AsetusModel::TilikarttaPvm).toString("dd.MM.yyyy")));
     ui->alvAlkaaEdit->setEnabled( ui->alvCheck->isChecked());
+
+    const bool muotoLukittu = qobject_cast<PilviModel*>(kp()->yhteysModel())
+            && !kp()->asetukset()->asetus(AsetusModel::Muoto).isEmpty();
+    ui->muotoCombo->setEnabled(!muotoLukittu);
+    muotoInfo_->setVisible(muotoLukittu);
 
     ui->arkistoEdit->setText(kp()->settings()->value("arkistopolku/" + kp()->asetukset()->uid()).toString());
     ui->avaaArkistoNappi->setEnabled( !ui->arkistoEdit->text().isEmpty() );

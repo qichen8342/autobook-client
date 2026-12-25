@@ -1,4 +1,5 @@
 #include "hubtoimistosivu.h"
+#include "debugtrace.h"
 #include "tools/webzoomlukko.h"
 
 #include <QWebEngineView>
@@ -13,6 +14,10 @@
 #include <QApplication>
 #include <QDesktopServices>
 #include <QTimer>
+#include <QWebEngineLoadingInfo>
+#include <QLabel>
+#include <QPushButton>
+#include <QVBoxLayout>
 
 namespace {
 
@@ -109,6 +114,10 @@ void HubToimistoSivu::siirrySivulle()
     } else if( !view_ ) {
         alusta();
         naytaSivu();
+    } else if( ensiLataus_ && ladattuAvain_ == latausAvain() ) {
+        // Sama sivu on jo latautumassa (esim. sivupainikkeen kaksoislaukaisu):
+        // uusi lataus keskeyttäisi sen ja sivu jäisi tyhjäksi
+        return;
     } else if( view_->url().isEmpty() ||
                view_->url().scheme() == QLatin1String("qrc") ||
                ladattuAvain_ != latausAvain() ||
@@ -161,8 +170,10 @@ void HubToimistoSivu::alustaSivu()
         // vaihtuessa, jolloin seuraava siirtyminen lataa sen uudella tokenilla.
         if( !view_->url().isEmpty() &&
             view_->url().scheme() != QLatin1String("qrc") &&
-            ladattuAvain_ == latausAvain())
+            ladattuAvain_ == latausAvain() &&
+            !( virhe_ && virhe_->isVisible()) )
             return;
+        piilotaLatausvirhe();
         if( isVisible()) {
             naytaSivu();        // näkyvissä: uuden kirjanpidon palkat heti
             return;
@@ -170,7 +181,7 @@ void HubToimistoSivu::alustaSivu()
         view_->load(QUrl("qrc:/loading.html"));
         if( jarjestelma_ == MAJAVA ) {
             const QString url = urlFor(jarjestelma_);
-            if(!url.isEmpty()) view_->load(withAuthToken(url));
+            if(!url.isEmpty()) lataa(withAuthToken(url));
             else view_->setHtml(QStringLiteral("<html><body style='font-family:Segoe UI,sans-serif;color:#555;padding:40px'>%1</body></html>").arg(HubToimistoSivu::tr("Tätä sivua ei voi avata ladatulla kirjanpidolla. Lataa tilitoimiston kirjanpito.")));
         }
     }
@@ -179,6 +190,8 @@ void HubToimistoSivu::alustaSivu()
 void HubToimistoSivu::naytaSivu()
 {
     ladattuAvain_ = latausAvain();
+    piilotaLatausvirhe();
+    ensiLataus_ = false;
     view_->load(QUrl("qrc:/loading.html"));
     QString url = urlFor(jarjestelma_);
     // Konsolin linkki kitsas:<id>:payroll avaa palkkojen sähköisen ilmoituksen
@@ -191,7 +204,7 @@ void HubToimistoSivu::naytaSivu()
         url = u.toString();
         qApp->setProperty("palkkaSivu", QVariant());
     }
-    if( !url.isEmpty()) view_->load(withAuthToken(url));
+    if( !url.isEmpty()) lataa(withAuthToken(url));
     else view_->setHtml(QStringLiteral("<html><body style='font-family:Segoe UI,sans-serif;color:#555;padding:40px'>%1</body></html>").arg(HubToimistoSivu::tr("Tätä sivua ei voi avata ladatulla kirjanpidolla. Lataa tilitoimiston kirjanpito.")));
 }
 
@@ -226,8 +239,40 @@ void HubToimistoSivu::alusta()
     view_ = new QWebEngineView(webPage, this);
     lukitseZoom(view_);
 
+    virhe_ = new QWidget(this);
+    QVBoxLayout* virheLeiska = new QVBoxLayout(virhe_);
+    virheTeksti_ = new QLabel(virhe_);
+    virheTeksti_->setWordWrap(true);
+    virheTeksti_->setAlignment(Qt::AlignCenter);
+    virheNappi_ = new QPushButton(virhe_);
+    virheLeiska->addStretch();
+    virheLeiska->addWidget(virheTeksti_);
+    virheLeiska->addWidget(virheNappi_, 0, Qt::AlignHCenter);
+    virheLeiska->addStretch();
+    virhe_->hide();
+    connect( virheNappi_, &QPushButton::clicked, this, [this] {
+        // Sivu ei latautunut, joten siinä ei voi olla tallentamatonta tietoa
+        virhe_->hide();
+        view_->show();
+        if( latausUrl_.isValid())
+            lataa(latausUrl_);
+        else
+            naytaSivu();
+    });
+    connect( webPage, &QWebEnginePage::loadingChanged, this, &HubToimistoSivu::latausMuuttui);
+    // Sivun piirtävä prosessi kaatui: sivu jäisi tyhjäksi -> "Lataa uudelleen"
+    connect( webPage, &QWebEnginePage::renderProcessTerminated, this,
+             [this](QWebEnginePage::RenderProcessTerminationStatus tila, int koodi) {
+        debugTrace(QString("HubWebPage renderer terminated status=%1 code=%2").arg(int(tila)).arg(koodi));
+        if( tila != QWebEnginePage::NormalTerminationStatus ) {
+            ensiLataus_ = false;
+            naytaLatausvirhe(false);
+        }
+    });
+
     QHBoxLayout* layout = new QHBoxLayout;
     layout->addWidget(view_);
+    layout->addWidget(virhe_);
     setLayout(layout);
 
     view_->load(QUrl("qrc:/loading.html"));
@@ -244,6 +289,10 @@ void HubToimistoSivu::alusta()
         connect( webPage, &HubWebPage::toimistoLinkki, this, &HubToimistoSivu::toimistoLinkki);
     }
     connect( webPage, &HubWebPage::tositeLinkki, this, &HubToimistoSivu::tositeLinkki);
+    // Palvelimen 401-sivun painike: avataan sivu uudelleen tuoreella tokenilla
+    connect( webPage, &HubWebPage::uudelleenlatausPyynto, this, [this] {
+        QTimer::singleShot(0, this, [this] { piilotaLatausvirhe(); naytaSivu(); });
+    });
     if( jarjestelma_ == SYSTEM ) {
         // Konsoli siirtyy kirjanpidon vaihdon jälkeen omassa näkymässään
         // palkkasivulle. Vaihto vie aloitussivulle, ja konsoli ladataan
@@ -257,6 +306,8 @@ void HubToimistoSivu::alusta()
 
 void HubToimistoSivu::naytaToimisto(const QString &id)
 {    
+    piilotaLatausvirhe();
+    ensiLataus_ = false;
     view_->load(QUrl("qrc:/loading.html"));
     const QString url = kp()->pilvi()->service("admin");
     if( !url.isEmpty()) {
@@ -264,8 +315,113 @@ void HubToimistoSivu::naytaToimisto(const QString &id)
         QUrlQuery query(target);
         query.addQueryItem(QStringLiteral("office"), id);
         target.setQuery(query);
-        view_->load(target);
+        lataa(target);
     }
 }
 
 
+
+void HubToimistoSivu::piilotaLatausvirhe()
+{
+    if( virhe_ && virhe_->isVisible()) {
+        virhe_->hide();
+        view_->show();
+    }
+}
+
+void HubToimistoSivu::lataa(const QUrl &url)
+{
+    latausUrl_ = url;
+    ensiLataus_ = true;
+    yritetty_ = false;
+    ++sukupolvi_;                    // vanhat ajastimet eivät enää kelpaa
+    kaynnissa_ = false;
+    piilotaLatausvirhe();
+    view_->load(url);
+}
+
+void HubToimistoSivu::latausMuuttui(const QWebEngineLoadingInfo &info)
+{
+    if( info.status() == QWebEngineLoadingInfo::LoadStartedStatus )
+        ++latauksia_;
+    if( !ensiLataus_ ) {
+        // Ensimmäisen latauksen jälkeen (sivujen välillä siirryttäessä) ei
+        // ladata itsestään, mutta epäonnistunutta latausta ei jätetä tyhjäksi
+        // sivuksi: näytetään "Lataa uudelleen". Toisen latauksen keskeyttämä
+        // lataus ei ole virhe -> odotetaan hetki, ettei uutta latausta alkanut.
+        if( info.status() == QWebEngineLoadingInfo::LoadFailedStatus
+                && info.url().scheme() != QLatin1String("qrc") ) {
+            const int nyt = latauksia_;
+            const bool kirjautuminen = info.errorDomain() == QWebEngineLoadingInfo::HttpStatusCodeDomain
+                    && ( info.errorCode() == 401 || info.errorCode() == 403 );
+            QTimer::singleShot(1000, this, [this, nyt, kirjautuminen] {
+                if( nyt == latauksia_ && !ensiLataus_ )
+                    naytaLatausvirhe(kirjautuminen);
+            });
+        }
+        if( info.status() == QWebEngineLoadingInfo::LoadSucceededStatus && virhe_->isVisible() )
+            piilotaLatausvirhe();     // sivu latautui (esim. käyttäjän linkki)
+        return;
+    }
+    // Mikä tahansa muu lataus (sivun oma siirtyminen, käyttäjän linkki, uusi
+    // lataa()-kutsu) lopettaa automaattisen uudelleenyrityksen kokonaan
+    if( info.status() == QWebEngineLoadingInfo::LoadStartedStatus ) {
+        if( info.url() == latausUrl_ )
+            kaynnissa_ = true;
+        else if( info.url().scheme() != QLatin1String("qrc") )
+            ensiLataus_ = false;
+        return;
+    }
+    // Valmistuminen: oma osoite, tai uudelleenohjattu oma lataus (ei muuta
+    // latausta alkanut välissä, koska se olisi jo lopettanut ensiLataus_-tilan)
+    if( info.url() != latausUrl_ && !kaynnissa_ )
+        return;
+    kaynnissa_ = false;
+    const bool httpKoodi = info.errorDomain() == QWebEngineLoadingInfo::HttpStatusCodeDomain;
+    const int koodi = info.errorCode();
+    const bool kirjautuminen = httpKoodi && ( koodi == 401 || koodi == 403 );
+    const bool palvelinvirhe = httpKoodi && koodi >= 500;
+    if( kirjautuminen ) {
+        ensiLataus_ = false;
+        naytaLatausvirhe(true);       // vanhalla kirjautumisella ei yritetä uudelleen
+        return;
+    }
+    if( info.status() == QWebEngineLoadingInfo::LoadSucceededStatus && !palvelinvirhe ) {
+        ensiLataus_ = false;          // sivu näkyy: tästä eteenpäin ei koskaan ladata itsestään
+        if( httpKoodi && koodi >= 400 )
+            naytaLatausvirhe(false);  // esim. 404: ei automaattista yritystä
+        return;
+    }
+    if( httpKoodi && koodi >= 400 && koodi < 500 ) {
+        ensiLataus_ = false;          // esim. 404: uusi yritys ei auta
+        naytaLatausvirhe(false);
+        return;
+    }
+    if( info.status() == QWebEngineLoadingInfo::LoadStoppedStatus ) {
+        ensiLataus_ = false;          // pysäytetty tarkoituksella: ei yritetä
+        return;
+    }
+    if( !yritetty_ ) {
+        yritetty_ = true;
+        const int polvi = sukupolvi_;
+        const QUrl url = latausUrl_;
+        QTimer::singleShot(2000, this, [this, polvi, url] {
+            // Vain jos mikään muu lataus ei ole sillä välin alkanut
+            if( ensiLataus_ && polvi == sukupolvi_ && latausUrl_ == url )
+                view_->load(url);
+        });
+        return;
+    }
+    ensiLataus_ = false;
+    naytaLatausvirhe(false);
+}
+void HubToimistoSivu::naytaLatausvirhe(bool kirjautuminen)
+{
+    virheTeksti_->setText( kirjautuminen
+        ? tr("Kirjautuminen on vanhentunut. Kirjaudu sisään uudelleen.")
+        : tr("Sivua ei voitu ladata. Tarkista verkkoyhteys ja yritä uudelleen."));
+    virheNappi_->setText(tr("Lataa uudelleen"));
+    virheNappi_->setVisible(!kirjautuminen);
+    view_->hide();
+    virhe_->show();
+}

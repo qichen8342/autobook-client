@@ -129,9 +129,9 @@ HubWebPage::HubWebPage(QObject *parent)
     connect( this, &QWebEnginePage::loadingChanged, this, [this](const QWebEngineLoadingInfo& info) {
         if( info.status() == QWebEngineLoadingInfo::LoadStartedStatus )
             return;
-        debugTrace(QString("HubWebPage load status=%1 error=%2 %3 errorPage=%4 url=%5")
+        debugTrace(QString("HubWebPage load status=%1 domain=%6 error=%2 %3 errorPage=%4 url=%5")
                    .arg(int(info.status())).arg(info.errorCode()).arg(info.errorString())
-                   .arg(info.isErrorPage()).arg(info.url().toString(QUrl::RemoveQuery)));
+                   .arg(info.isErrorPage()).arg(info.url().toString(QUrl::RemoveQuery)).arg(int(info.errorDomain())));
         if( info.url().scheme() == QLatin1String("qrc") )
             return;
         QTimer::singleShot(3000, this, [this] {
@@ -160,6 +160,8 @@ void HubWebPage::kasitteleKitsasLinkki(const QUrl &url)
         const int kaksoispiste = path.lastIndexOf(':');
         qApp->setProperty("kohdeSivu", path.mid(kaksoispiste + 1));
         login(path.left(kaksoispiste));
+    } else if(path == QLatin1String("reload")) {
+        emit uudelleenlatausPyynto();
     } else if(path.startsWith(QLatin1String("tosite:"))) {
         // Palkkakonsolin (esim. kertymätäsmäytys) linkki: avaa tosite
         const int id = path.mid(7).toInt();
